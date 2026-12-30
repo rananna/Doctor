@@ -670,7 +670,7 @@ def main():
     rst_cfg_blk = html[html.index('document.getElementById("btnResetCfg")'):html.index("// Auto-save whenever")]
     runner.record(78, "Round-2/3 Pass-2: HTML Plate 5/3 Bed Parity, Dynamic tiltDeg Clamp & Safe Multi-STL/Reset",
                   "M4.trans(0, 2.2, -24)" in html
-                  and 'state.endPivotMode==="screw_pin" ? 11.25 : 10.85' in html
+                  and '(state.scaleMode==="pivoting" && state.endPivotMode==="screw_pin") ? 11.25 : 10.85' in html
                   and 'const tLim = (state.fasteningMode === "dowel_696zz") ? 29.0 : 31.4;' in html
                   and 'state.stlMode = false' not in fin_stl_blk
                   and 'if (state.stlMode) { state.stlMode = false;' in rst_cfg_blk
@@ -787,6 +787,27 @@ def main():
                   and '(state.fasteningMode==="dowel_696zz" && state.scaleMode==="pivoting") ? 16.1 : 13.45' in html
                   and '((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25)' in html,
                   f"0 odd-quote CMD redirections (fixes FINDSTR Cannot open >nul/2>&1), 9-option interactive menu, %%~nxP PATH fix & Plate 3 Fixed_10deg flush")
+    # P88: Round-6 Audit — Zero Literal ^ Carets Inside Double-Quoted .bat set/set-p Strings, :PRESET_CUSTOM Guard & Missing-JSON Handling
+    quoted_carets = []
+    for li, ln in enumerate(bat_txt_80.splitlines(), 1):
+        s = ln.strip()
+        if not s or s.upper().startswith("REM ") or s.startswith(":"):
+            continue
+        in_q = False
+        for ch in s:
+            if ch == '"': in_q = not in_q
+            elif ch == '^' and in_q:
+                quoted_carets.append((li, s[:80]))
+                break
+    runner.record(88, "Round-6 Audit: Zero Literal ^ in .bat Quoted Strings, Standalone :PRESET_CUSTOM, Missing-JSON Guard & README Sync",
+                  len(quoted_carets) == 0
+                  and ':PRESET_CUSTOM' in bat_txt_80
+                  and 'if exist "!CUSTOM_IN!\\"' in bat_txt_80
+                  and 'Preset file not found:' in bat_txt_80
+                  and 'Preset file not found:' in sh_txt_81
+                  and '--recommended' in readme and 'Interactive Menu' in readme
+                  and '((state.scaleMode==="pivoting" && state.endPivotMode==="screw_pin") ? 11.25 : 10.85)' in html,
+                  f"0 literal ^ carets in .bat quotes (was 17), standalone :PRESET_CUSTOM w/ dir guard, missing-JSON error/fallback & README menu docs")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":

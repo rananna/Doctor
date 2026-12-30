@@ -2501,8 +2501,8 @@
         { id:"centerPin",     part: gpuParts.centerPin,       m: M4.mul(M4.trans(-18, (state.fasteningMode==="dowel_696zz" && state.scaleMode==="pivoting") ? 16.1 : 13.45, 44), flatFaceDn) },
         { id:"centerShaft6",  part: gpuParts.centerShaft6,    m: M4.trans(-7, 2.97, 52) },
         { id:"rearCollar6",   part: gpuParts.rearCollar6,     m: M4.mul(M4.trans(22, 14.9, 58), flatFaceUp) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, state.fasteningMode==="dowel_696zz" ? ((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25) : (state.endPivotMode==="screw_pin" ? 11.25 : 10.85), 42), flatFaceDn) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, state.fasteningMode==="dowel_696zz" ? ((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25) : (state.endPivotMode==="screw_pin" ? 11.25 : 10.85), 42), flatFaceDn) }
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, state.fasteningMode==="dowel_696zz" ? ((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25) : ((state.scaleMode==="pivoting" && state.endPivotMode==="screw_pin") ? 11.25 : 10.85), 42), flatFaceDn) },
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, state.fasteningMode==="dowel_696zz" ? ((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25) : ((state.scaleMode==="pivoting" && state.endPivotMode==="screw_pin") ? 11.25 : 10.85), 42), flatFaceDn) }
       ];
       if (state.rearPlaque) arr.push({ id:"rearPlaque", part: gpuParts.rearBezelFlat, m: M4.trans(6, 0, 79) });
       return arr;

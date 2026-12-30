@@ -72,6 +72,17 @@ elif [[ -f "$PRESET_FILE" ]]; then
   fi
   PRESET_ARGS+=("-p" "$PRESET_FILE" "-P" "$PRESET_NAME")
   PRESET_LABEL="$PRESET_NAME"
+else
+  if [[ "$PRESET_EXPLICIT" == "1" ]]; then
+    echo "[ERROR] Preset file not found: ${PRESET_FILE}" >&2
+    exit 1
+  fi
+  echo "[WARN] Preset file not found: ${PRESET_FILE} -- using baked-in SCAD parameters." >&2
+  NO_PRESET=1
+  SCAD_STEM="$(basename "$SCAD_FILE" .scad)"
+  OUT_DIR="${SCRIPT_DIR}/STL_Export_v43_0_${SCAD_STEM}"
+  STAGE_DIR="${OUT_DIR}/_staging"
+  MANIFEST="${OUT_DIR}/export_manifest.txt"
 fi
 
 if command -v openscad >/dev/null 2>&1; then OPENSCAD="openscad"

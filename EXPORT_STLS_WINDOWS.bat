@@ -71,7 +71,7 @@ if /I "!ARG!"=="--all" (
     set "DO_PARTS=1"
     set "DO_MULTIBODY=1"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Complete Full Kit ^(61 STLs^)"
+    set "SCOPE_LABEL=Complete Full Kit (61 STLs)"
     shift
     goto PARSE_ARGS
 )
@@ -81,7 +81,7 @@ if /I "!ARG!"=="--recommended" (
     set "DO_PARTS=0"
     set "DO_MULTIBODY=1"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Recommended Print Kit: 8 Plates + 4 Multi-Color Folders ^(21 STLs^)"
+    set "SCOPE_LABEL=Recommended Print Kit: 8 Plates + 4 Multi-Color Folders (21 STLs)"
     shift
     goto PARSE_ARGS
 )
@@ -91,7 +91,7 @@ if /I "!ARG!"=="--plates-only" (
     set "DO_PARTS=0"
     set "DO_MULTIBODY=0"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Core Build Plates Only ^(8 STLs^)"
+    set "SCOPE_LABEL=Core Build Plates Only (8 STLs)"
     shift
     goto PARSE_ARGS
 )
@@ -101,7 +101,7 @@ if /I "!ARG!"=="--multibody-only" (
     set "DO_PARTS=0"
     set "DO_MULTIBODY=1"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Multi-Color / Dual-Nozzle Folders Only ^(13 STLs^)"
+    set "SCOPE_LABEL=Multi-Color / Dual-Nozzle Folders Only (13 STLs)"
     shift
     goto PARSE_ARGS
 )
@@ -111,7 +111,7 @@ if /I "!ARG!"=="--parts-only" (
     set "DO_PARTS=1"
     set "DO_MULTIBODY=0"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Individual Parts Only ^(40 STLs^)"
+    set "SCOPE_LABEL=Individual Parts Only (40 STLs)"
     shift
     goto PARSE_ARGS
 )
@@ -121,7 +121,7 @@ if /I "!ARG!"=="--coupon-only" (
     set "DO_PARTS=0"
     set "DO_MULTIBODY=0"
     set "SCOPE_SET=1"
-    set "SCOPE_LABEL=Fit & Insert Calibration Coupon Only ^(1 STL^)"
+    set "SCOPE_LABEL=Fit & Insert Calibration Coupon Only (1 STL)"
     shift
     goto PARSE_ARGS
 )
@@ -211,9 +211,9 @@ set "BACKEND_FLAG="
 "%OPENSCAD%" --help 2>&1 | findstr /I /C:"manifold" >nul 2>&1
 if !ERRORLEVEL!==0 (
     set "BACKEND_FLAG=--backend=Manifold"
-    set "ENGINE_DESC=Manifold CSG ^(fast mode^)"
+    set "ENGINE_DESC=Manifold CSG (fast mode)"
 ) else (
-    set "ENGINE_DESC=Standard CGAL ^(OpenSCAD 2021.01+^)"
+    set "ENGINE_DESC=Standard CGAL (OpenSCAD 2021.01+)"
 )
 
 if "%INTERACTIVE%"=="1" goto MAIN_MENU
@@ -227,7 +227,7 @@ echo  DR. SLADIC APOTHECARY SCALE v43.0 -- INTERACTIVE STL EXPORTER
 echo ==========================================================================
 echo  SCAD   : %SCAD_FILE%
 echo  Preset : !PRESET_LABEL!
-echo  Engine : %OPENSCAD% ^(!ENGINE_DESC!^)
+echo  Engine : %OPENSCAD% (!ENGINE_DESC!)
 echo --------------------------------------------------------------------------
 echo  Choose what to export:
 echo    [1] Recommended Print Kit: 8 Core Plates + 4 Multi-Color Folders ^(21 STLs^)
@@ -249,7 +249,7 @@ if "!CHOICE!"=="1" (
     set "DO_PLATES=1"
     set "DO_PARTS=0"
     set "DO_MULTIBODY=1"
-    set "SCOPE_LABEL=Recommended Print Kit: 8 Plates + 4 Multi-Color Folders ^(21 STLs^)"
+    set "SCOPE_LABEL=Recommended Print Kit: 8 Plates + 4 Multi-Color Folders (21 STLs)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="2" (
@@ -258,7 +258,7 @@ if "!CHOICE!"=="2" (
     set "DO_PLATES=1"
     set "DO_PARTS=0"
     set "DO_MULTIBODY=0"
-    set "SCOPE_LABEL=Core Build Plates Only ^(8 STLs^)"
+    set "SCOPE_LABEL=Core Build Plates Only (8 STLs)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="3" (
@@ -267,7 +267,7 @@ if "!CHOICE!"=="3" (
     set "DO_PLATES=0"
     set "DO_PARTS=0"
     set "DO_MULTIBODY=1"
-    set "SCOPE_LABEL=Multi-Color / Dual-Nozzle Folders Only ^(13 STLs^)"
+    set "SCOPE_LABEL=Multi-Color / Dual-Nozzle Folders Only (13 STLs)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="4" (
@@ -276,7 +276,7 @@ if "!CHOICE!"=="4" (
     set "DO_PLATES=0"
     set "DO_PARTS=1"
     set "DO_MULTIBODY=0"
-    set "SCOPE_LABEL=Individual Parts Only ^(40 STLs^)"
+    set "SCOPE_LABEL=Individual Parts Only (40 STLs)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="5" (
@@ -285,7 +285,7 @@ if "!CHOICE!"=="5" (
     set "DO_PLATES=0"
     set "DO_PARTS=0"
     set "DO_MULTIBODY=0"
-    set "SCOPE_LABEL=Fit ^& Insert Calibration Coupon Only ^(1 STL^)"
+    set "SCOPE_LABEL=Fit & Insert Calibration Coupon Only (1 STL)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="6" (
@@ -294,7 +294,7 @@ if "!CHOICE!"=="6" (
     set "DO_PLATES=1"
     set "DO_PARTS=1"
     set "DO_MULTIBODY=1"
-    set "SCOPE_LABEL=Complete Full Kit ^(61 STLs^)"
+    set "SCOPE_LABEL=Complete Full Kit (61 STLs)"
     goto VALIDATE_AND_RUN
 )
 if "!CHOICE!"=="7" goto PRESET_MENU
@@ -304,7 +304,7 @@ if "!CHOICE!"=="8" (
     set "DO_PLATES=1"
     set "DO_PARTS=1"
     set "DO_MULTIBODY=1"
-    set "SCOPE_LABEL=Dry-Run Preview ^(All 61 STLs^)"
+    set "SCOPE_LABEL=Dry-Run Preview (All 61 STLs)"
     goto VALIDATE_AND_RUN
 )
 echo [WARN] Invalid choice "!CHOICE!". Please enter a number from 0 to 8.
@@ -356,34 +356,39 @@ if "!PCHOICE!"=="4" (
     set "CUSTOM_SCAD=0"
     goto MAIN_MENU
 )
-if "!PCHOICE!"=="5" (
-    set "CUSTOM_IN="
-    set /p "CUSTOM_IN=Enter path or filename of custom .scad ^(e.g. dr_sladic_scale_v43_0_custom.scad^): "
-    if not defined CUSTOM_IN goto PRESET_MENU
-    set "CUSTOM_IN=!CUSTOM_IN:"=!"
-    if not exist "!CUSTOM_IN!" (
-        if exist "%SCRIPT_DIR%!CUSTOM_IN!" (
-            set "CUSTOM_IN=%SCRIPT_DIR%!CUSTOM_IN!"
-        )
-    )
-    if not exist "!CUSTOM_IN!" (
-        echo [ERROR] File not found: "!CUSTOM_IN!"
-        goto PRESET_MENU
-    )
-    for %%F in ("!CUSTOM_IN!") do (
-        set "SCAD_FILE=%%~fF"
-        set "SCAD_STEM=%%~nF"
-    )
-    set "NO_PRESET=1"
-    set "CUSTOM_SCAD=1"
-    goto MAIN_MENU
-)
+if "!PCHOICE!"=="5" goto PRESET_CUSTOM
 echo [WARN] Invalid choice "!PCHOICE!".
 goto PRESET_MENU
 
+:PRESET_CUSTOM
+set "CUSTOM_IN="
+set /p "CUSTOM_IN=Enter path or filename of custom .scad (e.g. dr_sladic_scale_v43_0_custom.scad): "
+if not defined CUSTOM_IN goto PRESET_MENU
+set "CUSTOM_IN=!CUSTOM_IN:"=!"
+if not defined CUSTOM_IN goto PRESET_MENU
+if not exist "!CUSTOM_IN!" (
+    if exist "%SCRIPT_DIR%!CUSTOM_IN!" set "CUSTOM_IN=%SCRIPT_DIR%!CUSTOM_IN!"
+)
+if exist "!CUSTOM_IN!\" (
+    echo [ERROR] Expected a .scad file, but got a directory: "!CUSTOM_IN!"
+    goto PRESET_MENU
+)
+if not exist "!CUSTOM_IN!" (
+    echo [ERROR] File not found: "!CUSTOM_IN!"
+    goto PRESET_MENU
+)
+for %%F in ("!CUSTOM_IN!") do (
+    set "SCAD_FILE=%%~fF"
+    set "SCAD_STEM=%%~nF"
+)
+set "NO_PRESET=1"
+set "CUSTOM_SCAD=1"
+set "PRESET_EXPLICIT=0"
+goto MAIN_MENU
+
 :REFRESH_PRESET_LABEL
 if "%NO_PRESET%"=="1" (
-    set "PRESET_LABEL=none ^(baked-in SCAD parameters^)"
+    set "PRESET_LABEL=none (baked-in SCAD parameters)"
 ) else (
     set "PRESET_LABEL=%PRESET_NAME%"
 )
@@ -421,6 +426,17 @@ if "%NO_PRESET%"=="1" (
     )
     set "USE_PRESET=1"
     echo [INFO] Verified preset "%PRESET_NAME%" in dr_sladic_scale_v43_0.json
+) else (
+    if "%PRESET_EXPLICIT%"=="1" (
+        echo [ERROR] Preset file not found: "%PRESET_FILE%"
+        if "%INTERACTIVE%"=="1" goto POST_RUN_PROMPT
+        exit /b 1
+    )
+    echo [WARN] Preset file not found: "%PRESET_FILE%" -- using baked-in SCAD parameters.
+    set "NO_PRESET=1"
+    set "OUT_DIR=%SCRIPT_DIR%STL_Export_v43_0_%SCAD_STEM%"
+    set "STAGE_DIR=!OUT_DIR!\_staging"
+    set "MANIFEST=!OUT_DIR!\export_manifest.txt"
 )
 call :REFRESH_PRESET_LABEL
 echo [INFO] Engine : !ENGINE_DESC!
