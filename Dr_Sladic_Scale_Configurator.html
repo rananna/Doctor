@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Dr. Sladic — Apothecary Scale v42.0 40-Pass Round-3 Zero-Defect Gold Master Studio</title>
+<title>Dr. Sladic — Apothecary Scale v43.0 Studio (696ZZ + 4×14 mm Dowels)</title>
 <style>
   :root {
     --bg: #0b1120; --panel: #131c2e; --panel-2: #1a263d; --border: #2c3c57;
@@ -167,7 +167,7 @@
 <div class="app">
   <aside class="sidebar">
     <div class="sb-header">
-      <h1>Dr. Sladic Monitor & Scale Studio v42.0</h1>
+      <h1>Dr. Sladic Monitor & Scale Studio v43.0</h1>
       <p>GPU Shadow-Mapped PBR Studio &bull; Multi-STL &amp; Overhang Inspector</p>
       <div class="badge-row">
         <span class="badge">68 mm Full-Res QEM Statue (180k STL / 110k WebGL)</span>
@@ -276,7 +276,7 @@
 
       <!-- Mounted Dr. Sladic Statue (.STL) -->
       <div class="section">
-        <h2><span>Dr. Sladic Statue (.STL)</span><span>v42.0</span></h2>
+        <h2><span>Dr. Sladic Statue (.STL)</span><span>v43.0</span></h2>
         <div id="docStlStatus" style="font-size:10.5px;color:#34d399;line-height:1.4;">Active: Full-Res 68.0 mm Original Sculpted QEM Dr. Sladic STL (180k tris, ZERO voxel blur!) grounded on tapered brown mahogany plinth (~16.8 g @ 100% infill; use Tree Auto Build-Plate Supports + PLA interface).</div>
         <div class="ctrl" style="margin-top:7px;">
           <label>Magnet-Free Statue Mount &amp; Infill</label>
@@ -314,7 +314,7 @@
 
       <!-- Scale Mechanics & Hardware -->
       <div class="section">
-        <h2><span>Scale Mechanics &amp; Hardware</span><span>M3 / M4</span></h2>
+        <h2><span>Scale Mechanics &amp; Hardware</span><span>696ZZ + 4&times;14</span></h2>
         <div class="ctrl">
           <label>Scale Mode &amp; Fastening</label>
           <div class="btn-row" style="margin-top:0;">
@@ -323,7 +323,8 @@
               <option value="fixed">Fixed 10&deg; Lock</option>
             </select>
             <select id="fasteningMode">
-              <option value="m3_bolted" selected>Steel M3 + M4</option>
+              <option value="dowel_696zz" selected>696ZZ + 4&times;14 Dowels (0 Screws)</option>
+              <option value="m3_bolted">Legacy Steel M3 + M4</option>
               <option value="zero_hardware">Zero Hardware</option>
             </select>
           </div>
@@ -331,13 +332,14 @@
         <div class="ctrl">
           <label>Both Sides End Pivot Axle (Free Side-to-Side Swing)</label>
           <select id="endPivotMode">
-            <option value="screw_pin" selected>M3&times;12 Screw-Pin Axle (Free Swing, 0 End Bearings)</option>
-            <option value="mr93zz_bearing">MR93ZZ Ball Bearings (4&times; Total)</option>
+            <option value="dowel_pin" selected>4&times;14 mm Stainless Dowel Pin (Free Swing, 0 Screws)</option>
+            <option value="screw_pin">Legacy M3&times;12 Screw-Pin Axle</option>
+            <option value="mr93zz_bearing">Legacy MR93ZZ Ball Bearings</option>
             <option value="printed_sleeve">Printed Double-D Sleeves</option>
           </select>
         </div>
         <div class="chk-grid" style="margin-bottom:8px;">
-          <label class="chk-row"><input type="checkbox" id="chkBearings" checked /> Center MR93ZZ Bearings</label>
+          <label class="chk-row"><input type="checkbox" id="chkBearings" /> Legacy MR93ZZ (M3 Mode)</label>
           <label class="chk-row"><input type="checkbox" id="chkTiltStops" /> Short &plusmn;12&deg; Stop</label>
           <label class="chk-row"><input type="checkbox" id="chkLandingPads" checked /> Brass Landing Pads</label>
           <label class="chk-row"><input type="checkbox" id="chkMarbleCoaster" checked /> Left Marble Coaster</label>
@@ -351,11 +353,11 @@
           <label class="chk-row"><input type="checkbox" id="chkPanRosettes" checked /> Pan Underside Rosettes</label>
           <label class="chk-row"><input type="checkbox" id="chkColAbacus" checked /> Classical Square Abacus</label>
           <label class="chk-row"><input type="checkbox" id="chkWeightTray" /> Mahogany-Felt Weight Tray</label>
-          <label class="chk-row"><input type="checkbox" id="chkTrimWheels" checked /> Knurled Trim Thumbwheels</label>
-          <label class="chk-row"><input type="checkbox" id="chkAcornCaps" checked /> Rear Brass Acorn Caps</label>
+          <label class="chk-row"><input type="checkbox" id="chkTrimWheels" /> Knurled Trim Thumbwheels</label>
+          <label class="chk-row"><input type="checkbox" id="chkAcornCaps" /> Rear Brass Acorn Caps</label>
           <label class="chk-row"><input type="checkbox" id="chkPopupCard" /> Classic Pop-Up Card</label>
           <label class="chk-row"><input type="checkbox" id="chkLedHalo" checked /> 2700K LED Tabletop Halo</label>
-          <label class="chk-row"><input type="checkbox" id="tieRod" checked /> M4&times;150 Tie-Rod</label>
+          <label class="chk-row"><input type="checkbox" id="tieRod" /> M4&times;150 Tie-Rod (Off)</label>
           <label class="chk-row"><input type="checkbox" id="mouseEars" checked /> Mouse Ears</label>
           <label class="chk-row" style="display:none;"><input type="checkbox" id="coinCavity" /> Plinth Coin Bay (Off)</label>
           <label class="chk-row"><input type="checkbox" id="basePinstripe" checked /> Gold Pinstripe</label>
@@ -366,7 +368,7 @@
         <div class="ctrl">
           <label>Left Pan Browser Display Style</label>
           <select id="browserStyle">
-            <option value="computer_monitor" selected>Clean Desktop Computer Screen (v42.0 Printable)</option>
+            <option value="computer_monitor" selected>Clean Desktop Computer Screen (v43.0 Printable)</option>
             <option value="classic_stack">Classic 4-Window Browser Stack</option>
           </select>
         </div>
@@ -378,8 +380,8 @@
           </select>
         </div>
         <div class="ctrl">
-          <label>Rigged Tilt Angle (Full Swing to Base!) <span class="val" id="tiltVal">31.4&deg;</span></label>
-          <input type="range" id="tiltDeg" min="-31.4" max="31.4" step="0.2" value="31.4" />
+          <label>Rigged Tilt Angle (Full Swing to Base!) <span class="val" id="tiltVal">29.0&deg;</span></label>
+          <input type="range" id="tiltDeg" min="-31.4" max="31.4" step="0.2" value="29.0" />
         </div>
         <div class="ctrl">
           <label>Exploded Assembly (60 FPS GPU) <span class="val" id="explodeVal">0%</span></label>
@@ -425,7 +427,7 @@
         </div>
         <div class="ctrl">
           <label>Computer Monitor Browser Viewport (Plinth Text Removed)</label>
-          <input type="text" id="txtDoc" value="" style="display:none;" />
+          <input type="text" id="txtDoc" value="Dr. Sladic" style="display:none;" />
           <input type="text" id="txtTabs" value="14 OPEN BROWSER TABS" style="margin-bottom:5px;" />
           <input type="text" id="txtUrl" value="DR. GOOGLE" />
           <div id="printTextAudit" style="margin-top:5px;font-size:10px;color:#34d399;background:#0c1424;border:1px solid var(--border);border-radius:5px;padding:4px 6px;line-height:1.35;"></div>
@@ -441,7 +443,7 @@
           <input type="range" id="tolMm" min="0.14" max="0.32" step="0.01" value="0.22" />
         </div>
         <div class="ctrl">
-          <label>M3 Insert Bore <span class="val" id="insVal">4.20 mm</span></label>
+          <label>Legacy M3 Insert Bore <span class="val" id="insVal">4.20 mm</span></label>
           <input type="range" id="insD" min="4.00" max="4.40" step="0.05" value="4.20" />
         </div>
         <div class="metrics" id="metricsGrid"></div>
@@ -533,14 +535,14 @@
     quality: 2, studio: "taupe_gallery", clipZ: 225.0, asmStep: 8, victorianFiligree: true,
     viewLayout: "assembled", lightDeg: 42, ortho: false, shadows: true, shadowSize: 2048, layerLines: true, overhang: false, wireframe: false, hideCaliperOnSnap: true, snapAspect: "16:9",
     caliperMode: false, caliperPts: [],
-    scaleMode: "pivoting", fasteningMode: "m3_bolted", useBearings: true, endPivotMode: "screw_pin", tiltStops: false, landingPads: true, marbleCoaster: true, finialStyle: "asclepius_urn", browserStyle: "computer_monitor",
+    scaleMode: "pivoting", fasteningMode: "dowel_696zz", useBearings: false, endPivotMode: "dowel_pin", tiltStops: false, landingPads: true, marbleCoaster: true, finialStyle: "asclepius_urn", browserStyle: "computer_monitor",
     bunFeet: true, deckStringing: true, bullseyeLevel: false, apothecaryWeights: false, laceLyres: true, pivotCabochons: true, browserGoldRing: true,
-    panRosettes: true, colAbacus: true, weightTray: false, trimWheels: true, rearAcornCaps: true, popupCard: false, ledHalo: true, tieRod: true, mouseEars: true,
+    panRosettes: true, colAbacus: true, weightTray: false, trimWheels: false, rearAcornCaps: false, popupCard: false, ledHalo: true, tieRod: false, mouseEars: true,
     statueMountMode: "gravity_pins", statueInfill: 100, padWeight: false, leftTrim: false,
     coinCavity: false, basePinstripe: true, rearPlaque: false, addPlaqueBorders: true, recActive: false, recStartYaw: 0, recStartMs: 0, recObj: null,
     statueLifted: false, liftFrac: 0.0, leftLifted: false, leftLiftFrac: 0.0, dynTiltVel: 0.0,
-    leftSwingDeg: 0.0, leftSwingVel: 0.0, rightSwingDeg: 0.0, rightSwingVel: 0.0, prevTiltDeg: 31.4,
-    tiltDeg: 31.4, curTiltDeg: 31.4, explode: 0.0, tolMm: 0.22, insD: 4.20,
+    leftSwingDeg: 0.0, leftSwingVel: 0.0, rightSwingDeg: 0.0, rightSwingVel: 0.0, prevTiltDeg: 29.0,
+    tiltDeg: 29.0, curTiltDeg: 29.0, explode: 0.0, tolMm: 0.22, insD: 4.20,
     palette: "victorian", autoSpin: false, rocking: false, rockTime: 0,
     txtP1: "Second Opinion to Dr. Google", txtP2: "Dr. Sabina Sladic • Worth Her Weight",
     txtDoc: "Dr. Sladic", txtTabs: "14 OPEN BROWSER TABS", txtUrl: "DR. GOOGLE", txtRear: "",
@@ -1959,11 +1961,18 @@
     addGroup("plaqueBezelFlat", mb => { mb.addBox(140.0, 26.2, 3.2, P.gold, mGold, null, 0); });
     addGroup("rearBezelFlat",   mb => { mb.addBox( 58.0, 22.0, 3.0, P.gold, mGold, null, 0); });
 
-    // 2. Unified Ballast Cover + Dual Washer Cradles
+    // 2. v43.0 Zero-Bridge Drop-In 45-deg Left Tongue + Right 20 mm PETG U-Cantilever Snap-Latch Ballast Lid!
     addGroup("ballastCover", mb => {
-      mb.addBox(145.9, 43.9, 2.6, P.slate, mGrey, null, 0);
+      const isDow = (state.fasteningMode === "dowel_696zz");
+      const lidCol = isDow ? P.navy : P.slate, lidMat = isDow ? mNavy : mGrey;
+      mb.addBox(145.8, 43.8, isDow ? 2.4 : 2.6, lidCol, lidMat, null, 0);
+      if (isDow) {
+        mb.addLoft([[-72.95,-10.0],[-72.80,-10.0],[-72.80,10.0],[-72.95,10.0]], 0.15, [[-75.10,-10.0],[-72.80,-10.0],[-72.80,10.0],[-75.10,10.0]], 2.4, lidCol, lidMat, null, false);
+        mb.addBox(2.0, 20.0, 2.4, P.gold, mGold, { t: [71.9, -4.0, 0] }, 0);
+        mb.addBox(1.0, 6.0, 1.1, P.gold, mGold, { t: [73.4, 3.0, 1.3] }, 0);
+      }
       for (const wx of [-34, 34]) {
-        mb.addLathe([[16.6, 2.4],[17.8, 2.4],[17.8, 6.8],[16.6, 6.8]], 32, P.slate, mGrey, {t:[wx, 0, 0]});
+        mb.addLathe([[16.6, 2.4],[17.8, 2.4],[17.8, 6.8],[16.6, 6.8]], 32, lidCol, lidMat, {t:[wx, 0, 0]});
       }
     });
 
@@ -2013,8 +2022,17 @@
     addGroup("saddle", mb => {
       const sadZ = 158.0, pivZ = 182.0;
       mb.addLoft(octPoly(23, 20, 2.5), 0, octPoly(19.0, 19.6, 2.0), 24.0, P.gold, mGold, {t:[0, 1.0, sadZ]}, false);
-      mb.addSmoothCylY(9.0, 4.0, segs, P.gold, mGold, {t:[0, -6.8, pivZ]}, 0.9, 0.0);
-      mb.addSmoothCylY(9.0, 6.0, segs, P.gold, mGold, {t:[0,  7.8, pivZ]}, 0.0, 0.9);
+      const is696 = (state.fasteningMode === "dowel_696zz" && state.scaleMode === "pivoting");
+      if (is696) {
+        // v43.0 Twin 20.0 mm Saddle Ears w/ Real Hollow Bores + Press-Fit 696ZZ (6x15x5 mm) Double-Shielded Steel Bearings!
+        mb.addAnnularCylY(10.0, 7.56, 5.7, segs, P.gold, mGold, {t:[0, -7.55, pivZ]}, 0.9, 0.0);
+        mb.addAnnularCylY(10.0, 7.56, 5.7, segs, P.gold, mGold, {t:[0,  7.55, pivZ]}, 0.0, 0.9);
+        mb.addAnnularCylY(7.50, 3.00, 5.0, 36, [0.78,0.81,0.85], mSteel, {t:[0, -7.90, pivZ]}, 0.18, 0.18);
+        mb.addAnnularCylY(7.50, 3.00, 5.0, 36, [0.78,0.81,0.85], mSteel, {t:[0,  7.90, pivZ]}, 0.18, 0.18);
+      } else {
+        mb.addSmoothCylY(9.0, 4.0, segs, P.gold, mGold, {t:[0, -6.8, pivZ]}, 0.9, 0.0);
+        mb.addSmoothCylY(9.0, 6.0, segs, P.gold, mGold, {t:[0,  7.8, pivZ]}, 0.0, 0.9);
+      }
       // v24.0 OPEN VICTORIAN "LANTERN" ARCH: Twin pierced front/rear Gothic arch pillars clearing +/-33.5 deg beam swing!
       if (state.victorianFiligree) {
         // v25.0 Faux Agate Knife-Edge Fulcrum Prism inside Open Gothic Lantern Window!
@@ -2090,9 +2108,10 @@
         mb.addBeveledSplineXZ(topRail.map(p => [s*p[0], p[1], p[2]]), 9.0, 1.0, 0.0, subSpl, P.gold, mGold, null);
         mb.addBeveledSplineXZ(botRail.map(p => [s*p[0], p[1], p[2]]), 9.0, 1.0, 0.0, subSpl, P.gold, mGold, null);
         mb.addBeveledSplineXZ(tipPts.map(p  => [s*p[0], p[1], p[2]]), 9.0, 1.0, 0.0, subSpl, P.gold, mGold, null);
-        // v42.0 Open Half-Lap End Pivot Cheek (real hollow M3 through-bore!) + Protruding Ø5.60x5.35 mm Screw-Pin!
-        mb.addAnnularCylY(7.6, 1.72, 4.4, segs, P.gold, mGold, { t: [s*armLen, 2.3, 0] }, 0.4, 0.0);
-        if (state.endPivotMode === "screw_pin" && state.scaleMode === "pivoting") {
+        const isDowEnd = (state.fasteningMode === "dowel_696zz" && state.endPivotMode === "dowel_pin" && state.scaleMode === "pivoting");
+        const isScrEnd = (state.fasteningMode === "m3_bolted" && state.endPivotMode === "screw_pin" && state.scaleMode === "pivoting");
+        mb.addAnnularCylY(7.6, isDowEnd ? 2.04 : 1.72, 4.4, segs, P.gold, mGold, { t: [s*armLen, 2.3, 0] }, 0.4, 0.0);
+        if (isScrEnd) {
           mb.addAnnularCylY(2.80, 1.70, 5.35, 36, P.gold, mGold, { t: [s*armLen, -2.575, 0] }, 0.35, 0.0);
         }
         // v24.0 Moved beaded brass collar outward to X=+/-20.5 mm (clears saddle ears over full +/-34 deg swing!)
@@ -2122,12 +2141,25 @@
       }
     });
     addGroup("centerPin", mb => {
-      mb.addSmoothCylY(6.9, 4.5, segs, P.gold, mGold, { t: [0, -11.2, 0] }, 0.8, 0.0);
-      if (state.pivotCabochons) mb.addSmoothEllipsoid(0, -13.6, 0, 2.5, 1.15, 2.5, 10, 20, P.navy, [0.08, 0.20, 0.0], null);
-      // v24.0 Antique Clock-Hand Lancet Pointer w/ Upper Counterbalance Tail & Pierced Diamond Frame!
-      mb.addBeveledSplineXZ([[0, 4.6, 1.4], [0, 0, 3.8], [0, -10.5, 1.7]], 1.2, 0.2, 0.0, 1, P.gold, mGold, { t: [0, -12.9, 0] });
+      const is696 = (state.fasteningMode === "dowel_696zz" && state.scaleMode === "pivoting");
+      const capYc = is696 ? -13.4 : -11.2;
+      mb.addSmoothCylY(6.9, is696 ? 5.4 : 4.5, segs, P.gold, mGold, { t: [0, capYc, 0] }, 0.8, 0.0);
+      if (state.pivotCabochons) mb.addSmoothEllipsoid(0, capYc - (is696 ? 2.8 : 2.4), 0, 2.5, 1.15, 2.5, 10, 20, P.navy, [0.08, 0.20, 0.0], null);
+      const nY = is696 ? -15.3 : -12.9;
+      mb.addBeveledSplineXZ([[0, 4.6, 1.4], [0, 0, 3.8], [0, -10.5, 1.7]], 1.2, 0.2, 0.0, 1, P.gold, mGold, { t: [0, nY, 0] });
       for (const sx of [-1, 1]) {
-        mb.addBeveledSplineXZ([[0, -9.2, 1.1], [sx*1.85, -11.6, 1.15], [0, -16.0, 0.9]], 1.2, 0.15, 0.0, 1, P.gold, mGold, { t: [0, -12.9, 0] });
+        mb.addBeveledSplineXZ([[0, -9.2, 1.1], [sx*1.85, -11.6, 1.15], [0, -16.0, 0.9]], 1.2, 0.15, 0.0, 1, P.gold, mGold, { t: [0, nY, 0] });
+      }
+    });
+    addGroup("centerShaft6", mb => {
+      if (state.fasteningMode === "dowel_696zz" && state.scaleMode === "pivoting") {
+        mb.addAnnularCylY(2.97, 2.04, 27.2, 28, P.gold, mGold, { t: [0, 0, 0] }, 0.2, 0.2);
+        mb.addSmoothCylY(2.00, 14.0, 24, [0.84,0.87,0.90], mSteel, { t: [0, 0, 0] }, 0.25, 0.25);
+      }
+    });
+    addGroup("rearCollar6", mb => {
+      if (state.fasteningMode === "dowel_696zz" && state.scaleMode === "pivoting") {
+        mb.addSmoothCylY(6.6, 4.2, segs, P.gold, mGold, { t: [0, 12.8, 0] }, 0.0, 0.8);
       }
     });
 
@@ -2135,7 +2167,7 @@
     addGroup("lyre", mb => {
       const fSeg = q === 1 ? 12 : (q === 2 ? 18 : 24);
       const cBrassD = isVic ? [0.44, 0.35, 0.20] : [0.68, 0.55, 0.26];
-      const lyreHoleR = (state.endPivotMode === "screw_pin") ? 3.08 : (state.endPivotMode === "mr93zz_bearing" ? 4.55 : 4.50);
+      const lyreHoleR = (state.fasteningMode === "dowel_696zz" && state.endPivotMode === "dowel_pin") ? 2.23 : ((state.endPivotMode === "screw_pin") ? 3.08 : (state.endPivotMode === "mr93zz_bearing" ? 4.55 : 4.50));
       mb.addAnnularCylY(7.6, lyreHoleR, 4.9, segs, P.gold, mGold, { t: [0, -2.55, 0] }, 0.35, 0.35);
       if (state.endPivotMode === "mr93zz_bearing" && state.useBearings && state.scaleMode === "pivoting") {
         // Visible steel MR93ZZ (3x9x4 mm) miniature ball bearing inside lyre eye
@@ -2196,15 +2228,15 @@
         const lyrePts = [[0,-6.0,10.0],[0,-10.5,8.6],[12.5,-16.5,6.2],[28.5,-26.5,5.4],[40.5,-42.0,5.2],[45.0,-62.0,5.2],[43.0,-82.0,5.2],[33.5,-hDrop-3.1,5.6],[0,-hDrop-3.1,6.2]];
         for (const h of [-1, 1]) mb.addBeveledSplineXZ(lyrePts.map(p => [h*p[0], p[1], p[2]]), 10.0, 0.0, 1.0, subSpl, P.gold, mGold, null);
       }
-      mb.addBox(18.0, 11.4, 6.2, P.gold, mGold, { t: [0, padYc, -hDrop - 6.2] });
-      // v26.0 Snap-Fit Underside Floral Brass Rosette Cap (conceals M3 bore when high pan lifts to +31.4 deg!)
+      const padT = (state.fasteningMode === "dowel_696zz") ? 9.2 : 6.2;
+      mb.addBox(18.0, 11.4, padT, P.gold, mGold, { t: [0, padYc, -hDrop - padT] });
       if (state.panRosettes) {
-        mb.addLathe([[5.3, -hDrop-6.25], [5.5, -hDrop-6.0]], 28, P.gold, mGold, { t: [0, padYc, 0] });
+        mb.addLathe([[5.3, -hDrop-padT-0.05], [5.5, -hDrop-padT+0.20]], 28, P.gold, mGold, { t: [0, padYc, 0] });
         for (let a = 0; a < 8; a++) {
           const ar = a * Math.PI / 4;
-          mb.addSmoothEllipsoid(Math.cos(ar)*3.3, padYc + Math.sin(ar)*3.3, -hDrop - 6.28, 1.25, 1.25, 0.45, 6, 10, P.gold, mGold, null);
+          mb.addSmoothEllipsoid(Math.cos(ar)*3.3, padYc + Math.sin(ar)*3.3, -hDrop - padT - 0.08, 1.25, 1.25, 0.45, 6, 10, P.gold, mGold, null);
         }
-        mb.addSmoothEllipsoid(0, padYc, -hDrop - 6.32, 1.6, 1.6, 0.55, 6, 12, P.gold, mGold, null);
+        mb.addSmoothEllipsoid(0, padYc, -hDrop - padT - 0.12, 1.6, 1.6, 0.55, 6, 12, P.gold, mGold, null);
       }
       // v26.0 Rear Brass Acorn Cap Nut Cover behind lyre pivot
       if (state.rearAcornCaps) mb.addSmoothEllipsoid(0, 5.8, 0, 4.1, 2.8, 4.1, 10, 20, P.gold, mGold, null);
@@ -2226,15 +2258,26 @@
       if (state.browserGoldRing) mb.addOctBox(63.5, 31.4, 3.2, 3.8, P.gold, mGold, null, 0, 0.35);
     });
     addGroup("endScrew", mb => {
-      if (state.fasteningMode === "m3_bolted") {
-        // Machined Steel M3 x 12 mm Socket Head Cap Screw (Pin Core: shaft Y=+2.90..-9.10, head Y=+2.90..+5.90)
+      if (state.fasteningMode === "dowel_696zz") {
+        // v43.0 Centerless-Ground 4x14 mm 304 Stainless Steel Dowel Pin (Beam End Axle Y=+3.90..-10.10)
+        mb.addSmoothCylY(2.00, 14.0, 28, [0.84,0.87,0.90], mSteel, { t: [0, -3.10, 0] }, 0.35, 0.35);
+      } else if (state.fasteningMode === "m3_bolted") {
         mb.addSmoothCylY(1.50, 12.0, 24, [0.76,0.79,0.83], mSteel, { t: [0, -3.10, 0] }, 0.25, 0.0);
         mb.addAnnularCylY(2.75, 1.30, 3.0, 24, [0.70,0.73,0.78], mSteel, { t: [0, 4.40, 0] }, 0.25, 0.25);
       }
     });
+    addGroup("panDowel", mb => {
+      if (state.fasteningMode === "dowel_696zz") {
+        mb.addLathe([[1.65,0],[2.0,0.35],[2.0,13.65],[1.65,14.0]], 24, [0.84,0.87,0.90], mSteel, { t: [0, padYc, -hDrop - 7.75] });
+      }
+    });
     addGroup("endCap", mb => {
-      mb.addSmoothCylY(6.9, 5.6, segs, P.gold, mGold, { t: [0, -8.05, 0] }, 0.9, 0.0);
-      if (state.pivotCabochons) mb.addSmoothEllipsoid(0, -10.95, 0, 2.5, 1.15, 2.5, 10, 20, P.navy, [0.08, 0.20, 0.0], null);
+      const isDowE = (state.fasteningMode === "dowel_696zz" && state.endPivotMode === "dowel_pin" && state.scaleMode === "pivoting");
+      const isScrE = (state.fasteningMode === "m3_bolted" && state.endPivotMode === "screw_pin" && state.scaleMode === "pivoting");
+      const ecT = isDowE ? 6.4 : (isScrE ? 6.0 : 5.6);
+      const ecY = -(5.0 + (isDowE ? 0.50 : 0.25) + ecT / 2.0);
+      mb.addSmoothCylY(6.9, ecT, segs, P.gold, mGold, { t: [0, ecY, 0] }, 0.9, 0.0);
+      if (state.pivotCabochons) mb.addSmoothEllipsoid(0, ecY - ecT/2.0 - 0.1, 0, 2.5, 1.15, 2.5, 10, 20, P.navy, [0.08, 0.20, 0.0], null);
     });
 
     // 8. Left Pan: v31.0 Clean Desktop Computer Monitor + Sculpted Keyboard & Mouse + 14 Open Browser Tabs!
@@ -2344,7 +2387,7 @@
     // 9. Right Pan: Compact Brown Tapered Mahogany Pedestal (40x28 -> 29x21 x 7.2 mm) + Seated 68.0 mm Statue!
     addGroup("plinthRing", () => {});
     addGroup("plinthBody", mb => {
-      // v42.0 Smaller, sleek, inward-tapered Burnished Mahogany (brown) octagonal pedestal matching base & column!
+      // v43.0 Smaller, sleek, inward-tapered Burnished Mahogany (brown) octagonal pedestal matching base & column!
       mb.addOctBox(40.0, 28.0, 1.80, 4.2, P.navy, mNavy, null, 0.0, 0.35);
       mb.addLoft(octPoly(38.4, 26.4, 4.0), 1.75, octPoly(29.0, 21.0, 3.4), 6.20, P.navy, mNavy, null, false);
       mb.addOctBox(29.6, 21.6, 1.00, 3.4, P.navy, mNavy, null, 6.20, 0.32);
@@ -2354,7 +2397,7 @@
 
     addGroup("sculpture", mb => {
       if (state.customDocGpu) return;
-      // v42.0 Giant 68.0 mm (+42.6% scale!) support-free Dr. Sladic statue fused directly onto the 7.2 mm low pedestal!
+      // v43.0 Giant 68.0 mm (+42.6% scale!) support-free Dr. Sladic statue fused directly onto the 7.2 mm low pedestal!
       const pedTopY = 6.95;
       if (state.embeddedDocData) {
         const ed = state.embeddedDocData;
@@ -2376,6 +2419,9 @@
     if (gpuParts.pan)  totalSceneTris += Math.floor(gpuParts.pan.count / 3);
     if (gpuParts.endCap)     totalSceneTris += Math.floor(gpuParts.endCap.count / 3);
     if (gpuParts.endScrew)   totalSceneTris += Math.floor(gpuParts.endScrew.count / 3);
+    if (gpuParts.panDowel)   totalSceneTris += Math.floor(gpuParts.panDowel.count / 3);
+    if (gpuParts.centerShaft6) totalSceneTris += Math.floor(gpuParts.centerShaft6.count / 3);
+    if (gpuParts.rearCollar6)  totalSceneTris += Math.floor(gpuParts.rearCollar6.count / 3);
     if (state.customDocGpu)  totalSceneTris += Math.floor(state.customDocGpu.count / 3);
     updateHudStats();
   }
@@ -2384,25 +2430,28 @@
   const PART_BOM = {
     browserGoldRing:   { name: "Matched Brass Browser Cradle Ring", stl: "part_browser_gold_ring.stl", plate: "Plate Gold C (Trim & Heirloom)", layer: "0.20 mm Satin Gold", hw: "Snaps around mahogany browser carrier (mirrors right plinth!)" },
     leftMarbleCoaster: { name: "Left Pan Veined-Marble Coaster", stl: "part_left_pan_marble_coaster.stl", plate: "Plate 4A (White 0.20)", layer: "0.20 mm Marble PETG", hw: "1.2 mm inlay echoing right plinth marble slab" },
-    base:          { name: "3-Tier Anti-Tip Navy Base", stl: "part_base_only.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG", hw: "4x 20mm rubber feet, M4x150 rod, 2x M3 inserts" },
-    ballastCover:  { name: "Unified Bolted Ballast Cover", stl: "part_base_ballast_cover.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG", hw: "2x M3x8 SHCS (recessed 0.6mm), 1/2-inch fender washers" },
+    base:          { name: "3-Tier Anti-Tip Base (Solid Rear)", stl: "part_base_only.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG (0 Supports)", hw: "4x bun feet, bonded 13 mm oct tenon & 45-deg snap-latch bay (legacy M4/M3 optional)" },
+    ballastCover:  { name: "Zero-Bridge Snap-Latch Ballast Lid", stl: "part_base_ballast_cover.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG (0 Supports)", hw: "45-deg left tongue + 20 mm PETG flex snap latch (0 screws!), dual 33 mm washer cradles" },
     basePinstripe: { name: "Split 2-Piece Gold Pinstripe", stl: "plate_gold_c_pinstripe.stl", plate: "Plate Gold C (Optional)", layer: "0.20 mm Satin Gold", hw: "45-deg mitered L-halves (slide into Tier 1/2)" },
     plaqueBezel:   { name: "Front Gold Plaque Bezel", stl: "part_plaque_gold_bezel.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Mechanically trapped by navy plaque tenons" },
     plaque:        { name: "Baked 3-Body Front Plaque (133.1x19.3mm)", stl: "front_plaque_multibody/*.stl (body + text + border)", plate: "Smooth PEI Multi-Body", layer: "0.20 mm Face-Down (0.60 mm Flush)", hw: "Baked Option #14 lettering: 5.0 mm / 3.6 mm Bold (>=0.74 mm strokes)" },
     rearPlaque:    { name: "Rear Clinic Plaque + Gold Bezel", stl: "part_rear_plaque_navy.stl", plate: "Plate 1 / Gold B", layer: "0.20 mm Smooth PEI", hw: "53.5x17.5mm blank canvas + 58x22mm gold bezel" },
     baseRing:      { name: "Satin-Gold Column Base Ring", stl: "part_column_base_ring_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Captured around 18x14mm oct tenon" },
-    column:        { name: "111 mm 12-Flute Classical Column", stl: "part_fluted_column.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG", hw: "M4x150 tie-rod (or 2x M3x12 @ +/-14mm)" },
-    tieRod:        { name: "M4x150 mm Steel Tie-Rod", stl: "Hardware (Steel)", plate: "Hardware BOM", layer: "Metal Rod", hw: "1x M4x150 threaded rod + 2x M4 nuts & washers" },
+    column:        { name: "111 mm 12-Flute Classical Column", stl: "part_fluted_column.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm PETG", hw: "Bonded with CA glue/epoxy onto base & saddle tenons (legacy M4/M3 optional)" },
+    tieRod:        { name: "Optional Legacy M4x150 Tie-Rod", stl: "Legacy Hardware (Unused in v43.0)", plate: "Optional Legacy", layer: "Metal Rod", hw: "Off by default in v43.0 (column bonds via CA glue on deep tenons)" },
     capitalCollar: { name: "Satin-Gold Capital Collar", stl: "part_capital_collar.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Captured on 12x12mm column top tenon" },
     saddle:        { name: "Gold Fulcrum Saddle + Crown Cross", stl: "part_fulcrum_saddle.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "45-deg teardrop bores, M4 hex nut pocket" },
     dialInsert:    { name: "Contrasting Navy Arc Dial Insert", stl: "part_saddle_dial_insert_navy.stl", plate: "Plate 1 (Navy)", layer: "0.20 mm (swap top 0.6mm)", hw: "4 perimeter crush pips snap into gold saddle" },
     finial:        { name: "2-Piece Flat-Bottom Crown Finial", stl: "part_saddle_finial.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Zero-overhang flat urn + companion keyed crown plug" },
-    beam:          { name: "Coplanar 9 mm Arched Beam", stl: "part_arched_beam.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Satin Gold", hw: "1x M3x25 (MR93ZZ) or M3x20 center + 2x M3x12 ends" },
-    centerPin:     { name: "Pointer Needle & Rivet Cap", stl: "part_axle_hardware_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "5.8mm head (4.45mm M3x5x4 bore) + M3x25 in MR93ZZ mode" },
-    lyre:          { name: "Symmetric 98 mm Coplanar Lyre", stl: "part_lyre_hangers.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Satin Gold (Flat)", hw: "Half-lap cheek + M3x12 beam & pan bolts" },
-    pan:           { name: "Strengthened 74x50 Octagonal Pan", stl: "part_octagonal_pans.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Octagram Spiral", hw: "3.4mm floor (1.8mm web) + M3x12 clamp" },
-    endScrew:      { name: "M3x12 mm Steel Pivot Screw-Pin (Both Sides)", stl: "Hardware (2x M3x12 SHCS)", plate: "Hardware BOM", layer: "Stainless / Black Oxide Steel", hw: "Passes through beam Ø5.60x5.35mm anti-bind pin into front cap M3 insert (0.45 mm axial play!)" },
-    endCap:        { name: "Domed Brass-Nut End Cap (6.0 mm Screw-Pin Stop)", stl: "part_axle_hardware_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "M3x5x4 insert; bottoms hard on Ø5.60x5.35 mm beam pin so tightening CANNOT pinch lyre!" },
+    beam:          { name: "Coplanar 9 mm Arched Beam", stl: "part_arched_beam.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Satin Gold (Flat)", hw: "Keyed Ø6.0 mm center bore + blind Ø4.08x3.80 mm dowel bores on both ends (0 screws!)" },
+    centerPin:     { name: "Pointer Needle & Front Cap (5.4 mm)", stl: "part_axle_hardware_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Press-fits onto Ø5.95 mm Double-D shaft (+0.70 mm spare, 0.98 mm web behind cabochon)" },
+    centerShaft6:  { name: "696ZZ Double-D Shaft + 4x14 Dowel Core", stl: "part_axle_hardware_gold.stl + 1x 4x14 Dowel", plate: "Plate 3 / On-Hand", layer: "0.20 mm Flat + 304 SS", hw: "Ø5.95x27.2 mm shaft w/ 4x14 mm SS core spans both 696ZZ (6x15x5 mm) bearings & beam!" },
+    rearCollar6:   { name: "696ZZ Rear Retaining Collar (4.2 mm)", stl: "part_axle_hardware_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Press-fits onto shaft rear (+0.40 mm spare, 0.90 mm web), Ø9.0x0.30 mm thrust land" },
+    lyre:          { name: "Symmetric 98 mm Coplanar Lyre (9.2 mm Pad)", stl: "part_lyre_hangers.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Satin Gold (Flat)", hw: "Ø4.45 mm free-spin dowel eye + vertical 4x14 mm SS dowel pan mount (0 screws!)" },
+    pan:           { name: "Strengthened 74x50 Octagonal Pan", stl: "part_octagonal_pans.stl", plate: "Plate 2 (Gold A)", layer: "0.20 mm Octagram Spiral", hw: "3.4 mm floor + blind Ø4.08 mm 4x14 SS dowel bore (0.80 mm roof, +0.30 mm max-pin spare)" },
+    endScrew:      { name: "4x14 mm Stainless Dowel Pin (Beam End Free-Spin Axle)", stl: "Hardware (uxcell 4x14 mm 304 SS)", plate: "On-Hand Hardware", layer: "Centerless-Ground 304 Stainless", hw: "Press-fits 3.8 mm into beam cheek + 4.6 mm into front cap (+0.50 mm play, Ø4.45 mm free-spin lyre bore!)" },
+    panDowel:      { name: "4x14 mm Stainless Dowel Pin (Pan-to-Lyre Mount)", stl: "Hardware (uxcell 4x14 mm 304 SS)", plate: "On-Hand Hardware", layer: "Centerless-Ground 304 Stainless", hw: "Presses vertically through 9.2 mm lyre pad into pan boss (0 screws, 0 inserts; hidden under rosette!)" },
+    endCap:        { name: "Domed End Cap (6.4 mm Dowel Stop)", stl: "part_axle_hardware_gold.stl", plate: "Plate 3 (Gold B)", layer: "0.20 mm Satin Gold", hw: "Blind Ø4.08x4.60 mm press-fit stop (+0.50 mm play around lyre, 0.98 mm web behind cabochon)" },
     browserCarrier:{ name: "Removable Computer Desk Plinth (Keyboard & Mouse)", stl: "part_browser_carrier.stl", plate: "Plate 5 (Monitor Kit)", layer: "0.20 mm Mahogany/Slate (0 Supports)", hw: "Tool-free tapered drop-in pan seat (0 bolts, 0 washers, 0 magnets)" },
     win0:          { name: "Desktop Computer Monitor & 5-Body LCD Screen", stl: "part_monitor_frame_slate.stl + win1_multibody/*.stl", plate: "Plate 5 (Grey/Slate)", layer: "0.20 mm Dual-Nozzle", hw: "16:10 monitor w/ webcam, power LED & snap-in 5-body LCD screen!" },
     win1:          { name: "Browser Window 2 (3 Tabs)", stl: "part_browser_windows_flat.stl", plate: "Plate 5 (Grey)", layer: "0.20 mm Light Grey", hw: "1.5mm rounded top, recessed skeleton bars" },
@@ -2449,9 +2498,11 @@
         { id:"plinthRing",    part: gpuParts.plinthRing,      m: M4.trans(36, 0, -16) },
         { id:"baseRing",      part: gpuParts.baseRing,        m: M4.trans(-66, -34, 36) },
         { id:"plinthBezel",   part: gpuParts.plinthBezel,     m: M4.mul(M4.trans(76, -16.5, 52), flatFaceUp) },
-        { id:"centerPin",     part: gpuParts.centerPin,       m: M4.mul(M4.trans(-18, 13.5, 44), flatFaceDn) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, 10.85, 42), flatFaceDn) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, 10.85, 42), flatFaceDn) }
+        { id:"centerPin",     part: gpuParts.centerPin,       m: M4.mul(M4.trans(-18, state.fasteningMode==="dowel_696zz" ? 16.1 : 13.5, 44), flatFaceDn) },
+        { id:"centerShaft6",  part: gpuParts.centerShaft6,    m: M4.trans(-7, 2.97, 52) },
+        { id:"rearCollar6",   part: gpuParts.rearCollar6,     m: M4.mul(M4.trans(22, 14.9, 58), flatFaceUp) },
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, state.fasteningMode==="dowel_696zz" ? 11.90 : 10.85, 42), flatFaceDn) },
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, state.fasteningMode==="dowel_696zz" ? 11.90 : 10.85, 42), flatFaceDn) }
       ];
       if (state.rearPlaque) arr.push({ id:"rearPlaque", part: gpuParts.rearBezelFlat, m: M4.trans(6, 0, 79) });
       return arr;
@@ -2527,14 +2578,18 @@
       { id:"finial",        part: gpuParts.finial,        m: M4.trans(0, sadY + ex * 24, 0) },
       { id:"beam",          part: gpuParts.beam,          m: beamMat },
       { id:"centerPin",     part: gpuParts.centerPin,     m: M4.mul(M4.trans(0, pivY, ex * 24), M4.rotZ(-rad)) },
-      { id:"endScrew",      part: gpuParts.endScrew,      m: M4.trans(lPinX - ex * 18, lPinY, -ex * 24) },
+      { id:"centerShaft6",  part: gpuParts.centerShaft6,  m: M4.mul(M4.trans(0, pivY, 0), M4.rotZ(-rad)) },
+      { id:"rearCollar6",   part: gpuParts.rearCollar6,   m: M4.mul(M4.trans(0, pivY, -ex * 22), M4.rotZ(-rad)) },
+      { id:"endScrew",      part: gpuParts.endScrew,      m: M4.trans(lPinX - ex * 18, lPinY, state.fasteningMode==="dowel_696zz" ? ex * 20 : -ex * 24) },
+      { id:"panDowel",      part: gpuParts.panDowel,      m: M4.mul(M4.trans(lPinX - ex * 18, lPinY - ex * 12, ex * 10), M4.rotZ(state.leftSwingDeg * Math.PI / 180)) },
       { id:"lyre",          part: gpuParts.lyre,          m: M4.mul(M4.trans(lPinX - ex * 18, lPinY, ex * 10), M4.rotZ(state.leftSwingDeg * Math.PI / 180)) },
       { id:"pan",           part: gpuParts.pan,           m: M4.mul(M4.trans(lPinX - ex * 18, lPinY, ex * 10), M4.mul(M4.rotZ(state.leftSwingDeg * Math.PI / 180), M4.trans(0, -hDrop + ex * 4, -padYc))) },
       { id:"endCap",        part: gpuParts.endCap,        m: M4.trans(lPinX - ex * 18, lPinY, ex * 32) },
       { id:"leftMarbleCoaster", part: gpuParts.leftMarbleCoaster, m: M4.mul(M4.trans(lPinX - ex * 18, lPinY, ex * 10), M4.mul(M4.rotZ(state.leftSwingDeg * Math.PI / 180), M4.trans(0, -hDrop + 3.4 + ex * 10, -padYc))) },
       { id:"browserGoldRing",   part: gpuParts.browserGoldRing,   m: M4.mul(M4.trans(lPinX - ex * 18, lPinY, ex * 10), M4.mul(M4.rotZ(state.leftSwingDeg * Math.PI / 180), M4.trans(0, -hDrop + 3.4 + (state.marbleCoaster ? 1.2 : 0) + ex * 14 + state.leftLiftFrac * 44.0, -padYc))) },
       { id:"browserCarrier",    part: gpuParts.browserCarrier,    m: M4.mul(M4.trans(lPinX - ex * 18, lPinY, ex * 10), M4.mul(M4.rotZ(state.leftSwingDeg * Math.PI / 180), M4.trans(0, -hDrop + 3.4 + (state.marbleCoaster ? 1.2 : 0) + ex * 16 + state.leftLiftFrac * 44.0, -padYc))) },
-      { id:"endScrew",      part: gpuParts.endScrew,      m: M4.trans(rPinX + ex * 18, rPinY, -ex * 24) },
+      { id:"endScrew",      part: gpuParts.endScrew,      m: M4.trans(rPinX + ex * 18, rPinY, state.fasteningMode==="dowel_696zz" ? ex * 20 : -ex * 24) },
+      { id:"panDowel",      part: gpuParts.panDowel,      m: M4.mul(M4.trans(rPinX + ex * 18, rPinY - ex * 12, ex * 10), M4.rotZ(state.rightSwingDeg * Math.PI / 180)) },
       { id:"lyre",          part: gpuParts.lyre,          m: M4.mul(M4.trans(rPinX + ex * 18, rPinY, ex * 10), M4.rotZ(state.rightSwingDeg * Math.PI / 180)) },
       { id:"pan",           part: gpuParts.pan,           m: M4.mul(M4.trans(rPinX + ex * 18, rPinY, ex * 10), M4.mul(M4.rotZ(state.rightSwingDeg * Math.PI / 180), M4.trans(0, -hDrop + ex * 4, -padYc))) },
       { id:"endCap",        part: gpuParts.endCap,        m: M4.trans(rPinX + ex * 18, rPinY, ex * 32) },
@@ -2558,7 +2613,7 @@
     }
     if (state.rearPlaque && gpuParts.rearPlaque) list.push({ id:"rearPlaque", part: gpuParts.rearPlaque, m: M4.trans(0, footY + nzP * ex * 18, nxP * ex * 18), quad: "rearPlaque" });
     if (ex > 0.02) {
-      list.push({ id:"ballastCover", part: gpuParts.ballastCover, m: M4.trans(0, -ex * 22, 0) });
+      list.push({ id:"ballastCover", part: gpuParts.ballastCover, m: M4.trans(0, footY - ex * 22, 0) });
       if (state.tieRod) list.push({ id:"tieRod", part: gpuParts.tieRod, m: M4.trans(0, ex * 10, 0) });
     }
     if (state.asmStep < 8) {
@@ -2567,8 +2622,8 @@
         plaqueBezel:2, plaque:2, rearPlaque:2,
         baseRing:3, column:3, tieRod:3, capitalCollar:3,
         saddle:4, dialInsert:4, finial:4,
-        beam:5, centerPin:5,
-        lyre:6, pan:6, endCap:6, endScrew:6,
+        beam:5, centerPin:5, centerShaft6:5, rearCollar6:5,
+        lyre:6, pan:6, endCap:6, endScrew:6, panDowel:6,
         leftMarbleCoaster:7, browserGoldRing:7, browserCarrier:7, win0:7, win1:7, win2:7, win3:7, plinthRing:7, plinthBody:7, plinthBezel:7, plinthTile:7,
         sculpture:8
       };
@@ -2611,7 +2666,7 @@
     if (isVic) {
       drawBrassPlaqueBg(g1, 1024, 256, 7, 11);
       g1.textAlign = "center"; g1.textBaseline = "middle";
-      // v42.0 Two-Line Hierarchy: Line 1 BIGGER bold headline + subtle star divider + Line 2 SMALLER sub-line!
+      // v43.0 Two-Line Hierarchy: Line 1 BIGGER bold headline + subtle star divider + Line 2 SMALLER sub-line!
       g1.fillStyle = "#160F08"; g1.font = "800 56px Georgia, 'Times New Roman', serif";
       g1.fillText(state.txtP1, 512, 82, 890);
       g1.strokeStyle = "#4A361A"; g1.lineWidth = 2.5;
@@ -3290,7 +3345,7 @@
     state.liftFrac += (targetLift - state.liftFrac) * 0.14;
     const targetLeftLift = state.leftLifted ? 1.0 : 0.0;
     state.leftLiftFrac += (targetLeftLift - state.leftLiftFrac) * 0.14;
-    const maxLim = state.tiltStops ? 12.0 : (state.landingPads ? 31.4 : 33.0);
+    const maxLim = state.tiltStops ? 12.0 : (state.landingPads ? (state.fasteningMode==="dowel_696zz" ? 29.0 : 31.4) : 33.0);
     if (state.rocking && !state.stlMode) {
       state.rockTime += 0.040;
       const damp = Math.exp(-state.rockTime * 0.40);
@@ -3299,8 +3354,9 @@
       if (state.rockTime > 9.0) { state.rocking = false; state.curTiltDeg = baseAng; }
     } else if (state.scaleMode === "pivoting" && !state.stlMode) {
       const targetAng = computeTargetTiltDeg();
-      const stiffness = state.useBearings ? 0.048 : 0.034;
-      const damping   = state.useBearings ? 0.86  : 0.74;
+      const hasBallBrg = (state.fasteningMode === "dowel_696zz" && state.scaleMode === "pivoting") || state.useBearings;
+      const stiffness = hasBallBrg ? 0.048 : 0.034;
+      const damping   = hasBallBrg ? 0.86  : 0.74;
       state.dynTiltVel = (state.dynTiltVel + (targetAng - state.curTiltDeg) * stiffness) * damping;
       state.curTiltDeg += state.dynTiltVel;
       if (state.curTiltDeg >  maxLim) { state.curTiltDeg =  maxLim; state.dynTiltVel *= -0.22; }
@@ -3309,7 +3365,7 @@
       state.curTiltDeg = state.tiltDeg;
     }
 
-    // v42.0 Damped side-to-side pendulum swing on BOTH lyre end pivots!
+    // v43.0 Damped side-to-side pendulum swing on BOTH lyre end pivots!
     const dTilt = state.curTiltDeg - state.prevTiltDeg;
     state.prevTiltDeg = state.curTiltDeg;
     if (state.scaleMode === "pivoting" && !state.stlMode) {
@@ -3459,7 +3515,7 @@
     const curLeft  = state.leftLifted   ? 2.9 : b.leftG;
     const curRight = state.statueLifted ? b.rightOffG : b.rightOnG;
     const net = curRight - curLeft;
-    const limit = state.tiltStops ? 12.0 : (state.landingPads ? 31.4 : 33.0);
+    const limit = state.tiltStops ? 12.0 : (state.landingPads ? (state.fasteningMode==="dowel_696zz" ? 29.0 : 31.4) : 33.0);
     if (Math.abs(net) < 1.2) return 0.0;
     return net > 0 ? limit : -limit;
   }
@@ -3479,18 +3535,23 @@
       `Right OFF: ~${bal.rightOffG.toFixed(1)}g vs ~${bal.leftG.toFixed(1)}g &rarr; ${offTxt}`;
 
     document.getElementById("metricsGrid").innerHTML = `
-      <div class="metric"><div class="k">Pivot Axles</div><div class="v">${state.endPivotMode==="screw_pin"?"2&times; M3 Screw-Pin Ends":(state.useBearings?"4&times; MR93ZZ Bearings":"Printed Sleeves")}</div></div>
-      <div class="metric"><div class="k">Tilt Travel Range</div><div class="v">${state.scaleMode==="pivoting"?(state.tiltStops?"&plusmn;12.0&deg; Short Stop":(state.landingPads?"&plusmn;31.4&deg; Full to Base":"&plusmn;33.0&deg; Full to Base")):"Fixed "+state.tiltDeg.toFixed(1)+"&deg;"}</div></div>
+      <div class="metric"><div class="k">On-Hand Hardware</div><div class="v">${state.fasteningMode==="dowel_696zz"?(state.scaleMode==="pivoting"?"2&times; 696ZZ + 5&times; 4&times;14 Dowels":"0 Brg + 5&times; 4&times;14 Dowels"):(state.fasteningMode==="m3_bolted"?(state.endPivotMode==="screw_pin"?"2&times; M3 Screw-Pin Ends":(state.endPivotMode==="mr93zz_bearing"?"4&times; MR93ZZ Bearings":"Printed Sleeves")):"0 Metal Parts")}</div></div>
+      <div class="metric"><div class="k">Tilt Travel Range</div><div class="v">${state.scaleMode==="pivoting"?(state.tiltStops?"&plusmn;12.0&deg; Short Stop":(state.landingPads?(state.fasteningMode==="dowel_696zz"?"&plusmn;29.0&deg; Full to Base":"&plusmn;31.4&deg; Full to Base"):"&plusmn;33.0&deg; Full to Base")):"Fixed "+state.tiltDeg.toFixed(1)+"&deg;"}</div></div>
       <div class="metric"><div class="k">Removable Mounts</div><div class="v">${state.statueMountMode==="gravity_pins"?"Gravity Pins (0 Magnets)":(state.statueMountMode==="dowels"?"6.5 mm Dowels":"M3&times;30 Bolt")}</div></div>
       <div class="metric"><div class="k">3D Printing</div><div class="v">Scale: 0 Supports | Statue: Tree</div></div>
     `;
     const estG = 295 + (state.basePinstripe ? 6 : 0) + (state.rearPlaque ? 5 : 0);
     const estPl = 6 + (state.basePinstripe ? 1 : 0);
     document.getElementById("filamentEst").textContent = `Est. ~${estG} g PETG • ${estPl} Plates (varies by infill/brims)`;
-    const brgTxt = (state.scaleMode === "pivoting" && state.fasteningMode === "m3_bolted") ? (state.endPivotMode === "mr93zz_bearing" && state.useBearings ? " + <strong>4&times; MR93ZZ</strong>" : (state.useBearings ? " + <strong>2&times; MR93ZZ (Ctr) + 2&times; M3 Screw-Pin Ends</strong>" : " + <strong>2&times; M3 Screw-Pin Ends</strong>")) : "";
+    const endTxt = state.endPivotMode === "mr93zz_bearing" && state.useBearings ? "4&times; MR93ZZ" : (state.endPivotMode === "screw_pin" ? (state.useBearings ? "2&times; MR93ZZ (Ctr) + 2&times; M3 Screw-Pin Ends" : "2&times; M3 Screw-Pin Ends") : (state.useBearings ? "2&times; MR93ZZ (Ctr) + Printed End Sleeves" : "Printed Double-D Sleeves"));
+    const brgTxt = (state.scaleMode === "pivoting" && state.fasteningMode === "m3_bolted") ? ` + <strong>${endTxt}</strong>` : "";
     const isBolt = (state.statueMountMode === "bolt_through");
     const ctrBolt = (state.scaleMode === "pivoting" && state.useBearings) ? "M3&times;25" : "M3&times;20";
-    document.getElementById("bomHud").innerHTML = state.fasteningMode === "m3_bolted"
+    document.getElementById("bomHud").innerHTML = state.fasteningMode === "dowel_696zz"
+      ? (state.scaleMode === "pivoting"
+          ? "BOM: <strong>2&times; 696ZZ (6&times;15&times;5)</strong> + <strong>5&times; 4&times;14 mm SS Dowels</strong> &bull; <strong>0 Screws</strong> &bull; <strong>0 Inserts</strong> &bull; <strong>0 Magnets</strong> (Bonded Column + Snap-Latch Lid)"
+          : "BOM: <strong>5&times; 4&times;14 mm SS Dowels</strong> + Printed Double-D Sleeves (<strong>0 Bearings, 0 Screws, 0 Inserts</strong> &bull; Bonded Column + Snap-Latch Lid)")
+      : state.fasteningMode === "m3_bolted"
       ? (state.tieRod
           ? (isBolt ? `BOM: <strong>1&times; M4&times;150</strong> + <strong>1&times; M3&times;30, 1&times; ${ctrBolt}, 2&times; M3&times;12, 3&times; M3&times;8</strong> + <strong>7&times; Inserts</strong>${brgTxt} &bull; <strong>0 Magnets</strong>` : `BOM: <strong>1&times; M4&times;150</strong> + <strong>1&times; ${ctrBolt}, 2&times; M3&times;12, 4&times; M3&times;8</strong> + <strong>7&times; Inserts</strong>${brgTxt} &bull; <strong>0 Magnets</strong>`)
           : `BOM: <strong>1&times; ${ctrBolt}, 4&times; M3&times;12, 5&times; M3&times;8</strong> + <strong>10&times; Inserts</strong>${brgTxt} &bull; <strong>0 Magnets</strong>`)
@@ -3574,7 +3635,7 @@
     canvas.width = oldW; canvas.height = oldH;
     renderScene(oldW, oldH, false);
     const a = document.createElement("a");
-    a.href = url; a.download = `Dr_Sladic_Scale_v42_0_${targetW}x${targetH}.png`; a.click();
+    a.href = url; a.download = `Dr_Sladic_Scale_v43_0_${targetW}x${targetH}.png`; a.click();
     toast(`Saved ${targetW}×${targetH} PNG render (${state.snapAspect})!`);
   });
 
@@ -3610,7 +3671,7 @@
   document.getElementById("snapAspect").addEventListener("change", e => { state.snapAspect = e.target.value; });
   document.getElementById("coinCavity").addEventListener("change", e => {
     state.coinCavity = e.target.checked;
-    if (state.coinCavity && state.statueMountMode === "bolt_through") { state.statueMountMode = "magnetic"; document.getElementById("statueMountMode").value = "magnetic"; }
+    if (state.coinCavity && state.statueMountMode === "bolt_through") { state.statueMountMode = "gravity_pins"; document.getElementById("statueMountMode").value = "gravity_pins"; }
     updateSidebarTextAndBOM();
   });
   document.getElementById("statueMountMode").addEventListener("change", e => {
@@ -3625,22 +3686,22 @@
   document.getElementById("statueInfill").addEventListener("change", e => { state.statueInfill = parseInt(e.target.value, 10); updateSidebarTextAndBOM(); });
   document.getElementById("chkPadWeight").addEventListener("change", e => {
     state.padWeight = e.target.checked;
-    if (state.padWeight && state.statueMountMode === "bolt_through") { state.statueMountMode = "magnetic"; document.getElementById("statueMountMode").value = "magnetic"; }
+    if (state.padWeight && state.statueMountMode === "bolt_through") { state.statueMountMode = "gravity_pins"; document.getElementById("statueMountMode").value = "gravity_pins"; }
     rebuildStaticSubAssemblies(); updateSidebarTextAndBOM();
   });
   document.getElementById("chkLeftTrim").addEventListener("change", e => { state.leftTrim = e.target.checked; updateSidebarTextAndBOM(); });
   document.getElementById("chkBearings").addEventListener("change", e => { state.useBearings = e.target.checked; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); });
-  document.getElementById("endPivotMode").addEventListener("change", e => { state.endPivotMode = e.target.value; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); toast(state.endPivotMode === "screw_pin" ? "M3x12 Screw-Pin End Pivots (Free Side-to-Side Swing)" : "Updated End Pivot Style"); });
+  document.getElementById("endPivotMode").addEventListener("change", e => { state.endPivotMode = e.target.value; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); toast(state.endPivotMode === "dowel_pin" ? "4×14 mm Stainless Dowel End Pivots (Free Swing, 0 Screws)" : (state.endPivotMode === "screw_pin" ? "Legacy M3×12 Screw-Pin End Pivots" : "Updated End Pivot Style")); });
   document.getElementById("btnSwingSides").addEventListener("click", () => {
     if (state.stlMode) { toast("Return to Parametric Assembly to test side swing"); return; }
     state.leftSwingVel += 3.1; state.rightSwingVel -= 3.1;
-    toast("Swinging both sides freely on M3 screw-pins!");
+    toast(state.fasteningMode === "dowel_696zz" ? "Swinging both sides freely on 4×14 mm stainless dowels!" : "Swinging both sides freely on end pivots!");
   });
   document.getElementById("chkTiltStops").addEventListener("change", e => { state.tiltStops = e.target.checked; updateSidebarTextAndBOM(); });
   document.getElementById("chkLandingPads").addEventListener("change", e => { state.landingPads = e.target.checked; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); });
   document.getElementById("chkMarbleCoaster").addEventListener("change", e => { state.marbleCoaster = e.target.checked; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); });
   document.getElementById("finialStyle").addEventListener("change", e => { state.finialStyle = e.target.value; rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); });
-  document.getElementById("browserStyle").addEventListener("change", e => { state.browserStyle = e.target.value; updateTextTextures(); rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); toast(state.browserStyle === "computer_monitor" ? "Clean Computer Screen (v42.0 Printable)" : "Classic 4-Window Browser Stack"); });
+  document.getElementById("browserStyle").addEventListener("change", e => { state.browserStyle = e.target.value; updateTextTextures(); rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); toast(state.browserStyle === "computer_monitor" ? "Clean Computer Screen (v43.0 Printable)" : "Classic 4-Window Browser Stack"); });
   [["chkBunFeet","bunFeet"],["chkDeckStringing","deckStringing"],["chkBullseye","bullseyeLevel"],["chkWeights","apothecaryWeights"],["chkLaceLyres","laceLyres"],["chkCabochons","pivotCabochons"],["chkBrowserRing","browserGoldRing"],["chkPanRosettes","panRosettes"],["chkColAbacus","colAbacus"],["chkWeightTray","weightTray"],["chkTrimWheels","trimWheels"],["chkAcornCaps","rearAcornCaps"],["chkPopupCard","popupCard"],["chkLedHalo","ledHalo"]].forEach(([id,key]) => {
     document.getElementById(id).addEventListener("change", e => { state[key] = e.target.checked; if (key === "ledHalo" || key === "bunFeet") updateFloorTexture(); rebuildStaticSubAssemblies(); updateSidebarTextAndBOM(); });
   });
@@ -3661,13 +3722,13 @@
   });
   document.getElementById("btnPresetFixed").addEventListener("click", () => {
     state.scaleMode = (state.scaleMode === "pivoting") ? "fixed" : "pivoting";
-    state.tiltDeg = (state.scaleMode === "fixed") ? 10.0 : 31.4;
+    state.tiltDeg = (state.scaleMode === "fixed") ? 10.0 : (state.fasteningMode === "dowel_696zz" ? 29.0 : 31.4);
     document.getElementById("scaleMode").value = state.scaleMode;
     document.getElementById("tiltDeg").value = state.tiltDeg;
     document.getElementById("btnPresetFixed").textContent = (state.scaleMode === "pivoting") ? "Switch to Fixed 10\u00B0" : "Switch to Pivoting";
     if (state.scaleMode === "fixed") { state.statueLifted = false; state.leftLifted = false; document.getElementById("btnLiftStatue").textContent = "Lift Off Right (Dr. Sladic)"; document.getElementById("btnLiftStatue").classList.remove("warn-on"); document.getElementById("btnLiftLeft").textContent = "Lift Off Left (Dr. Google)"; document.getElementById("btnLiftLeft").classList.remove("warn-on"); }
     updateSidebarTextAndBOM();
-    toast(state.scaleMode === "pivoting" ? "Pivoting Working Balance Mode (31.4°)" : "Fixed 10° Trophy Mode");
+    toast(state.scaleMode === "pivoting" ? `Pivoting Working Balance Mode (${state.tiltDeg.toFixed(1)}°)` : "Fixed 10° Trophy Mode");
   });
   document.getElementById("basePinstripe").addEventListener("change", e => { state.basePinstripe = e.target.checked; updateSidebarTextAndBOM(); });
   document.getElementById("rearPlaque").addEventListener("change", e => { state.rearPlaque = e.target.checked; updateSidebarTextAndBOM(); });
@@ -3790,7 +3851,20 @@
     document.getElementById(id).addEventListener("change", e => {
       state[id] = e.target.value;
       if (id === "scaleMode") document.getElementById("btnPresetFixed").textContent = (state.scaleMode === "pivoting") ? "Switch to Fixed 10\u00B0" : "Switch to Pivoting";
-      updateSidebarTextAndBOM();
+      if (id === "fasteningMode") {
+        if (state.fasteningMode === "dowel_696zz") {
+          state.endPivotMode = "dowel_pin"; state.useBearings = false; state.tieRod = false;
+          if (state.scaleMode === "pivoting") state.tiltDeg = 29.0;
+        } else if (state.fasteningMode === "m3_bolted") {
+          if (state.endPivotMode === "dowel_pin") state.endPivotMode = "screw_pin";
+          state.useBearings = true; state.tieRod = true;
+          if (state.scaleMode === "pivoting") state.tiltDeg = 31.4;
+        } else {
+          state.endPivotMode = "printed_sleeve"; state.useBearings = false; state.tieRod = false;
+        }
+        syncUIFromState();
+      }
+      rebuildStaticSubAssemblies(); updateSidebarTextAndBOM();
     });
   });
   document.getElementById("tieRod").addEventListener("change", e => { state.tieRod = e.target.checked; updateSidebarTextAndBOM(); });
@@ -3821,7 +3895,7 @@
     try {
       const o = {};
       PERSIST_KEYS.forEach(k => { o[k] = state[k]; });
-      localStorage.setItem("dr_sladic_v42_cfg", JSON.stringify(o));
+      localStorage.setItem("dr_sladic_v43_cfg", JSON.stringify(o));
     } catch (_) {}
   }
   function syncUIFromState() {
@@ -3850,9 +3924,30 @@
       } catch (_) {}
     }
     if (!loaded) {
-      try { const raw = localStorage.getItem("dr_sladic_v42_cfg"); if (raw) loaded = JSON.parse(raw); } catch (_) {}
+      try { const raw = localStorage.getItem("dr_sladic_v43_cfg"); if (raw) loaded = JSON.parse(raw); } catch (_) {}
     }
-    if (loaded) { Object.assign(state, loaded); syncUIFromState(); }
+    if (loaded) {
+      const ENUM_OK = {
+        scaleMode: ["pivoting", "fixed"],
+        fasteningMode: ["dowel_696zz", "m3_bolted", "zero_hardware"],
+        endPivotMode: ["dowel_pin", "screw_pin", "mr93zz_bearing", "printed_sleeve"],
+        finialStyle: ["asclepius_urn", "faceted_urn"],
+        browserStyle: ["computer_monitor", "classic_stack"],
+        statueMountMode: ["gravity_pins", "dowels", "bolt_through"],
+        palette: Object.keys(PALETTES),
+        studio: Object.keys(STUDIOS)
+      };
+      const NUM_RNG = { tiltDeg: [-31.4, 31.4], tolMm: [0.14, 0.32], insD: [4.0, 4.4], statueInfill: [15, 100] };
+      Object.entries(loaded).forEach(([k, v]) => {
+        if (ENUM_OK[k] && !ENUM_OK[k].includes(v)) return;
+        if (NUM_RNG[k]) {
+          if (!Number.isFinite(v)) return;
+          v = Math.max(NUM_RNG[k][0], Math.min(NUM_RNG[k][1], v));
+        }
+        state[k] = v;
+      });
+      syncUIFromState();
+    }
   }
   function buildShareHash() {
     const sp = new URLSearchParams();
@@ -3870,12 +3965,12 @@
   });
   const ASM_NOTES = [
     "",
-    "<strong>Step 1:</strong> Press 2&times; M3&times;5&times;4 inserts into base conical pockets, slide the 2 mitered gold pinstripe halves into Tier 1/2, pack 1/2-inch washers, bolt cover (2&times; M3&times;8) &amp; stick 4&times; 20 mm rubber feet.",
+    "<strong>Step 1:</strong> Slide the 2 mitered gold pinstripe halves into Tier 1/2, pack 1/2-inch washers into the base vault, tuck the ballast lid&rsquo;s 45&deg; left tongue under the base bevel and snap the right 20 mm PETG flex-latch shut (0 screws!) &amp; fit the 4&times; bun feet.",
     "<strong>Step 2:</strong> Drop the front gold bezel into the Tier 3 front slope and press the face-down plaque straight through to lock the bezel mechanically (clean solid rear slope).",
-    "<strong>Step 3:</strong> Seat satin-gold base ring, fluted column &amp; capital collar on the base tenon; thread the M4&times;150 mm steel tie-rod up through the bottom funnel.",
-    "<strong>Step 4:</strong> Snap navy arc dial into gold saddle, seat saddle on column tenon, tighten M4 hex nut inside crown pocket &amp; press the keyed 15 mm urn finial on top.",
-    "<strong>Step 5:</strong> Press 2&times; MR93ZZ bearings into saddle ears, slide swan-neck beam into clevis &amp; secure pointer cap with 1&times; M3&times;25 SHCS (or M3&times;20 + Double-D sleeve without bearings).",
-    "<strong>Step 6:</strong> Slip both lyre eyes (&Oslash;6.15 mm free-spin bore) onto the beam's integral &Oslash;5.60&times;5.35 mm pivot pins, run 2&times; M3&times;12 SHCS steel screws from rear through the pins into the front cap inserts (zero-bind +0.45 mm play so both sides rotate freely!), bolt pans (2&times; M3&times;8) &amp; snap rosettes.",
+    "<strong>Step 3:</strong> Dry-fit satin-gold base ring, fluted column &amp; capital collar onto the tall 13 mm base octagon tenon and bond permanently with CA glue or epoxy (0 M4 rod, 0 bolts!).",
+    "<strong>Step 4:</strong> Snap navy arc dial into gold saddle, bond saddle onto the 14.8 mm column top tenon, &amp; press the keyed 15 mm urn finial on top (0 nuts!).",
+    "<strong>Step 5:</strong> Press 2&times; 696ZZ (6&times;15&times;5 mm) bearings from outside into front &amp; rear saddle ears; press 1&times; 4&times;14 mm stainless dowel into the &Oslash;5.95 mm Double-D shaft, slide through bearings &amp; beam, and press on front pointer cap + rear collar!",
+    "<strong>Step 6:</strong> Press 2&times; 4&times;14 mm stainless dowels into beam rear cheeks, slip on both free-spin lyres (&Oslash;4.45 mm bore), press on front caps (+0.50 mm play!), then press 2&times; 4&times;14 mm dowels up through the 9.2 mm lyre pads into the pans (pierce the 1-layer bridge) &amp; snap flush rosettes!",
     "<strong>Step 7:</strong> Drop the removable computer desk (left) onto its tapered pan boss &amp; seat the gold plinth ring on the right pan; snap monitor + 5-body LCD screen.",
     "<strong>Step 8:</strong> Drop the full-res 68.0 mm QEM Dr. Sladic + tapered brown mahogany plinth (100% infill, 0 magnets, 0 coins) onto the right pan — lift and replace either side anytime!"
   ];
@@ -3893,7 +3988,12 @@
     Object.assign(state, DEFAULTS_SNAP);
     state.viewLayout = "assembled"; state.clipZ = 225; state.ortho = false; state.lightDeg = 42;
     state.explode = 0; state.wireframe = false; state.overhang = false; state.shadows = true;
-    state.layerLines = true; state.asmStep = 8;
+    state.layerLines = true; state.asmStep = 8; state.statueLifted = false; state.leftLifted = false;
+    state.rocking = false; state.leftSwingDeg = 0; state.rightSwingDeg = 0; state.leftSwingVel = 0; state.rightSwingVel = 0;
+    const blr = document.getElementById("btnLiftStatue"), bll = document.getElementById("btnLiftLeft");
+    if (blr) { blr.textContent = "Lift Off Right (Dr. Sladic)"; blr.classList.remove("warn-on"); }
+    if (bll) { bll.textContent = "Lift Off Left (Dr. Google)"; bll.classList.remove("warn-on"); }
+    clearCaliper();
     document.getElementById("viewLayout").value = "assembled";
     document.getElementById("clipZ").value = 225; document.getElementById("clipVal").textContent = "Off (Full)";
     document.getElementById("chkOrtho").checked = false;
@@ -3903,11 +4003,11 @@
     document.getElementById("chkShadows").checked = true; document.getElementById("chkLayers").checked = true;
     document.getElementById("asmStep").value = 8; document.getElementById("asmStepVal").textContent = "Step 8 / 8 (Complete)";
     document.getElementById("asmGuideBox").innerHTML = ASM_NOTES[8];
-    try { localStorage.removeItem("dr_sladic_v42_cfg"); history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
+    try { localStorage.removeItem("dr_sladic_v43_cfg"); history.replaceState(null, "", window.location.pathname + window.location.search); } catch (_) {}
     syncUIFromState();
     fullRebuild();
     setCameraPreset("hero");
-    toast("Reset all parameters & studio views to v42.0 defaults");
+    toast("Reset all parameters & studio views to v43.0 defaults");
   });
 
   // Auto-save whenever any sidebar control changes
@@ -3941,7 +4041,7 @@
       const a = document.createElement("a");
       const objUrl = URL.createObjectURL(blob);
       a.href = objUrl;
-      a.download = "Dr_Sladic_Scale_v42_0_turntable.webm";
+      a.download = "Dr_Sladic_Scale_v43_0_turntable.webm";
       a.click();
       setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
       toast("Saved 6-sec 360\u00B0 turntable WebM video!");
@@ -3960,9 +4060,9 @@
     const preset = {
       fileFormatVersion: "1",
       parameterSets: {
-        Dr_Sladic_Custom_v42_0: {
+        Dr_Sladic_Custom_v43_0: {
           view_mode: "assembled_preview", render_quality: "export",
-          doctor_style: "imported_stl", imported_stl_file: "dr_sladic_statue_v42.stl", imported_stl_is_raw: "false",
+          doctor_style: "imported_stl", imported_stl_file: "dr_sladic_statue_v43.stl", imported_stl_is_raw: "false",
           statue_mount_mode: state.statueMountMode,
           add_statue_weight_cavity: state.padWeight ? "true" : "false",
           statue_infill_pct: String(state.statueInfill),
@@ -3974,7 +4074,7 @@
           browser_style: state.browserStyle,
           monitor_url_text: (state.txtUrl || "DR. GOOGLE").trim().toUpperCase(),
           monitor_line1_text: ((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(0, 2).join(" ") || "14 OPEN"),
-          monitor_line2_text: ((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(2).join(" ") || "BROWSER TABS"),
+          monitor_line2_text: ((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(2).join(" ")),
           monitor_badge_text: ((state.txtTabs || "14").match(/\d+/) ? (state.txtTabs || "14").match(/\d+/)[0].slice(0, 3) : "14"),
           front_plaque_line1_text: (state.txtP1 || "Second Opinion to Dr. Google").trim(),
           front_plaque_line2_text: (state.txtP2 || "Dr. Sabina Sladic • Worth Her Weight").trim(),
@@ -4015,16 +4115,16 @@
     const blob = new Blob([JSON.stringify(preset, null, 2)], { type: "application/json" });
     const objUrl = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = objUrl;
-    a.download = "dr_sladic_scale_v42_0_custom.json"; a.click();
+    a.download = "dr_sladic_scale_v43_0_custom.json"; a.click();
     setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
-    toast("Downloaded dr_sladic_scale_v42_0_custom.json");
+    toast("Downloaded dr_sladic_scale_v43_0_custom.json");
   });
   document.getElementById("btnCopyCli").addEventListener("click", () => {
     // FIXED v13.0: Uniform quote escaping across EVERY string parameter for Windows CMD & PowerShell!
-    const q = v => `\\"${v}\\"`;
+    const q = v => `\\"${String(v).replace(/[\r\n]+/g, " ").replace(/\\/g, "\\\\").replace(/"/g, '\\\\"')}\\"`;
     const flags = [
       `-D doctor_style=${q("imported_stl")}`,
-      `-D imported_stl_file=${q("dr_sladic_statue_v42.stl")}`,
+      `-D imported_stl_file=${q("dr_sladic_statue_v43.stl")}`,
       `-D imported_stl_is_raw=false`,
       `-D statue_mount_mode=${q(state.statueMountMode)}`,
       `-D add_statue_weight_cavity=${state.padWeight}`,
@@ -4038,7 +4138,7 @@
       `-D browser_style=${q(state.browserStyle)}`,
       `-D monitor_url_text=${q((state.txtUrl || "DR. GOOGLE").trim().toUpperCase())}`,
       `-D monitor_line1_text=${q((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(0, 2).join(" ") || "14 OPEN")}`,
-      `-D monitor_line2_text=${q((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(2).join(" ") || "BROWSER TABS")}`,
+      `-D monitor_line2_text=${q((state.txtTabs || "14 OPEN BROWSER TABS").trim().toUpperCase().split(/\s+/).slice(2).join(" "))}`,
       `-D monitor_badge_text=${q((state.txtTabs || "14").match(/\d+/) ? (state.txtTabs || "14").match(/\d+/)[0].slice(0, 3) : "14")}`,
       `-D front_plaque_line1_text=${q((state.txtP1 || "Second Opinion to Dr. Google").trim())}`,
       `-D front_plaque_line2_text=${q((state.txtP2 || "Dr. Sabina Sladic • Worth Her Weight").trim())}`,
@@ -4112,7 +4212,7 @@
         accZ = (accZ + u16[offZ + i]) & 0xFFFF;
         const ox = mnX + (accX / 65535.0) * spX;
         const oy = mnY + (accY / 65535.0) * spY;
-        const oz = mnZ + (accZ / 65535.0) * spZ; // v42.0 FIXED: Base at exact Z=0.000 mm -> seated dead-flush onto 7.2 mm brown tapered pedestal (ZERO floating gap!)
+        const oz = mnZ + (accZ / 65535.0) * spZ; // v43.0 FIXED: Base at exact Z=0.000 mm -> seated dead-flush onto 7.2 mm brown tapered pedestal (ZERO floating gap!)
         pos[i*3]   = ox;
         pos[i*3+1] = oz;
         pos[i*3+2] = -oy;

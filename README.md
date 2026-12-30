@@ -1,4 +1,16 @@
-# Dr. Sladic — "Official Second Opinion to Dr. Google" Apothecary Scale (v42.0)
+# Dr. Sladic — "Official Second Opinion to Dr. Google" Apothecary Scale (v43.0)
+
+> **v43.0 Active Default Hardware BOM (100% Screw-Free / Insert-Free On-Hand Build):**
+> Use **`2× 696ZZ` (`6 × 15 × 5 mm`)** double-shielded ball bearings + **`5× 4 × 14 mm` 304 stainless steel dowel pins** + CA glue/epoxy on column tenons. **Zero** screws, **zero** nuts, **zero** brass heat-set inserts, **zero** M4 rod, **zero** magnets required. *(Older v15–v42 M3/M4/MR93ZZ tables below apply only when switching `fastening_mode = "m3_bolted"`.)*
+
+| Item (v43.0 Default) | Specification | Qty | Purpose |
+| :--- | :--- | :---: | :--- |
+| **Center Pivot Bearings** | **696ZZ** (`6 × 15 × 5 mm` double-shielded) | **2** | Front & rear fulcrum saddle ears (`20.0 mm` OD, `0.70 mm` inner lip) |
+| **Stainless Dowel Pins** | **4 × 14 mm** centerless-ground 304 SS | **5** | `1×` center shaft core, `2×` free-spin beam-end axles, `2×` pan-to-lyre mounts |
+| **Adhesive** | CA glue (superglue) or 2-part epoxy | — | Bonds Base → Base Ring → Column → Capital → Saddle tenons |
+| **Optional Ballast / Feet** | `1/2"` fender washers (`33 mm` cradles) | — | Inside zero-bridge snap-latch ballast lid |
+
+---
 
 The **v21.0 Certified 100%-Manifold QEM Repaired Statue Edition** incorporates every structural, printability, and aesthetic upgrade discovered across our multi-pass mechanical audits—ready to slice cleanly on your Bambu X2D in PETG with zero supports, zero glue, and zero manual slicer painting.
 
@@ -17,7 +29,7 @@ The **v21.0 Certified 100%-Manifold QEM Repaired Statue Edition** incorporates e
 
 ---
 
-## Consolidated Hardware BOM (`Dr_Sladic_v42_0_FullFigurine_TieRod_PETG` / `ClassicalBust`)
+## Legacy M3/M4 Hardware BOM *(only if switching `fastening_mode = "m3_bolted"`)*
 | Item | Specification | Qty | Purpose |
 | :--- | :--- | :---: | :--- |
 | **Column Tie-Rod** *(default)* | **M4×150 mm** threaded rod + 2× M4 nuts & washers | 1 | Compresses Base + Gold Base Ring + Column + Capital Collar + Saddle |
@@ -48,7 +60,7 @@ The **v21.0 Certified 100%-Manifold QEM Repaired Statue Edition** incorporates e
 
 ## High-Resolution Offline WebGL Studio Viewer (`Dr_Sladic_Scale_Configurator.html`)
 * **100% Offline Single-File PBR Engine (Zero CDNs):** Double-click `Dr_Sladic_Scale_Configurator.html` in any browser to inspect the model with Cook-Torrance GGX metallic reflections, smooth vertex normals, selectable **Standard / High / Ultra (4x)** mesh tessellation, and live **2K dynamic text textures** projected directly onto the navy front plaque, gold-framed `"Dr. Sladic"` plinth tile, and front browser window.
-* **Built-In High-Res `.stl` Inspector (Drag & Drop):** Drag any exported `.stl` from `STL_Export_v42_0_.../` directly onto the 3D viewport to inspect the exact OpenSCAD triangles, bounding-box dimensions (`X × Y × Z mm`), 256×256 mm Bambu X2D bed fit, and internal cavities using the **Z-Height Cross-Section Slicer**.
+* **Built-In High-Res `.stl` Inspector (Drag & Drop):** Drag any exported `.stl` from `STL_Export_v43_0_.../` directly onto the 3D viewport to inspect the exact OpenSCAD triangles, bounding-box dimensions (`X × Y × Z mm`), 256×256 mm Bambu X2D bed fit, and internal cavities using the **Z-Height Cross-Section Slicer**.
 * **4K UHD PNG Export:** Click **Save 4K PNG** to render a crisp `3840 × 2160` studio snapshot straight from WebGL.
 
 ---
@@ -166,7 +178,7 @@ The **v21.0 Certified 100%-Manifold QEM Repaired Statue Edition** incorporates e
 ## What's New in v16.0 (Victorian Heirloom Sculpture Style Integration)
 * **Complete Victorian Heirloom Material & Palette Integration (OpenSCAD + WebGL Studio):**
   * **Exact Heirloom Swatches:** Matte **Bisque Ivory (`#EAE2D3`)** sculpted statuette, patinated **Antique Brass (`#8E7345`)** ornate metalwork & engraved nameplates, **Burnished Mahogany (`#5C2B1B`)** multi-tiered pedestals with veined white marble slabs (`#F2EFE9`), and a seamless **Warm Studio Taupe (`#A99D8F`)** gallery studio backdrop.
-  * **New OpenSCAD Customizer Controls:** `aesthetic_theme` (`victorian_heirloom`, `classic_navy_gold`, `forest_gold`, `modern_copper`) and `add_victorian_filigree = true`, plus a dedicated `Dr_Sladic_v42_0_Victorian_Heirloom_PETG` JSON preset.
+  * **New OpenSCAD Customizer Controls:** `aesthetic_theme` (`victorian_heirloom`, `classic_navy_gold`, `forest_gold`, `modern_copper`) and `add_victorian_filigree = true`, plus a dedicated `Dr_Sladic_v43_0_Victorian_Heirloom_PETG` JSON preset.
 * **Printable Zero-Support Victorian Filigree Architecture (`add_victorian_filigree = true`):**
   * **Base Tier 3 Corner Acanthus Brackets:** 4 sculpted scrollwork brackets rising cleanly along the `51.95°` sloped corners (`0` supports).
   * **Ornate Bezel Corner Rosette Rivets:** Domed antique-brass corner rivets on the Front Plaque Bezel, Rear Plaque Bezel, and `"Dr. Sladic"` Plinth Bezel.
@@ -521,5 +533,30 @@ A third full 40-pass recursive sweep of v32.0 caught and resolved **8 final edge
   * **Anti-Bind Positive Stop:** Each **`M3 × 12 mm` SHCS steel screw** enters from the rear counterbore, reinforces the `Ø5.60 mm` pin as its steel axle core, and threads `3.85 mm` into the `M3×5×4` brass insert inside the `6.00 mm` front domed cap. Tightening the screw bottoms the cap solidly onto the `5.35 mm` pin tip (`Y = -5.25 mm`), locking in a **guaranteed `+0.45 mm` axial gap** so tightening the screw can **never** pinch or bind the lyres!
 * **Expanded Side-to-Side Swing Clearance (`+2.82 mm` at `±31.4°` Full Tilt):**
   * Expanded the beam end half-lap cutout (`d = 17.4 → 21.6 mm`), slenderized the outer beam neck (`8.8 → 7.8 mm`), and tucked the lyres' top Victorian shoulder volutes cleanly along the arch (`Z = -10.6 → -15.2 mm`), eliminating the `v41.0` `-1.67 mm` beam-vs-lyre collision at full tilt!
-* **Upgraded WebGL Studio (`Dr_Sladic_Scale_Configurator_v42_0.html`):**
+* **Upgraded WebGL Studio (`Dr_Sladic_Scale_Configurator.html *(historically v42.0)*`):**
   * Now renders **hollow annular bores** on both beam ends & lyre eyes, the **protruding `Ø5.60 × 5.35 mm` pivot pins**, and the **steel `M3 × 12 mm` pivot screws** (sliding cleanly apart in Exploded View), plus live **independent side-to-side pendulum swing physics** with a **"Swing Sides Free"** test button!
+
+---
+
+## What's New in v43.0 (100% Screw-Free & Insert-Free On-Hand Hardware Edition!)
+* **Zero Screws, Zero Nuts, Zero Heat-Set Inserts, Zero M4 Rod, Zero Magnets (`fastening_mode = "dowel_696zz"` default):**
+  * Uses **only** your on-hand **`2× 696ZZ` (`6 × 15 × 5 mm`) deep-groove ball bearings** + **`5× 4 × 14 mm` 304 stainless steel dowel pins**!
+* **Center Fulcrum Pivot (`2× 696ZZ` + `1× 4 × 14 mm` Dowel Core):**
+  * Saddle ears enlarged to **`20.0 mm` OD** (`2.44 mm` solid wall around each `15.12 mm` press-fit `696ZZ` pocket, properly subtracted inside `difference()`) with `0.70 mm` integral inner retaining lips so both bearings press flush from the outside and resist walking inward.
+  * Printed horizontally flat **`Ø5.95 mm` Double-D keyed shaft** (`L = 27.2 mm`) houses `1× 4 × 14 mm` stainless dowel pin straight down its core (spanning the entire `9.0 mm` beam + `1.60 mm` inside BOTH `696ZZ` bearings), driving the front pointer cap (`+1.70 mm` dial clearance, `+0.70 mm` socket spare) and locked by a press-fit rear retaining collar (`4.20 mm` body + `0.30 mm` thrust land, `3.60 mm` socket, `+0.40 mm` spare, `0.90 mm` rear web).
+* **Both Hanging Beam Ends (`2× 4 × 14 mm` Free-Spin Stainless Dowel Pins):**
+  * Each beam rear cheek has a blind `Ø4.08 × 3.80 mm` press-fit bore (`0.60 mm` closed rear skin on PEI bed).
+  * Each lyre eye has a smooth **`Ø4.45 mm` free-spin bore** (`+0.225 mm` radial clearance, `0.40 mm × 45°` chamfered mouths -> `~±0.28°` vertical hang deadband!).
+  * Front domed caps (`6.40 mm` thick, `0.98 mm` solid web behind cabochons) have a `4.60 mm` blind press-fit stop, locking in **`+0.50 mm` axial play** (`+0.20 mm` even on a `13.7 mm` short pin) so neither side binds.
+* **Dowel-Pinned Pans (`2× 4 × 14 mm` Stainless Dowels, `+0.30 mm` Oversized-Pin Spare):**
+  * Lyre bottom pads thickened to **`9.2 mm`** (`7.75 mm` dowel engagement in lyre + `6.45 mm` in pan boss, `0.80 mm` solid pan roof, `+0.30 mm` spare even on a `14.25 mm` oversized pin); `10 × 8 mm` rectangular anti-spin tenons lock pan orientation and snap-in brass floral rosettes hide the dowel ends cleanly (teardrop plug socket for zero-sag flat printing).
+  * Touchdown on the `Ø16 mm` brass landing pads occurs cleanly at **`±29.0°`** (`X = ±73.5 mm`, squarely on the felt cushion).
+  * `plate_gold_a_structural()` shifts the arched beam to `Y = +103` for a comfortable **`+7.0 mm` gap** above the `9.2 mm` lyre pads (`204.6 mm` total Y span on `256 mm` bed).
+* **Fixed `10°` Mode Dowel Compatibility (`Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG`):**
+  * In `dowel_696zz` + `scale_mode = "fixed"`, Double-D sleeves, front caps (`5.0 mm` blind bore), and beam end cheeks (`3.8 mm` blind bore) all switch to **`Ø4.08 mm` (`dowel_press_d`)** so the same `5× 4 × 14 mm` stainless dowels lock Fixed `10°` mode cleanly with zero bearings.
+* **Bonded Column & Saddle + Zero-Bridge Drop-In `45°` Tongue & `20 mm` PETG Snap-Latch Ballast Lid:**
+  * Base → Base Ring → Column → Capital Collar → Saddle lock via deep `13.0 mm` octagonal & `14.8 mm` square tenons bonded with CA glue or epoxy (zero M4 rod, zero bolts).
+  * Compact **`145.8 × 43.8 × 2.40 mm`** ballast lid drops directly into the existing vaulted bay (no `123 mm` rear tunnel bridge, solid unbroken rear mahogany base & LED channel!): left **`45°` tapered tongue** hooks under a matching `45°` receding wall in the base (`0°` overhang on base & lid), and a **`20 mm` integral PETG U-cantilever snap latch** (`0.83%` peak bending strain = `5.5×` PETG safety factor!) clicks into a `45°` right catch pocket.
+* **Updated Calibration Coupon (`fit_and_insert_test`) & Hardened `74`-Assert Suite:**
+  * Now includes **`696ZZ` (`Ø15.12 mm`)**, **dowel press-fit (`Ø4.08 mm`)**, **dowel free-spin (`Ø4.45 mm`)**, and **`Ø5.95 mm` Double-D shaft socket** test gauges right on the coupon, plus enum asserts for `fastening_mode` and `end_pivot_mode` and `tolerance_mm` sweep cleanliness from `0.14` to `0.32 mm`.
+* **Git-Ready `.gitignore`:** Pre-whitelists `!dr_sladic_statue_v43.stl` so `git add .` tracks the full-res statue automatically!

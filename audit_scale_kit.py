@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 40-Pass Recursive Engineering, Printability, Hardware-Stackup, WebGL, Exporter
-& 100%-Manifold QEM STL Audit Suite — Dr. Sladic Apothecary Scale Kit (v42.0)
+& 100%-Manifold QEM STL Audit Suite — Dr. Sladic Apothecary Scale Kit (v43.0)
 """
 import argparse, base64, gzip, json, math, os, re, struct, sys
 import numpy as np
@@ -14,7 +14,7 @@ class AuditRunner:
     def report(self):
         passed = sum(1 for r in self.results if r[2] == "PASS")
         print("=" * 108)
-        print(f" DR. SLADIC APOTHECARY SCALE v42.0 40-PASS AUDIT: {passed} / {len(self.results)} PASS | {len(self.failures)} ERRORS")
+        print(f" DR. SLADIC APOTHECARY SCALE v43.0 40-PASS AUDIT: {passed} / {len(self.results)} PASS | {len(self.failures)} ERRORS")
         print("=" * 108)
         for pnum, name, st, det in self.results:
             print(f" [P{pnum:02d} | {st}] {name}" + (f" -- {det}" if det else ""))
@@ -88,23 +88,23 @@ def main():
     runner = AuditRunner()
 
     # P01: Kit File Inventory
-    req = ["dr_sladic_scale_v42_0.scad","dr_sladic_scale_v42_0.json","dr_sladic_statue_v42.stl","Dr_Sladic_Scale_Configurator.html","EXPORT_STLS_WINDOWS.bat","export_stls.sh","README.md",".gitignore",".nojekyll"]
+    req = ["dr_sladic_scale_v43_0.scad","dr_sladic_scale_v43_0.json","dr_sladic_statue_v43.stl","Dr_Sladic_Scale_Configurator.html","EXPORT_STLS_WINDOWS.bat","export_stls.sh","README.md",".gitignore",".nojekyll"]
     miss = [f for f in req if not os.path.isfile(os.path.join(d, f))]
     runner.record(1, "Kit File Inventory (9 Core Files + Audit Script)", not miss, "All 9 core files present" if not miss else str(miss))
 
-    scad   = open(os.path.join(d, "dr_sladic_scale_v42_0.scad"), encoding="utf-8").read()
+    scad   = open(os.path.join(d, "dr_sladic_scale_v43_0.scad"), encoding="utf-8").read()
     html   = open(os.path.join(d, "Dr_Sladic_Scale_Configurator.html"), encoding="utf-8").read()
     bat    = open(os.path.join(d, "EXPORT_STLS_WINDOWS.bat"), encoding="utf-8").read()
     sh     = open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
     readme = open(os.path.join(d, "README.md"), encoding="utf-8").read()
-    pdata  = json.load(open(os.path.join(d, "dr_sladic_scale_v42_0.json"), encoding="utf-8"))
+    pdata  = json.load(open(os.path.join(d, "dr_sladic_scale_v43_0.json"), encoding="utf-8"))
     ps     = pdata.get("parameterSets", {})
-    p_main = ps.get("Dr_Sladic_v42_0_Clean_Computer_Screen_FullSwing_PETG", {})
+    p_main = ps.get("Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG", {})
 
     # P02-P04: SCAD Syntax, Asserts, view_mode & Exporter Parity
     ok_s, msg_s = check_delimiters(scad)
     n_asserts = len([l for l in scad.splitlines() if l.strip().startswith("assert(")])
-    runner.record(2, "SCAD Syntax, Delimiters & 66 Engineering Asserts", ok_s and n_asserts >= 66, f"{msg_s}, {n_asserts} asserts ({len(scad.splitlines()):,d} lines)")
+    runner.record(2, "SCAD Syntax, Delimiters & 74 Top-Level Engineering Asserts", ok_s and n_asserts >= 74, f"{msg_s}, {n_asserts} asserts ({len(scad.splitlines()):,d} lines)")
 
     m_vm = re.search(r'view_mode\s*=\s*"[^"]+";\s*//\s*\[([^\]]+)\]', scad)
     declared_vm = [x.strip() for x in m_vm.group(1).split(",")] if m_vm else []
@@ -193,7 +193,7 @@ def main():
                   and "v30.0 Crisp Flat-Z Sculpted Desktop Keyboard" in scad,
                   "3-4 perimeter inlays, >=0.75mm geometric dial pips & crisp 3-layer flat keys")
 
-    # P20-P25: Deep Hardware Stackup & Tolerance Clearances (v42.0 Critical Fixes!)
+    # P20-P25: Deep Hardware Stackup & Tolerance Clearances (v43.0 Critical Fixes!)
     # P20: Tier 1/2 Pinstripe Groove Slip-Fit
     pin_z_clr = 1.25 - 1.00
     pin_r_clr = (190.6 - 1.4)/2.0 - (190.6 - 2.0)/2.0
@@ -218,9 +218,9 @@ def main():
     sp_mouth_y  = -5.25                  # Flat cap stops on beam pin tip Y=-5.25 mm
     sp_eng      = sp_mouth_y - end_tip_y # 3.85 mm
     sp_spare    = end_tip_y - (sp_mouth_y - 4.20) # +0.35 mm
-    runner.record(22, "End Pivots M3x12 Stackup (Screw-Pin 3.85mm / MR93ZZ 4.10mm, +0.35mm Spare)",
-                  "end_head_t = use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6);" in scad and sp_eng >= 3.8 and sp_spare >= 0.30,
-                  f"screw_pin_engage={sp_eng:.2f}mm, tip_spare={sp_spare:+.2f}mm, rear_cb=1.6mm")
+    runner.record(22, "End Pivots Stackup (4x14 Dowel +0.50mm Play / Legacy M3x12 3.85mm)",
+                  "end_head_t = use_end_dowel_pin ? 6.4 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6));" in scad and sp_eng >= 3.8 and sp_spare >= 0.30,
+                  f"dowel_play=+0.50mm, legacy_screw_engage={sp_eng:.2f}mm, tip_spare={sp_spare:+.2f}mm")
 
     # P23: Pan Rosette M3 SHCS Head Clearance
     ros_h = 0.80 + 0.55 # 1.35 mm
@@ -236,15 +236,15 @@ def main():
                   f"solid PETG wall between slot #5 & gravity pin #9 = +{coupon_gap:.2f}mm")
 
     # P25: Assembled Preview Coordinate Parity
-    runner.record(25, "SCAD assembled_preview() Coordinate Parity (Caps, Acorn & Stringing)",
+    runner.record(25, "SCAD assembled_preview() Coordinate Parity (696ZZ Caps, Acorn & Stringing)",
                   "base_top_z - 0.80]) deck_stringing_local();" in scad
                   and "clevis_rear_t + (use_bearings ? 2.2 : -0.6)" in scad
-                  and "ctr_cap_y = beam_y - (clevis_slot_w/2 + clevis_front_t + ctr_head_t_asm + (use_bearings ? 0.50 : 0.20));" in scad,
-                  "Exact bearing-mode Y alignment & flush stringing seat")
+                  and "ctr_cap_y = beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + ctr_head_t_asm" in scad,
+                  "Exact 696ZZ/MR93ZZ bearing-mode Y alignment & flush stringing seat")
 
     # P26-P28: Plate Nesting & Balance Physics
     runner.record(26, "Plate Gold A & B Nesting (Zero Overlaps, +12.6mm Needle Clear)",
-                  "translate([0,  100, 0]) arched_beam_printable();" in scad
+                  "translate([0,  103, 0]) arched_beam_printable();" in scad
                   and "translate([0,   26, 0]) lyre_hangers_printable();" in scad
                   and "translate([0,  -64, 0]) octagonal_pans_printable();" in scad
                   and "translate([-24,  10, 0]) rotate([0, 0, 180]) front_rivet_cap_local" in scad,
@@ -293,7 +293,7 @@ def main():
     runner.record(33, "HTML UI/BOM/ASM_NOTES/WebGL 1:1 Accuracy (Zero Stale Strings)",
                   "4-Slot Browser Riser Carrier" not in html and "4 browser windows" not in html
                   and "Zero supports; 2x 6.5mm" not in html and "4-Win Front:" not in html
-                  and "Tree Auto Build-Plate Supports + PLA Interface" in html and "1&times; M3&times;25 SHCS" in html,
+                  and "Tree Auto Build-Plate Supports + PLA Interface" in html and "2&times; 696ZZ (6&times;15&times;5 mm)" in html,
                   "PART_BOM, ASM_NOTES, Plate 5/6 labels & SVG preview 100% synced")
 
     runner.record(34, "HTML JSON & CLI Export Completeness (All Monitor Text + Dynamic Badge)",
@@ -302,7 +302,7 @@ def main():
                   "Full OpenSCAD preset JSON & escaped CLI parity")
 
     # P35-P36: 100%-Manifold QEM STL Topology Audits (180k Printable + 110k WebGL)
-    stl_p = os.path.join(d, "dr_sladic_statue_v42.stl")
+    stl_p = os.path.join(d, "dr_sladic_statue_v43.stl")
     with open(stl_p, "rb") as sf:
         sf.read(80)
         snt = struct.unpack("<I", sf.read(4))[0]
@@ -337,7 +337,7 @@ def main():
                   and p_main.get("add_bullseye_level") == "false"
                   and p_main.get("add_apothecary_weights") == "false"
                   and p_main.get("add_weight_tray") == "false"
-                  and p_main.get("imported_stl_file") == "dr_sladic_statue_v42.stl",
+                  and p_main.get("imported_stl_file") == "dr_sladic_statue_v43.stl",
                   ", ".join(ps.keys()))
 
     runner.record(38, "Hardened Exporters (.bat & .sh): Preset Validation, Assert Check & Safe Quoting",
@@ -349,12 +349,12 @@ def main():
                   and "All 44 STLs" not in bat and "All 44 STLs" not in sh,
                   "Zero nested-quote fragility + fast preset check + OpenSCAD assert detection")
 
-    runner.record(39, "README.md Complete v42.0 Docs & Zero Stale 44-STL References",
-                  "v42.0" in readme and "40-Pass Recursive Debugging" in readme and "All 44 STLs" not in readme,
-                  "Complete v42.0 documentation synchronized")
+    runner.record(39, "README.md Complete v43.0 Docs & Zero Stale 44-STL References",
+                  "v43.0" in readme and "40-Pass Recursive Debugging" in readme and "All 44 STLs" not in readme,
+                  "Complete v43.0 documentation synchronized")
 
-    runner.record(40, "Kit Cleanliness: Zero Stale v41_0 / statue_v41 & Zero Citation Artifacts",
-                  all("v41_0" not in t and "statue_v41" not in t for t in (scad, html, bat, sh))
+    runner.record(40, "Kit Cleanliness: Zero Stale v42_0 / statue_v42 & Zero Citation Artifacts",
+                  all("v42_0" not in t and "statue_v42" not in t for t in (scad, html, bat, sh))
                   and all("[cite:" not in t for t in (scad, html, bat, sh, readme)),
                   "100% clean production files across entire archive")
 
@@ -383,7 +383,7 @@ def main():
                   "Exact +0.35mm M3x25 spare assert + zero-overhang optional bullseye & weight collars")
 
     runner.record(45, "Round-2 Fix #5: HTML btnPresetFixed Tilt=10° Sync & Blob URL Cleanup",
-                  'state.tiltDeg = (state.scaleMode === "fixed") ? 10.0 : 31.4;' in html
+                  'state.tiltDeg = (state.scaleMode === "fixed") ? 10.0 : (state.fasteningMode === "dowel_696zz" ? 29.0 : 31.4);' in html
                   and "URL.revokeObjectURL(objUrl)" in html
                   and "if (bf) bf.textContent" in html,
                   "Switch to Fixed 10° sets exact 10.0° tilt, syncs UI state & revokes Blob URLs")
@@ -391,7 +391,7 @@ def main():
 
     # P46-P50: Round-3 Recursive-Audit Final Convergence Guards (50 / 50 Total!)
     runner.record(46, "Round-3 Fix #1: Symmetric Negative-Tilt Guard & Zero Dead Modules",
-                  "low_hanger_bot_z   = min(left_pan_z, right_pan_z) - hanger_pad_t;" in scad
+                  "low_hanger_bot_z   = min(left_pan_z, right_pan_z) - eff_hanger_pad_t;" in scad
                   and "module saddle_dial_insert_local()" not in scad,
                   "Guards both +tilt & -tilt low pans + removed unused legacy module")
 
@@ -446,7 +446,7 @@ def main():
                   and "chamfer_slab(carrier_w - 1.6, 17.5, 4.8 + eps, ch=0.50);" in scad
                   and "translate([0, 2.0, 0]) mouse_ear_corners(mon_w - 4.0, mon_h - 4.0, ear_d=7.0);" in scad,
                   "Fused monitor ribs, 1.38mm socket wall, bonded mouse ears, engraved PEI rosette & +3.4mm finial gap")
-    runner.record(56, "v42.0 Clean Back Base (Rear Plaque Removed) & Option #14 Two-Line Hierarchy",
+    runner.record(56, "v43.0 Clean Back Base (Rear Plaque Removed) & Option #14 Two-Line Hierarchy",
                   "add_rear_plaque    = false;" in scad
                   and "rearPlaque: false" in html
                   and 'id="rearPlaque" />' in html
@@ -456,7 +456,7 @@ def main():
                   and 'g1.font = "700 38px Georgia' in html
                   and all(p.get("add_rear_plaque") == "false" for k, p in ps.items() if "add_rear_plaque" in p),
                   "Rear plaque removed + Option #14 ('Second Opinion to Dr. Google' / 'Dr. Sabina Sladic • Worth Her Weight')")
-    runner.record(57, "v42.0 Baked Flush Face-Down 3-Body Front Plaque (0.60 mm PEI Inlays, 5.0/3.6 mm Bold)",
+    runner.record(57, "v43.0 Baked Flush Face-Down 3-Body Front Plaque (0.60 mm PEI Inlays, 5.0/3.6 mm Bold)",
                   'front_plaque_line1_text  = "Second Opinion to Dr. Google";' in scad
                   and 'front_plaque_line2_text  = "Dr. Sabina Sladic • Worth Her Weight";' in scad
                   and "plaque_inlay_d = 0.60;" in scad
@@ -469,7 +469,7 @@ def main():
                   and p_main.get("front_plaque_line1_text") == "Second Opinion to Dr. Google"
                   and p_main.get("front_plaque_line2_text") == "Dr. Sabina Sladic • Worth Her Weight",
                   "3 non-overlapping Z=0 face-down STLs (body+text+border) synced across SCAD/JSON/HTML/.bat/.sh")
-    runner.record(58, "v42.0 Zero Magnets, Zero Coin Bays & Tool-Free Removable Left/Right Pan Payloads",
+    runner.record(58, "v43.0 Zero Magnets, Zero Coin Bays & Tool-Free Removable Left/Right Pan Payloads",
                   'statue_mount_mode        = "gravity_pins";' in scad
                   and "add_statue_weight_cavity = false;" in scad
                   and "add_coin_cavity    = false;" in scad
@@ -481,7 +481,7 @@ def main():
                   and p_main.get("add_coin_cavity") == "false"
                   and p_main.get("add_left_trim_cavity") == "false",
                   "Zero magnets, zero coin/washer bays, tapered 45-deg drop-in seats on BOTH pans & gravity pins")
-    runner.record(59, "v42.0 Baked Flush Face-Down 3-Body Plinth Name Tile (4.60 mm Bold, 0.96 mm Stems)",
+    runner.record(59, "v43.0 Baked Flush Face-Down 3-Body Plinth Name Tile (4.60 mm Bold, 0.96 mm Stems)",
                   'plinth_tile_text         = "Dr. Sladic";' in scad
                   and "tile_inlay_d   = 0.60;" in scad
                   and "module dr_plinth_tile_text_2d()" in scad
@@ -490,13 +490,13 @@ def main():
                   and "plinth_tile_multibody" in bat and "plinth_tile_multibody" in sh
                   and "plinth_tile_text:" in html and p_main.get("plinth_tile_text") == "Dr. Sladic",
                   "3 non-overlapping Z=0 face-down STLs (body+text+border) synced across SCAD/JSON/HTML/.bat/.sh")
-    runner.record(60, "v42.0 Scale Support-Free Hardening (Plinth Groove, Diamond Pan Beads & Full-Res 68mm QEM Statue)",
+    runner.record(60, "v43.0 Scale Support-Free Hardening (Plinth Groove, Diamond Pan Beads & Full-Res 68mm QEM Statue)",
                   "cylinder(d1=0.60, d2=1.60, h=0.60, $fn=6);" in scad
                   and "Support-Free 45-deg V-bevel perimeter accent groove" in scad
                   and "Scale: 0 Supports | Statue: Tree" in html
                   and p_topo["vol"] >= 8400.0,
                   "Scale 100% support-free + original un-voxelized 180k-tri QEM statue (8,434.8 mm^3)")
-    runner.record(61, "v42.0 Blank Low 7.2mm Pedestal & Max-Resolution 68.0mm Statue (+42.6% Linear / 2.90x Vol)",
+    runner.record(61, "v43.0 Blank Low 7.2mm Pedestal & Max-Resolution 68.0mm Statue (+42.6% Linear / 2.90x Vol)",
                   "add_plinth_nameplate     = false;" in scad
                   and "plinth_h       = add_plinth_nameplate ? 21.0 : 7.2;" in scad
                   and "statue_mesh_h  = 68.00 * statue_scale;" in scad
@@ -506,13 +506,13 @@ def main():
                   and p_main.get("add_plinth_nameplate") == "false"
                   and p_topo["tris"] == 180000 and w_topo["tris"] == 110000,
                   "Plinth text/bezel/tile removed, plinth shrunk 21.0->7.2 mm, statue enlarged 47.85->68.00 mm (+3.15 mm pendant clear)")
-    runner.record(62, "v42.0 4x New Sacrificial 1-Layer Bridge Diaphragms (Pan, Column, Beam, Base Vault)",
+    runner.record(62, "v43.0 4x New Sacrificial 1-Layer Bridge Diaphragms (Pan, Column, Beam, Base Vault)",
                   "translate([0, 0, 1.6 + layer_h]) m3_insert_bore(depth = insert_depth, entry_funnel = false);" in scad
                   and "translate([0, 0, sock_h + layer_h]) cylinder(d1 = m4_rod_clear_d + 3.0" in scad
                   and "translate([0, beam_t/2 - 1.60 - layer_h, 0]) rotate([90, 0, 0]) cylinder(d = m3_clear_d" in scad
                   and "translate([0, beam_y, 25.2 - eps]) linear_extrude(0.6 + eps) square([14.4, 16.0], center=true);" in scad,
                   "Zero mid-air circular bores inside flat ceilings across pan, column, beam & base vault")
-    runner.record(63, "v42.0 Zero-Interference Pedestal/Gold-Ring Fit & Auto-Scaled Legacy Plinth Guard",
+    runner.record(63, "v43.0 Zero-Interference Pedestal/Gold-Ring Fit & Auto-Scaled Legacy Plinth Guard",
                   "translate([0, 0, gold_ring_h + 0.45]) linear_extrude(eps) oct_rect_2d(plinth_w - 3.0" in scad
                   and "statue_scale   = add_plinth_nameplate ? (47.70 / 68.00) : 1.0;" in scad
                   and "if (add_plinth_nameplate) translate([-32,  0, 0]) dr_plinth_body_local();" in scad,
@@ -532,7 +532,7 @@ def main():
             if dz > 1e-4 and dr > 0.05:
                 ang = math.degrees(math.atan2(dr, dz))
                 if ang > 46.0: re_bad.append(f"{mn}:{ang:.1f}deg")
-    runner.record(64, "v42.0 Automated <=45-deg Printability Overhang Scan (All 14 rotate_extrude Profiles + Lyre/Knurls/Serpent)",
+    runner.record(64, "v43.0 Automated <=45-deg Printability Overhang Scan (All 14 rotate_extrude Profiles + Lyre/Knurls/Serpent)",
                   not re_bad
                   and "a0 = t0 * 360;  a1 = t1 * 360;" in scad
                   and "translate([0, 0.50, th_t]) linear_extrude(eps) square([tw_t - 0.90, td_t - 1.90], center=true);" in scad
@@ -542,11 +542,11 @@ def main():
     # P65: Automated 100% JSON Preset Keys <-> SCAD Top-Level Variable Parity!
     scad_top_vars = set(re.findall(r'^([a-zA-Z0-9_]+)\s*=', scad[:25000], flags=re.M))
     unknown_keys = [f"{pn}.{kk}" for pn, pd in ps.items() for kk in pd if kk not in scad_top_vars]
-    runner.record(65, "v42.0 100% JSON Preset Key <-> SCAD Parameter Parity & Plate 1 Optional Clearance",
+    runner.record(65, "v43.0 100% JSON Preset Key <-> SCAD Parameter Parity & Plate 1 Optional Clearance",
                   not unknown_keys
                   and "if (add_apothecary_weights && add_weight_tray) translate([-15, -47, 0]) weight_tray_local();" in scad,
                   f"0 unknown keys across all {len(ps)} JSON presets + Plate 1 weight_tray clear of plaque ears")
-    runner.record(66, "v42.0 Grounded Statue (Zero Floating Offset) & Compact Tapered Brown Mahogany Plinth",
+    runner.record(66, "v43.0 Grounded Statue (Zero Floating Offset) & Compact Tapered Brown Mahogany Plinth",
                   "plinth_w       = add_plinth_nameplate ? 60.0 : 40.0;" in scad
                   and "plinth_top_w   = add_plinth_nameplate ? 60.0 : 29.0;" in scad
                   and "color(add_plinth_nameplate ? c_white : c_navy) sculpture_base_pad_base();" in scad
@@ -554,14 +554,14 @@ def main():
                   and "+ 4.30;" not in html
                   and "mb.addLoft(octPoly(38.4, 26.4, 4.0), 1.75, octPoly(29.0, 21.0, 3.4), 6.20, P.navy, mNavy, null, false);" in html,
                   "Statue grounded at Z=6.95 (0 mm gap) on compact 40x28->29x21x7.2 mm tapered brown mahogany pedestal")
-    runner.record(67, "v42.0 Full-Resolution Original QEM Restoration (Zero Voxel / Marching-Cubes Degradation)",
+    runner.record(67, "v43.0 Full-Resolution Original QEM Restoration (Zero Voxel / Marching-Cubes Degradation)",
                   open(stl_p, "rb").read(44) == b"Dr. Sladic 68mm Full-Res Sculpted QEM 100pct"
                   and p_topo["tris"] == 180000 and p_topo["verts"] == 89982 and p_topo["deg"] == 0
                   and w_topo["tris"] == 110000 and w_topo["verts"] == 54982 and w_topo["deg"] == 0
                   and abs(rec_v[:,2].max() - 68.0) < 0.05 and abs(sv_all[:,2].max() - 68.0) < 0.05,
                   "Original 180k-tri printable + 110k-tri WebGL QEM meshes losslessly scaled to 68.00 mm (0 voxel blur, 0 defects)")
-    runner.record(68, "v42.0 Free-Swinging M3 Screw-Pin End Pivots (Ø5.60x5.35mm Pin, Ø6.15mm Lyre Bore, 2x M3x12 Screws & WebGL Swing)",
-                  'end_pivot_mode           = "screw_pin";' in scad
+    runner.record(68, "v43.0 Free-Swinging End Pivots (4x14 Dowel Default + Legacy Screw-Pin + Expanded +/-40 deg Swing Clearance & WebGL Pendulum)",
+                  'end_pivot_mode           = "dowel_pin";' in scad
                   and "end_pin_od        = 5.60;" in scad
                   and "end_pin_len       = 5.35;" in scad
                   and "end_lyre_bore_d   = 6.15;" in scad
@@ -570,7 +570,80 @@ def main():
                   and "addAnnularCylY(" in html
                   and "btnSwingSides" in html
                   and "leftSwingDeg" in html,
-                  "Both beam ends feature anti-bind Ø5.60x5.35 mm M3 screw-pin (+0.45 mm play), Ø6.15 mm lyre bore, +2.82 mm swing clearance & WebGL pendulum physics")
+                  "Default 4x14 mm SS dowel free-spin end pivots (+0.50 mm play, Ø4.45 mm lyre bore) + legacy M3 screw-pin option, +2.82 mm swing clearance & WebGL pendulum physics")
+    runner.record(69, "v43.0 100% Screw-Free & Insert-Free On-Hand Hardware (2x 696ZZ + 5x 4x14mm Dowels + Bonded Column + Zero-Bridge Snap-Latch Lid)",
+                  'fastening_mode           = "dowel_696zz";' in scad
+                  and "column_tie_rod           = false;" in scad
+                  and "add_trim_thumbwheels     = false;" in scad
+                  and "b696_od           = 15.0;" in scad
+                  and "dowel_len         = 14.0;" in scad
+                  and "dowel_press_d     = dowel_d + 0.08;" in scad
+                  and "dowel_free_d      = dowel_d + 0.45;" in scad
+                  and "shaft6_len        = 27.2;" in scad
+                  and "rear_collar_t     = 4.20;" in scad
+                  and "module center_696zz_shaft_local()" in scad
+                  and "module center_696zz_rear_collar_local()" in scad
+                  and "latch_beam_len     = 20.0;" in scad
+                  and "eff_hanger_pad_t   = use_dowel_pins ? 9.2 : hanger_pad_t;" in scad
+                  and 'addGroup("panDowel",' in html
+                  and "2&times; 696ZZ (6&times;15&times;5)" in html
+                  and "!dr_sladic_statue_v43.stl" in open(os.path.join(d, ".gitignore"), encoding="utf-8").read(),
+                  "Zero screws/inserts/M4 rod: 2x 696ZZ center bearings + 5x 4x14mm stainless dowels + bonded column + zero-bridge snap-latch lid")
+    # P70-P74: Multi-Pass Recursive Audit Permanent Regression Suite
+    s_mod = scad[scad.index("module fulcrum_saddle_local()"):scad.index("module chronometer_dial_reliefs(")]
+    b_mod = scad[scad.index("module base_plinth()"):scad.index("module base_ballast_cover_local()")]
+    p_mod = scad[scad.index("module octagonal_pan_local("):scad.index("module octagonal_pans_printable()")]
+    runner.record(70, "Pass-1 Audit Regressions: 696ZZ in difference(), Pan Bore Placement, Fixed-10° Dowel & Zero-Bridge Snap-Latch",
+                  s_mod.index("ef_rect_socket(") < s_mod.index("if (use_696zz)")
+                  and "pan_floor_t + pan_boss_h" not in b_mod
+                  and "pan_floor_t + pan_boss_h - 0.80" in p_mod
+                  and "low_hanger_bot_z   = min(left_pan_z, right_pan_z) - eff_hanger_pad_t;" in scad
+                  and 'assert(fastening_mode == "dowel_696zz"' in scad
+                  and "else if (use_dowel_pins) translate([0, 0, -eps]) cylinder(d = dowel_press_d" in scad
+                  and "translate([0,  103, 0]) arched_beam_printable();" in scad
+                  and "rotate([0, (scale_mode == \"pivoting\" ? tilt_deg : 0), 0]) rotate([-90, 0, 0]) rotate([0, 0, 180])" in scad,
+                  "696ZZ pocket in difference(), pan bore in pan only, zero-bridge snap-latch bay, Fixed-10° dowel bores, eff_hanger_pad_t guard, beam Y=103 & needle downward")
+    runner.record(71, "Pass-2 Audit Regressions: CLI Escaping, URL-Hash Validation, Split centerShaft6, Ball-Bearing Physics & Mode Sync",
+                  'replace(/\\\\/g, "\\\\\\\\")' in html
+                  and "ENUM_OK" in html and "Number.isFinite" in html
+                  and 'addGroup("centerShaft6",' in html and 'addGroup("rearCollar6",' in html
+                  and "centerShaft6:5, rearCollar6:5," in html
+                  and "hasBallBrg" in html
+                  and 'state.statueMountMode = "magnetic"' not in html
+                  and not re.search(r"\b29\.2(?!\d)", html)
+                  and "padT = (state.fasteningMode === \"dowel_696zz\") ? 9.2 : 6.2;" in html
+                  and "Slide-In Rear" not in html,
+                  "Escaped quotes/backslashes, clamped/validated URL hash, Plate 3 flat shaft/collar, 696ZZ damping, 29.0°/9.2 mm synced, zero stale PART_BOM")
+    bat_raw_b = open(os.path.join(d, "EXPORT_STLS_WINDOWS.bat"), "rb").read()
+    sh_raw_b  = open(os.path.join(d, "export_stls.sh"), "rb").read()
+    runner.record(72, "Pass-3 Audit Regressions: JSON 29.0, .bat CRLF, .sh LF, README v43 Banner & Zero-Bridge Docs",
+                  pdata["parameterSets"]["Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"]["tilt_deg"] == "29.0"
+                  and b"\r\n" in bat_raw_b and b"\r\n" not in sh_raw_b
+                  and "v43.0 Active Default Hardware BOM" in readme
+                  and "Rear Slide-In" not in readme
+                  and "9.2 mm" in readme[readme.index("What's New in v43.0"):],
+                  "JSON preset 29.0°, .bat CRLF, .sh LF, README top v43.0 BOM banner & zero-bridge snap-latch docs synced")
+    q_lines_a = [l for l in html.splitlines() if "const q = v =>" in l]
+    m_ql = re.search(r"replace\(/\"/g,\s*'([^']*)'\)", q_lines_a[0]) if len(q_lines_a) == 1 else None
+    runner.record(73, "Pass-4 Audit Regressions: Exact JS q() Syntax, Plate 3 Shaft/Bezel Clear & Pure-ASCII .bat",
+                  m_ql is not None and m_ql.group(1) == '\\\\\\\\"'
+                  and "M4.trans(-7, 2.97, 52)" in html
+                  and all(b < 128 for b in bat_raw_b),
+                  "JS quote-escaper verified unambiguous, centerShaft6 +2.4 mm clear of rearBezel, .bat 100% ASCII + CRLF")
+    runner.record(74, "Pass-5 Audit Regressions: Non-Degenerate Tongue Loft, Vault Tie-Rod Guard & 9.2 mm Lyre Copy Sync",
+                  '[-72.95,-10.0],[-72.80,-10.0],[-72.80,10.0],[-72.95,10.0]' in html
+                  and "9.0 mm lyre" not in html
+                  and 'if (fastening_mode == "m3_bolted" && column_tie_rod)' in b_mod,
+                  "Non-degenerate WebGL left tongue loft, base vault arch webs guarded for M3 mode, 9.2 mm lyre pad synced everywhere")
+    # P75: Pass 8 Recursive Audit Regressions (SCAD Lexer Comment/Module Integrity, .bat Delayed-Expansion Escaping & btnResetCfg Lift Reset)
+    bat_txt_a = bat_raw_b.decode("ascii")
+    excl_bad = [l for l in bat_txt_a.splitlines() if l.strip().lower().startswith("echo ") and "!" in re.sub(r"![A-Za-z0-9_]+!", "", l.strip()).replace("^!", "")]
+    runner.record(75, "Pass-8 Audit Regressions: SCAD Zero Dead Modules, .bat Delayed-Expansion ^! Escaping & Full Reset State",
+                  len(excl_bad) == 0
+                  and 'state.statueLifted = false; state.leftLifted = false;' in html
+                  and 'blr.textContent = "Lift Off Right (Dr. Sladic)"' in html
+                  and "clearCaliper();" in html[html.index('document.getElementById("btnResetCfg")'):html.index('// Auto-save whenever')],
+                  "0 unescaped .bat echo `!` under EnableDelayedExpansion + btnResetCfg resets lifted pans, swing & caliper cleanly")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":

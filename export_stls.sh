@@ -2,9 +2,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SCAD_FILE="${SCRIPT_DIR}/dr_sladic_scale_v42_0.scad"
-PRESET_FILE="${SCRIPT_DIR}/dr_sladic_scale_v42_0.json"
-PRESET_NAME="Dr_Sladic_v42_0_Clean_Computer_Screen_FullSwing_PETG"
+SCAD_FILE="${SCRIPT_DIR}/dr_sladic_scale_v43_0.scad"
+PRESET_FILE="${SCRIPT_DIR}/dr_sladic_scale_v43_0.json"
+PRESET_NAME="Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"
 DRY_RUN=0
 
 for arg in "$@"; do
@@ -14,7 +14,7 @@ for arg in "$@"; do
   fi
 done
 
-OUT_DIR="${SCRIPT_DIR}/STL_Export_v42_0_${PRESET_NAME}"
+OUT_DIR="${SCRIPT_DIR}/STL_Export_v43_0_${PRESET_NAME}"
 STAGE_DIR="${OUT_DIR}/_staging"
 MANIFEST="${OUT_DIR}/export_manifest.txt"
 
@@ -55,7 +55,7 @@ fi
 
 rm -rf "$STAGE_DIR"
 mkdir -p "${STAGE_DIR}/individual_parts" "${STAGE_DIR}/win1_multibody" "${STAGE_DIR}/front_plaque_multibody" "${STAGE_DIR}/plinth_tile_multibody" "${STAGE_DIR}/dr_sladic_multibody" "${OUT_DIR}/individual_parts" "${OUT_DIR}/win1_multibody" "${OUT_DIR}/front_plaque_multibody" "${OUT_DIR}/plinth_tile_multibody" "${OUT_DIR}/dr_sladic_multibody"
-echo "Dr. Sladic Zero-Defect Heirloom Scale v42.0 — STL Export Manifest" > "$MANIFEST"
+echo "Dr. Sladic Zero-Defect Heirloom Scale v43.0 — STL Export Manifest" > "$MANIFEST"
 
 render_one() {
   local mode="$1" dest="$2" logf="${STAGE_DIR}/_last_render.log"

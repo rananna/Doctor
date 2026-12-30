@@ -2,20 +2,20 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 REM ============================================================================
-REM Hardened Batch High-Res OpenSCAD STL Exporter — Dr. Sladic Scale v42.0
+REM Hardened Batch High-Res OpenSCAD STL Exporter -- Dr. Sladic Scale v43.0
 REM Exports 8 Plates + 40 Parts + 5 Win1 + 3 Front Plaque + 3 Plinth Tile + 2 Support-Free Statue STLs (61 Total)!
 REM Features: Preset JSON existence check, safe quoting, Manifold auto-detect,
 REM           assert() failure detection, atomic staging & export_manifest.txt!
 REM Usage:
 REM   EXPORT_STLS_WINDOWS.bat
 REM   EXPORT_STLS_WINDOWS.bat --dry-run
-REM   EXPORT_STLS_WINDOWS.bat Dr_Sladic_v42_0_Clean_Computer_Screen_Fixed_10deg_PETG
+REM   EXPORT_STLS_WINDOWS.bat Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG
 REM ============================================================================
 
 set "SCRIPT_DIR=%~dp0"
-set "SCAD_FILE=%SCRIPT_DIR%dr_sladic_scale_v42_0.scad"
-set "PRESET_FILE=%SCRIPT_DIR%dr_sladic_scale_v42_0.json"
-set "PRESET_NAME=Dr_Sladic_v42_0_Clean_Computer_Screen_FullSwing_PETG"
+set "SCAD_FILE=%SCRIPT_DIR%dr_sladic_scale_v43_0.scad"
+set "PRESET_FILE=%SCRIPT_DIR%dr_sladic_scale_v43_0.json"
+set "PRESET_NAME=Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"
 set "DRY_RUN=0"
 
 for %%A in (%*) do (
@@ -28,7 +28,7 @@ for %%A in (%*) do (
     )
 )
 
-set "OUT_DIR=%SCRIPT_DIR%STL_Export_v42_0_%PRESET_NAME%"
+set "OUT_DIR=%SCRIPT_DIR%STL_Export_v43_0_%PRESET_NAME%"
 set "STAGE_DIR=%OUT_DIR%\_staging"
 set "MANIFEST=%OUT_DIR%\export_manifest.txt"
 
@@ -41,16 +41,16 @@ set "USE_PRESET=0"
 if exist "%PRESET_FILE%" (
     findstr /C:"\"%PRESET_NAME%\"" "%PRESET_FILE%" >nul 2>&1
     if errorlevel 1 (
-        echo [ERROR] Preset "%PRESET_NAME%" not found in "%PRESET_FILE%"!
+        echo [ERROR] Preset "%PRESET_NAME%" not found in "%PRESET_FILE%"^!
         echo [INFO] Available presets:
-        echo        - Dr_Sladic_v42_0_Clean_Computer_Screen_FullSwing_PETG
-        echo        - Dr_Sladic_v42_0_Clean_Computer_Screen_Fixed_10deg_PETG
-        echo        - Dr_Sladic_v42_0_Zero_Hardware_Fixed_PETG
+        echo        - Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG
+        echo        - Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG
+        echo        - Dr_Sladic_v43_0_Zero_Hardware_Fixed_PETG
         echo        - Fit_and_Insert_Test_Coupon
         exit /b 1
     )
     set "USE_PRESET=1"
-    echo [INFO] Verified preset "%PRESET_NAME%" in dr_sladic_scale_v42_0.json
+    echo [INFO] Verified preset "%PRESET_NAME%" in dr_sladic_scale_v43_0.json
 )
 
 set "OPENSCAD="
@@ -114,7 +114,7 @@ mkdir "%STAGE_DIR%\front_plaque_multibody"
 mkdir "%STAGE_DIR%\plinth_tile_multibody"
 mkdir "%STAGE_DIR%\dr_sladic_multibody"
 
-echo Dr. Sladic Zero-Defect Heirloom Scale v42.0 — STL Export Manifest > "%MANIFEST%"
+echo Dr. Sladic Zero-Defect Heirloom Scale v43.0 -- STL Export Manifest > "%MANIFEST%"
 echo Date    : %DATE% %TIME% >> "%MANIFEST%"
 echo Preset  : %PRESET_NAME% >> "%MANIFEST%"
 echo Engine  : %OPENSCAD% %BACKEND_FLAG% >> "%MANIFEST%"
@@ -165,7 +165,7 @@ if "%USE_PRESET%"=="1" (
 set "R_ERR=!ERRORLEVEL!"
 findstr /I /C:"ASSERT FAIL" "!R_LOG!" >nul 2>&1
 if !ERRORLEVEL!==0 (
-    echo [ASSERT FAIL] !R_LABEL! tripped an OpenSCAD engineering guard!
+    echo [ASSERT FAIL] !R_LABEL! tripped an OpenSCAD engineering guard^!
     type "!R_LOG!"
     set /a FAIL_COUNT+=1
     exit /b 0
@@ -176,7 +176,7 @@ if !R_ERR! NEQ 0 (
     exit /b 0
 )
 if not exist "!R_DEST!" (
-    echo [FAIL] !R_LABEL! was not created by OpenSCAD!
+    echo [FAIL] !R_LABEL! was not created by OpenSCAD^!
     set /a FAIL_COUNT+=1
     exit /b 0
 )
