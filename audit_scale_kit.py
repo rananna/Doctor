@@ -14,7 +14,7 @@ class AuditRunner:
     def report(self):
         passed = sum(1 for r in self.results if r[2] == "PASS")
         print("=" * 108)
-        print(f" DR. SLADIC APOTHECARY SCALE v43.0 40-PASS AUDIT: {passed} / {len(self.results)} PASS | {len(self.failures)} ERRORS")
+        print(f" DR. SLADIC APOTHECARY SCALE v43.0 RECURSIVE AUDIT: {passed} / {len(self.results)} PASS | {len(self.failures)} ERRORS")
         print("=" * 108)
         for pnum, name, st, det in self.results:
             print(f" [P{pnum:02d} | {st}] {name}" + (f" -- {det}" if det else ""))
@@ -104,7 +104,7 @@ def main():
     # P02-P04: SCAD Syntax, Asserts, view_mode & Exporter Parity
     ok_s, msg_s = check_delimiters(scad)
     n_asserts = len([l for l in scad.splitlines() if l.strip().startswith("assert(")])
-    runner.record(2, "SCAD Syntax, Delimiters & 74 Top-Level Engineering Asserts", ok_s and n_asserts >= 74, f"{msg_s}, {n_asserts} asserts ({len(scad.splitlines()):,d} lines)")
+    runner.record(2, "SCAD Syntax, Delimiters & 75 Top-Level Engineering Asserts", ok_s and n_asserts >= 75, f"{msg_s}, {n_asserts} asserts ({len(scad.splitlines()):,d} lines)")
 
     m_vm = re.search(r'view_mode\s*=\s*"[^"]+";\s*//\s*\[([^\]]+)\]', scad)
     declared_vm = [x.strip() for x in m_vm.group(1).split(",")] if m_vm else []
@@ -657,7 +657,7 @@ def main():
         cl = re.sub(r'"[^"]*"', "", st.replace("^(","").replace("^)",""))
         cmd_depth = max(0, cmd_depth + cl.count("(") - cl.count(")"))
     runner.record(76, "Round-2 Pass-3: Zero Unescaped `)` in .bat Parenthesized CMD Blocks & Safe `where`",
-                  len(bad_parens) == 0 and cmd_depth == 0 and 'if "%%~dpP"=="" where "%%~P"' in bat_raw_b.decode("ascii"),
+                  len(bad_parens) == 0 and cmd_depth == 0 and 'if /I "%%~nxP"=="%%~P" where "%%~P"' in bat_raw_b.decode("ascii"),
                   f"0 CMD-crashing unescaped parens inside if/else/for blocks, end_depth={cmd_depth}")
     # P77: Snap-latch rib clearance (+/-52.8), bevel root overlap (-0.45) & full-thickness 2.8 mm flex slot
     bc_mod = scad[scad.index("module base_ballast_cover_local()"):scad.index("module landing_pad_local()")]
@@ -695,10 +695,10 @@ def main():
                   'cli_view_mode' in hidden_blk and 'active_view_mode' in hidden_blk
                   and full_presets_ok
                   and 'cli_view_mode=\\"!R_MODE!\\""' in bat_txt_80
-                  and 'findstr /C:"VIEW: !R_MODE!\\""' in bat_txt_80
+                  and 'findstr /L /C:"\\" VIEW: !R_MODE!\\""' in bat_txt_80
                   and '--plates-only' in bat_txt_80
                   and 'cli_view_mode=\\"${mode}\\"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
-                  and 'grep -Fq "VIEW: ${mode}\\""' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
+                  and 'grep -Fq "\\" VIEW: ${mode}\\""' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
                   "Hidden cli_view_mode/cli_render_quality bypasses -P>-D precedence + active VIEW match guard + --plates-only")
     # P81: Embedded .scad Byte-for-Byte SHA-256 Parity + Custom .scad Auto-No-Preset Support in .bat/.sh
     m_scad_b64 = re.search(r'const EMBEDDED_SCAD_GZ_B64 = "([A-Za-z0-9+/=]+)";', html)
@@ -718,9 +718,9 @@ def main():
     # P82: Round-3 Recursive Audit — Hardened .bat/.sh Exporters (Exact VIEW:" Guard, Checked xcopy, Bash 3.2 & set +e Safe)
     runner.record(82, "Round-3 Audit: Hardened .bat/.sh (shift Parser, Exact VIEW:\" Guard, Checked xcopy, Bash 3.2 Safe)",
                   ':PARSE_ARGS' in bat_txt_80 and 'set "COPY_ERR=0"' in bat_txt_80
-                  and 'findstr /C:"VIEW: !R_MODE!\\""' in bat_txt_80
+                  and 'findstr /L /C:"\\" VIEW: !R_MODE!\\""' in bat_txt_80
                   and 'set +e' in sh_txt_81 and '${PRESET_ARGS[@]+"${PRESET_ARGS[@]}"}' in sh_txt_81
-                  and 'grep -Fq "VIEW: ${mode}\\""' in sh_txt_81
+                  and 'grep -Fq "\\" VIEW: ${mode}\\""' in sh_txt_81
                   and 'All ${PASS_COUNT} STLs saved' in sh_txt_81,
                   "shift parser + unknown-flag guard + exact quoted VIEW match + locked-file xcopy protection + Bash 3.2/set-e safety")
     # P83: Round-3 Recursive Audit — HTML/SCAD Monitor Line-Split Parity, 1-Line Centering & Clean Lift-Button Reset
@@ -768,6 +768,25 @@ def main():
                   and 'grep -Fq "\\"${PRESET_NAME}\\": {"' in sh_txt_81
                   and "tr -d '[:space:]'" in sh_txt_81,
                   "Plate 4 statue Y=0 flush, 68 mm custom STL, shared splitMonitorLines(), strict preset check, Nightly priority & BSD wc -c safe")
+    # P87: Round-5 Audit — Zero Odd-Quote CMD Redirections (fixes FINDSTR Cannot open >nul), Interactive Menu & Plate 3 Fixed_10deg Parity
+    odd_redir = []
+    for li, ln in enumerate(bat_txt_80.splitlines(), 1):
+        s = ln.strip()
+        if not s or s.upper().startswith("REM ") or s.startswith(":"):
+            continue
+        m_rd = re.search(r'(\s+>nul|\s+2>&1|\s+>>\s*")', ln)
+        if m_rd:
+            prefix = ln[:m_rd.start()]
+            if prefix.count('"') % 2 != 0:
+                odd_redir.append((li, s[:80]))
+    runner.record(87, "Round-5 Audit: Even-Quote CMD Redirections (0 FINDSTR >nul Errors), Interactive Menu & Plate 3 Fixed_10deg Parity",
+                  len(odd_redir) == 0
+                  and ':MAIN_MENU' in bat_txt_80 and ':PRESET_MENU' in bat_txt_80
+                  and '--recommended' in bat_txt_80 and '--multibody-only' in bat_txt_80 and '--parts-only' in bat_txt_80 and '--coupon-only' in bat_txt_80
+                  and '--recommended' in sh_txt_81 and '--multibody-only' in sh_txt_81 and '--parts-only' in sh_txt_81 and '--coupon-only' in sh_txt_81
+                  and '(state.fasteningMode==="dowel_696zz" && state.scaleMode==="pivoting") ? 16.1 : 13.45' in html
+                  and '((state.scaleMode==="pivoting" && state.endPivotMode==="dowel_pin") ? 11.90 : 12.25)' in html,
+                  f"0 odd-quote CMD redirections (fixes FINDSTR Cannot open >nul/2>&1), 9-option interactive menu, %%~nxP PATH fix & Plate 3 Fixed_10deg flush")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":
