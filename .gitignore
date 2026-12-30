@@ -7,3 +7,5 @@ _staging/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+!dr_sladic_statue_v42.stl
