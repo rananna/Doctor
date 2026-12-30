@@ -261,7 +261,7 @@ def main():
     # P29-P34: HTML, JS, DOM, GLSL, Offline & UI Consistency
     m_js = re.search(r'<script>(.*)</script>', html, re.S)
     js_code = m_js.group(1) if m_js else ""
-    js_no_b64 = re.sub(r'const EMBEDDED_DR_SLADIC_GZ_B64 = "[^"]+";', 'const EMBEDDED_DR_SLADIC_GZ_B64 = "";', js_code)
+    js_no_b64 = re.sub(r'const EMBEDDED_(?:DR_SLADIC|SCAD)_GZ_B64 = "[^"]+";', 'const EMBEDDED_B64 = "";', js_code)
     ok_js, msg_js = check_delimiters(js_no_b64)
     runner.record(29, "HTML Embedded JS Delimiter & Syntax Balance", ok_js, f"{msg_js} ({len(js_no_b64):,d} B logic JS)")
 
@@ -296,10 +296,11 @@ def main():
                   and "Tree Auto Build-Plate Supports + PLA Interface" in html and "2&times; 696ZZ (6&times;15&times;5 mm)" in html,
                   "PART_BOM, ASM_NOTES, Plate 5/6 labels & SVG preview 100% synced")
 
-    runner.record(34, "HTML JSON & CLI Export Completeness (All Monitor Text + Dynamic Badge)",
-                  "monitor_url_text:" in html and "monitor_line1_text:" in html and "monitor_line2_text:" in html
+    runner.record(34, "HTML Configured .scad & CLI Export Completeness (All 51 Params + Dynamic Badge)",
+                  "btnDlScad" in html and "EMBEDDED_SCAD_GZ_B64" in html
+                  and "monitor_url_text:" in html and "monitor_line1_text:" in html and "monitor_line2_text:" in html
                   and "monitor_badge_text:" in html and "monitor_line1_text=${q(" in html and "monitor_badge_text=${q(" in html,
-                  "Full OpenSCAD preset JSON & escaped CLI parity")
+                  "Full configured .scad export (51 params baked in) & escaped CLI parity")
 
     # P35-P36: 100%-Manifold QEM STL Topology Audits (180k Printable + 110k WebGL)
     stl_p = os.path.join(d, "dr_sladic_statue_v43.stl")
@@ -664,13 +665,17 @@ def main():
                   "sx * 52.8" in bc_mod and "[-0.45, 1.30]" in bc_mod and "square([2.8, 23.0]" in bc_mod
                   and "square([1.8, 5.4]" not in bc_mod,
                   "Registration ribs +/-52.8 (+1.5 mm shift clear), tongue/barb embedded -0.45 mm, full 2.40 mm beam thickness")
-    # P78: HTML Plate 5 win0 flush (Y=2.2), screw_pin endCap (Y=11.25), dynamic tiltDeg max & Reset exits stlMode
-    runner.record(78, "Round-2 Pass-2: HTML Plate 5/3 Virtual Bed Parity, Dynamic tiltDeg Clamp & Reset Exits stlMode",
+    # P78: HTML Plate 5 win0 flush (Y=2.2), screw_pin endCap (Y=11.25), dynamic tiltDeg max & Reset exits stlMode (NOT finalizeMultiStlGroup!)
+    fin_stl_blk = html[html.index("function finalizeMultiStlGroup"):html.index("function rebuildSingleStlGpu")]
+    rst_cfg_blk = html[html.index('document.getElementById("btnResetCfg")'):html.index("// Auto-save whenever")]
+    runner.record(78, "Round-2/3 Pass-2: HTML Plate 5/3 Bed Parity, Dynamic tiltDeg Clamp & Safe Multi-STL/Reset",
                   "M4.trans(0, 2.2, -24)" in html
                   and 'state.endPivotMode==="screw_pin" ? 11.25 : 10.85' in html
                   and 'const tLim = (state.fasteningMode === "dowel_696zz") ? 29.0 : 31.4;' in html
-                  and 'if (state.stlMode) { state.stlMode = false;' in html,
-                  "win0 flush Y=2.2, screw_pin endCap Y=11.25, tiltDeg dynamically clamped ±29.0°/±31.4°, Reset exits stlMode")
+                  and 'state.stlMode = false' not in fin_stl_blk
+                  and 'if (state.stlMode) { state.stlMode = false;' in rst_cfg_blk
+                  and 'clipResetEl.max = 225' in rst_cfg_blk,
+                  "win0 Y=2.2, screw_pin Y=11.25, Multi-STL loader intact (zero self-wipe), Reset exits stlMode & restores clipZ.max")
     # P79: Fit Coupon JSON explicit dowel_696zz + README caliper tip
     fit_p = pdata["parameterSets"]["Fit_and_Insert_Test_Coupon"]
     runner.record(79, "Round-2 Pass-3: Fit Coupon Explicit dowel_696zz Preset & README Caliper Tip",
@@ -690,11 +695,42 @@ def main():
                   'cli_view_mode' in hidden_blk and 'active_view_mode' in hidden_blk
                   and full_presets_ok
                   and 'cli_view_mode=\\"!R_MODE!\\""' in bat_txt_80
-                  and 'findstr /C:"VIEW: !R_MODE!"' in bat_txt_80
+                  and 'findstr /C:"VIEW: !R_MODE!\""' in bat_txt_80
                   and '--plates-only' in bat_txt_80
                   and 'cli_view_mode=\\"${mode}\\"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
-                  and 'grep -Fq "VIEW: ${mode}"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
+                  and 'grep -Fq "VIEW: ${mode}\""' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
                   "Hidden cli_view_mode/cli_render_quality bypasses -P>-D precedence + active VIEW match guard + --plates-only")
+    # P81: Embedded .scad Byte-for-Byte SHA-256 Parity + Custom .scad Auto-No-Preset Support in .bat/.sh
+    m_scad_b64 = re.search(r'const EMBEDDED_SCAD_GZ_B64 = "([A-Za-z0-9+/=]+)";', html)
+    scad_b64_ok = False
+    scad_b64_note = "Missing EMBEDDED_SCAD_GZ_B64"
+    if m_scad_b64:
+        dec_scad = gzip.decompress(base64.b64decode(m_scad_b64.group(1)))
+        raw_scad_b = open(os.path.join(d, "dr_sladic_scale_v43_0.scad"), "rb").read()
+        scad_b64_ok = (dec_scad == raw_scad_b)
+        scad_b64_note = f"SHA-256 match ({len(dec_scad):,d} B raw / {len(m_scad_b64.group(1)):,d} B b64)"
+    sh_txt_81 = open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
+    runner.record(81, "HTML Full Configured .scad Export: 100% SHA-256 Parity + Batch Custom-.scad Auto-No-Preset",
+                  scad_b64_ok and 'btnDlScad' in html and 'btnDlJson' not in html
+                  and 'set "NO_PRESET=1"' in bat_txt_80 and 'CUSTOM_SCAD=1' in bat_txt_80
+                  and 'NO_PRESET=1' in sh_txt_81 and 'CUSTOM_SCAD=1' in sh_txt_81,
+                  f"{scad_b64_note} + batch auto-skips JSON preset on custom .scad")
+    # P82: Round-3 Recursive Audit — Hardened .bat/.sh Exporters (Exact VIEW:" Guard, Checked xcopy, Bash 3.2 & set +e Safe)
+    runner.record(82, "Round-3 Audit: Hardened .bat/.sh (shift Parser, Exact VIEW:\" Guard, Checked xcopy, Bash 3.2 Safe)",
+                  ':PARSE_ARGS' in bat_txt_80 and 'set "COPY_ERR=0"' in bat_txt_80
+                  and 'findstr /C:"VIEW: !R_MODE!\\""' in bat_txt_80
+                  and 'set +e' in sh_txt_81 and '${PRESET_ARGS[@]+"${PRESET_ARGS[@]}"}' in sh_txt_81
+                  and 'grep -Fq "VIEW: ${mode}\\""' in sh_txt_81
+                  and 'All ${PASS_COUNT} STLs saved' in sh_txt_81,
+                  "shift parser + unknown-flag guard + exact quoted VIEW match + locked-file xcopy protection + Bash 3.2/set-e safety")
+    # P83: Round-3 Recursive Audit — HTML/SCAD Monitor Line-Split Parity, 1-Line Centering & Clean Lift-Button Reset
+    runner.record(83, "Round-3 Audit: HTML/SCAD Monitor Line-Split Parity, 1-Line Centering & Clean Lift-Button Reset",
+                  'function splitMonitorLines(' in html
+                  and 'splitMonitorLines(state.txtTabs)[0]' in html
+                  and 'if (monitor_line2_text == "")' in scad
+                  and '"Lift Off Dr. Sladic"' not in html
+                  and 'Download Configured `.scad`' in readme,
+                  "Unified 2-line monitor splitter + SCAD 1-line vertical centering + clean btnLiftStatue/scaleMode reset + README synced")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":

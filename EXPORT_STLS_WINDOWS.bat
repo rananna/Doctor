@@ -4,12 +4,13 @@ setlocal EnableExtensions EnableDelayedExpansion
 REM ============================================================================
 REM Hardened Batch High-Res OpenSCAD STL Exporter -- Dr. Sladic Scale v43.0
 REM Exports 8 Plates + 40 Parts + 5 Win1 + 3 Front Plaque + 3 Plinth Tile + 2 Support-Free Statue STLs (61 Total)!
-REM Features: Preset JSON existence check, safe quoting, Manifold auto-detect,
-REM           assert() failure detection, atomic staging & export_manifest.txt!
+REM Features: Preset JSON existence check, Issue #4419 hidden CLI overrides, exact VIEW match guard,
+REM           Manifold auto-detect, assert() failure detection, atomic staging & export_manifest.txt!
 REM Usage:
 REM   EXPORT_STLS_WINDOWS.bat
 REM   EXPORT_STLS_WINDOWS.bat --dry-run
 REM   EXPORT_STLS_WINDOWS.bat --plates-only
+REM   EXPORT_STLS_WINDOWS.bat dr_sladic_scale_v43_0_custom.scad --plates-only
 REM   EXPORT_STLS_WINDOWS.bat Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG
 REM ============================================================================
 
@@ -19,20 +20,78 @@ set "PRESET_FILE=%SCRIPT_DIR%dr_sladic_scale_v43_0.json"
 set "PRESET_NAME=Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"
 set "DRY_RUN=0"
 set "PLATES_ONLY=0"
+set "NO_PRESET=0"
+set "CUSTOM_SCAD=0"
+set "PRESET_EXPLICIT=0"
+set "SCAD_STEM=dr_sladic_scale_v43_0"
 
-for %%A in (%*) do (
-    if /I "%%~A"=="--dry-run" (
-        set "DRY_RUN=1"
-    ) else if /I "%%~A"=="--plates-only" (
-        set "PLATES_ONLY=1"
-    ) else if exist "%%~A" (
-        set "SCAD_FILE=%%~fA"
-    ) else (
-        set "PRESET_NAME=%%~A"
-    )
+:PARSE_ARGS
+if "%~1"=="" goto ARGS_DONE
+set "ARG=%~1"
+if /I "!ARG!"=="--help" goto SHOW_HELP
+if /I "!ARG!"=="-h" goto SHOW_HELP
+if /I "!ARG!"=="--dry-run" (
+    set "DRY_RUN=1"
+    shift
+    goto PARSE_ARGS
 )
+if /I "!ARG!"=="--plates-only" (
+    set "PLATES_ONLY=1"
+    shift
+    goto PARSE_ARGS
+)
+if /I "!ARG!"=="--no-preset" (
+    set "NO_PRESET=1"
+    shift
+    goto PARSE_ARGS
+)
+if "!ARG:~0,2!"=="--" (
+    echo [ERROR] Unknown option: "!ARG!"
+    echo [INFO] Run with --help to see supported options.
+    exit /b 1
+)
+if /I "%~x1"==".scad" (
+    if not exist "%~1" (
+        echo [ERROR] SCAD file not found: "%~1"
+        exit /b 1
+    )
+    set "SCAD_FILE=%~f1"
+    set "SCAD_STEM=%~n1"
+    set "CUSTOM_SCAD=1"
+    shift
+    goto PARSE_ARGS
+)
+if exist "%~1\" (
+    echo [ERROR] Expected a .scad file or preset name, but got a directory: "%~1"
+    exit /b 1
+)
+if exist "%~1" (
+    set "SCAD_FILE=%~f1"
+    set "SCAD_STEM=%~n1"
+    set "CUSTOM_SCAD=1"
+    shift
+    goto PARSE_ARGS
+)
+set "PRESET_NAME=%~1"
+set "PRESET_EXPLICIT=1"
+shift
+goto PARSE_ARGS
 
-set "OUT_DIR=%SCRIPT_DIR%STL_Export_v43_0_%PRESET_NAME%"
+:SHOW_HELP
+echo Usage: EXPORT_STLS_WINDOWS.bat [options] [custom.scad] [PresetName]
+echo   --plates-only   Export only the 8 core build plates ^(skips 53 individual/multibody STLs^)
+echo   --no-preset     Use baked-in SCAD parameters ^(auto-enabled when passing a custom .scad^)
+echo   --dry-run       Verify OpenSCAD, preset, and target list without rendering
+echo   --help, -h      Show this usage help
+exit /b 0
+
+:ARGS_DONE
+if "%CUSTOM_SCAD%"=="1" if "%PRESET_EXPLICIT%"=="0" set "NO_PRESET=1"
+if "%NO_PRESET%"=="1" (
+    set "OUT_DIR=%SCRIPT_DIR%STL_Export_v43_0_%SCAD_STEM%"
+) else (
+    set "OUT_DIR=%SCRIPT_DIR%STL_Export_v43_0_%PRESET_NAME%"
+)
 set "STAGE_DIR=%OUT_DIR%\_staging"
 set "MANIFEST=%OUT_DIR%\export_manifest.txt"
 
@@ -42,7 +101,9 @@ if not exist "%SCAD_FILE%" (
 )
 
 set "USE_PRESET=0"
-if exist "%PRESET_FILE%" (
+if "%NO_PRESET%"=="1" (
+    echo [INFO] Using baked-in parameters from "%SCAD_FILE%" ^(skipping JSON preset^).
+) else if exist "%PRESET_FILE%" (
     findstr /C:"\"%PRESET_NAME%\"" "%PRESET_FILE%" >nul 2>&1
     if errorlevel 1 (
         echo [ERROR] Preset "%PRESET_NAME%" not found in "%PRESET_FILE%"^!
@@ -95,32 +156,45 @@ set "PLAQUE_MULTIBODY=part_front_plaque_body part_front_plaque_text part_front_p
 set "TILE_MULTIBODY=part_dr_plinth_tile_body part_dr_plinth_tile_text part_dr_plinth_tile_border"
 set "DOC_MULTIBODY=part_dr_sladic_pad_marble part_dr_sladic_statue_ivory"
 
+if "%USE_PRESET%"=="1" (
+    set "PRESET_LABEL=%PRESET_NAME%"
+) else (
+    set "PRESET_LABEL=none ^(baked-in SCAD parameters^)"
+)
+
 if "%DRY_RUN%"=="1" (
     echo [DRY-RUN] OpenSCAD   : "%OPENSCAD%" %BACKEND_FLAG%
     echo [DRY-RUN] SCAD       : "%SCAD_FILE%"
-    echo [DRY-RUN] Preset     : "%PRESET_NAME%" ^(UsePreset=%USE_PRESET%^)
+    echo [DRY-RUN] Preset     : !PRESET_LABEL! ^(UsePreset=%USE_PRESET%^)
+    echo [DRY-RUN] PlatesOnly : %PLATES_ONLY%
     echo [DRY-RUN] Out Dir    : "%OUT_DIR%"
     echo [DRY-RUN] Plates     : %CORE_PLATES%
-    echo [DRY-RUN] Parts      : %INDIVIDUAL_PARTS%
-    echo [DRY-RUN] Win1 Multi : %WIN1_MULTIBODY%
-    echo [DRY-RUN] Plaque Mlt : %PLAQUE_MULTIBODY%
-    echo [DRY-RUN] Tile Multi : %TILE_MULTIBODY%
-    echo [DRY-RUN] Doc Multi  : %DOC_MULTIBODY%
+    if "%PLATES_ONLY%"=="0" (
+        echo [DRY-RUN] Parts      : %INDIVIDUAL_PARTS%
+        echo [DRY-RUN] Win1 Multi : %WIN1_MULTIBODY%
+        echo [DRY-RUN] Plaque Mlt : %PLAQUE_MULTIBODY%
+        echo [DRY-RUN] Tile Multi : %TILE_MULTIBODY%
+        echo [DRY-RUN] Doc Multi  : %DOC_MULTIBODY%
+    )
     exit /b 0
 )
 
 if not exist "%OUT_DIR%" mkdir "%OUT_DIR%"
 if exist "%STAGE_DIR%" rmdir /s /q "%STAGE_DIR%"
 mkdir "%STAGE_DIR%"
-mkdir "%STAGE_DIR%\individual_parts"
-mkdir "%STAGE_DIR%\win1_multibody"
-mkdir "%STAGE_DIR%\front_plaque_multibody"
-mkdir "%STAGE_DIR%\plinth_tile_multibody"
-mkdir "%STAGE_DIR%\dr_sladic_multibody"
+if "%PLATES_ONLY%"=="0" (
+    mkdir "%STAGE_DIR%\individual_parts"
+    mkdir "%STAGE_DIR%\win1_multibody"
+    mkdir "%STAGE_DIR%\front_plaque_multibody"
+    mkdir "%STAGE_DIR%\plinth_tile_multibody"
+    mkdir "%STAGE_DIR%\dr_sladic_multibody"
+)
 
 echo Dr. Sladic Zero-Defect Heirloom Scale v43.0 -- STL Export Manifest > "%MANIFEST%"
 echo Date    : %DATE% %TIME% >> "%MANIFEST%"
-echo Preset  : %PRESET_NAME% >> "%MANIFEST%"
+echo SCAD    : %SCAD_FILE% >> "%MANIFEST%"
+echo Preset  : !PRESET_LABEL! >> "%MANIFEST%"
+echo Mode    : PlatesOnly=%PLATES_ONLY% >> "%MANIFEST%"
 echo Engine  : %OPENSCAD% %BACKEND_FLAG% >> "%MANIFEST%"
 echo -------------------------------------------------------------------------- >> "%MANIFEST%"
 
@@ -141,18 +215,23 @@ if !FAIL_COUNT! GTR 0 (
     exit /b 1
 )
 
-xcopy /Y /Q "%STAGE_DIR%\*.stl" "%OUT_DIR%\" >nul
-if not exist "%OUT_DIR%\individual_parts" mkdir "%OUT_DIR%\individual_parts"
-if not exist "%OUT_DIR%\win1_multibody" mkdir "%OUT_DIR%\win1_multibody"
-if not exist "%OUT_DIR%\front_plaque_multibody" mkdir "%OUT_DIR%\front_plaque_multibody"
-if not exist "%OUT_DIR%\plinth_tile_multibody" mkdir "%OUT_DIR%\plinth_tile_multibody"
-if not exist "%OUT_DIR%\dr_sladic_multibody" mkdir "%OUT_DIR%\dr_sladic_multibody"
+set "COPY_ERR=0"
+xcopy /Y /Q "%STAGE_DIR%\*.stl" "%OUT_DIR%\" >nul || set "COPY_ERR=1"
 if "%PLATES_ONLY%"=="0" (
-    xcopy /Y /Q "%STAGE_DIR%\individual_parts\*.stl" "%OUT_DIR%\individual_parts\" >nul
-    xcopy /Y /Q "%STAGE_DIR%\win1_multibody\*.stl" "%OUT_DIR%\win1_multibody\" >nul
-    xcopy /Y /Q "%STAGE_DIR%\front_plaque_multibody\*.stl" "%OUT_DIR%\front_plaque_multibody\" >nul
-    xcopy /Y /Q "%STAGE_DIR%\plinth_tile_multibody\*.stl" "%OUT_DIR%\plinth_tile_multibody\" >nul
-    xcopy /Y /Q "%STAGE_DIR%\dr_sladic_multibody\*.stl" "%OUT_DIR%\dr_sladic_multibody\" >nul
+    if not exist "%OUT_DIR%\individual_parts" mkdir "%OUT_DIR%\individual_parts"
+    if not exist "%OUT_DIR%\win1_multibody" mkdir "%OUT_DIR%\win1_multibody"
+    if not exist "%OUT_DIR%\front_plaque_multibody" mkdir "%OUT_DIR%\front_plaque_multibody"
+    if not exist "%OUT_DIR%\plinth_tile_multibody" mkdir "%OUT_DIR%\plinth_tile_multibody"
+    if not exist "%OUT_DIR%\dr_sladic_multibody" mkdir "%OUT_DIR%\dr_sladic_multibody"
+    xcopy /Y /Q "%STAGE_DIR%\individual_parts\*.stl" "%OUT_DIR%\individual_parts\" >nul || set "COPY_ERR=1"
+    xcopy /Y /Q "%STAGE_DIR%\win1_multibody\*.stl" "%OUT_DIR%\win1_multibody\" >nul || set "COPY_ERR=1"
+    xcopy /Y /Q "%STAGE_DIR%\front_plaque_multibody\*.stl" "%OUT_DIR%\front_plaque_multibody\" >nul || set "COPY_ERR=1"
+    xcopy /Y /Q "%STAGE_DIR%\plinth_tile_multibody\*.stl" "%OUT_DIR%\plinth_tile_multibody\" >nul || set "COPY_ERR=1"
+    xcopy /Y /Q "%STAGE_DIR%\dr_sladic_multibody\*.stl" "%OUT_DIR%\dr_sladic_multibody\" >nul || set "COPY_ERR=1"
+)
+if "!COPY_ERR!"=="1" (
+    echo [ERROR] Could not copy one or more STLs into "%OUT_DIR%" ^(close locked files in slicer^). Staging preserved at "%STAGE_DIR%".
+    exit /b 1
 )
 rmdir /s /q "%STAGE_DIR%"
 
@@ -184,7 +263,7 @@ if !R_ERR! NEQ 0 (
     set /a FAIL_COUNT+=1
     exit /b 0
 )
-findstr /C:"VIEW: !R_MODE!" "!R_LOG!" >nul 2>&1
+findstr /C:"VIEW: !R_MODE!\"" "!R_LOG!" >nul 2>&1
 if !ERRORLEVEL! NEQ 0 (
     echo [FAIL] !R_LABEL! rendered the wrong view ^(expected VIEW: !R_MODE!^)^!
     type "!R_LOG!"

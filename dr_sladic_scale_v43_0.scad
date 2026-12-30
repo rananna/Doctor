@@ -2685,10 +2685,15 @@ module scr_chrome_2d() {
         // 3. Main Active Browser Viewport (Z = -12.3 .. +3.9 mm): 100% PRINTABLE HERO 2-LINE BOLD TEXT!
         //    Line 1: "14 OPEN" (5.5 mm Bold -> ~0.96 mm stroke!)
         //    Line 2: "BROWSER TABS" (4.7 mm Bold -> ~0.82 mm stroke!)
-        translate([-1.2, -1.0])
-            text(monitor_line1_text, size = 5.5, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
-        translate([-1.2, -7.7])
-            text(monitor_line2_text, size = 4.7, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+        if (monitor_line2_text == "") {
+            translate([-1.2, -4.35])
+                text(monitor_line1_text, size = 5.8, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+        } else {
+            translate([-1.2, -1.0])
+                text(monitor_line1_text, size = 5.5, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+            translate([-1.2, -7.7])
+                text(monitor_line2_text, size = 4.7, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+        }
 
         // Clean Right-Side Scrollbar Track Frame + Thumb (purely geometric, 100% printable!)
         translate([scr_w/2 - 1.5, -4.2]) difference() {
