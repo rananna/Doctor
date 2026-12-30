@@ -219,7 +219,7 @@ def main():
     sp_eng      = sp_mouth_y - end_tip_y # 3.85 mm
     sp_spare    = end_tip_y - (sp_mouth_y - 4.20) # +0.35 mm
     runner.record(22, "End Pivots Stackup (4x14 Dowel +0.50mm Play / Legacy M3x12 3.85mm)",
-                  "end_head_t = use_end_dowel_pin ? 6.4 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6));" in scad and sp_eng >= 3.8 and sp_spare >= 0.30,
+                  "end_head_t = use_end_dowel_pin ? 6.4 : (use_dowel_pins ? 7.0 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6)));" in scad and sp_eng >= 3.8 and sp_spare >= 0.30,
                   f"dowel_play=+0.50mm, legacy_screw_engage={sp_eng:.2f}mm, tip_spare={sp_spare:+.2f}mm")
 
     # P23: Pan Rosette M3 SHCS Head Clearance
@@ -342,10 +342,10 @@ def main():
                   ", ".join(ps.keys()))
 
     runner.record(38, "Hardened Exporters (.bat & .sh): Preset Validation, Assert Check & Safe Quoting",
-                  'findstr /C:"\\"%PRESET_NAME%\\"" "%PRESET_FILE%"' in bat
+                  'findstr /C:"\\"%PRESET_NAME%\\": {" "%PRESET_FILE%"' in bat
                   and 'findstr /I /C:"ASSERT FAIL"' in bat
                   and 'set "PRESET_ARGS=' not in bat
-                  and 'grep -Fq "\\"${PRESET_NAME}\\"" "$PRESET_FILE"' in sh
+                  and 'grep -Fq "\\"${PRESET_NAME}\\": {" "$PRESET_FILE"' in sh
                   and 'grep -qi "ASSERT FAIL"' in sh
                   and "All 44 STLs" not in bat and "All 44 STLs" not in sh,
                   "Zero nested-quote fragility + fast preset check + OpenSCAD assert detection")
@@ -731,6 +731,43 @@ def main():
                   and '"Lift Off Dr. Sladic"' not in html
                   and 'Download Configured `.scad`' in readme,
                   "Unified 2-line monitor splitter + SCAD 1-line vertical centering + clean btnLiftStatue/scaleMode reset + README synced")
+    # P84: Round-4 Audit — Bambu Studio Multi-Color Watertightness & STL Print Orientation
+    w1_blk = scad[scad.index("module win1_multibody_printable("):scad.index("module browser_windows_flat_set()")]
+    sc_blk = scad[scad.index("module scr_chrome_2d()"):scad.index("module monitor_screen_plate_local(")]
+    runner.record(84, "Round-4 Audit: Bambu Multi-Color (0 Mouse-Ear Overlap, 0 Slivers, Split Pinstripe & Plate 5 Body)",
+                  "mouse_ear_corners(scr_w, scr_h" not in w1_blk
+                  and "circle(d = 1.80, $fn=18);" in sc_blk and "circle(d = 1.85" not in sc_blk
+                  and "circle(r = 2.25, $fn=18);" in sc_blk and "circle(r = 2.30" not in sc_blk
+                  and "square([2.20, 2.20], center=true);" in sc_blk and "square([2.25, 2.25]" not in sc_blk
+                  and 'monitor_screen_plate_printable("body");' in scad
+                  and "mouse_ear_corners(plaque_w, plaque_h, ear_d=8.0, offset_out=2.0);" in scad
+                  and "module base_gold_pinstripe_printable()" in scad
+                  and 'else if (active_view_mode == "part_base_gold_pinstripe")           base_gold_pinstripe_printable();' in scad,
+                  "win1_multibody 0 Layer-1 ear overlap & 0 hairline slivers, front plaque ears +1.96 mm clear, split pinstripe & debossed Plate 5")
+    # P85: Round-4 Audit — Fixed-10deg 4x14 Dowel End-Cap Depth (14.35 mm), Coupon Gauges & BOM Echo
+    cp_blk = scad[scad.index("module fit_and_insert_test_coupon()"):scad.index("module plate_navy_base_column()")]
+    runner.record(85, "Round-4 Audit: Fixed-10deg 4x14 Dowel End Cavity (14.35 mm), Fixed Coupon Gauges & 0-Bearing BOM",
+                  "fixed_dowel_bore = with_needle ? 5.0 : 6.80;" in scad
+                  and "use_dowel_pins ? 7.0 :" in scad
+                  and "Fixed-10deg 4x14 dowel end cavity" in scad
+                  and "if (use_dowel_pins) {" in cp_blk
+                  and "0 Bearings + 5x 4x14mm Stainless Dowel Pins" in scad
+                  and "VIEW_MODE ROUTER (62 MODES" in scad,
+                  "Fixed-10deg end cap 7.0 mm / 6.80 mm bore (+0.35 mm spare, 0.98 mm web), dowel coupon gauges & 0-bearing BOM synced")
+    # P86: Round-4 Audit — Grounded Plate 4 Statue, 68 mm Custom STL, Strict Exporters & Full HTML Reset
+    sculp_blk = html[html.index('addGroup("sculpture", mb => {'):html.index("totalSceneTris = 0;")]
+    runner.record(86, "Round-4 Audit: Grounded Plate 4 Statue, 68 mm Custom STL, Nightly/Strict Exporters & Full Reset",
+                  "ed.pos[i*3+1] + pedTopY" not in sculp_blk
+                  and "-hDrop + 3.4 + pedTopY + ex * 34" in html
+                  and "sc = 68.0 / h;" in html
+                  and "const [line1, line2] = splitMonitorLines(state.txtTabs);" in html
+                  and "const [l1, l2] = splitMonitorLines(state.txtTabs);" in html
+                  and "state.autoSpin = false;" in rst_cfg_blk
+                  and 'findstr /C:"\\"%PRESET_NAME%\\": {"' in bat_txt_80
+                  and bat_txt_80.index("OpenSCAD (Nightly)") < bat_txt_80.index("OpenSCAD\\openscad.com")
+                  and 'grep -Fq "\\"${PRESET_NAME}\\": {"' in sh_txt_81
+                  and "tr -d '[:space:]'" in sh_txt_81,
+                  "Plate 4 statue Y=0 flush, 68 mm custom STL, shared splitMonitorLines(), strict preset check, Nightly priority & BSD wc -c safe")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":

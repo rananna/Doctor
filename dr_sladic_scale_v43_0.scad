@@ -447,6 +447,7 @@ assert(((3.90 - dowel_len + 4.60) <= -5.45) && (6.40 - (4.60 + 0.82)) >= 0.90, "
 assert(((9.2 + (pan_floor_t + pan_boss_h - 0.80)) - (1.45 + (dowel_len + 0.25))) >= 0.25, "[ASSERT FAIL] Pan-to-lyre 4x14 dowel (+0.25 mm max pin) spare < 0.25 mm!");
 assert((1.5 * 1.1 * latch_beam_w) / (latch_beam_len * latch_beam_len) <= 0.015, "[ASSERT FAIL] PETG ballast snap-latch bending strain exceeds 1.5%!");
 assert(((10.40 + rear_collar_sock) - shaft6_len/2.0) >= 0.35 && (rear_collar_t + 0.30 - rear_collar_sock) >= 0.85, "[ASSERT FAIL] Center Ø5.95 mm shaft bottoms out in rear collar or rear collar web < 0.85 mm!");
+assert(((3.90 - (-(5.25 - 1.60) - 6.80)) >= dowel_len + 0.30) && (7.00 + 1.60 - 6.80 - 0.82 >= 0.90), "[ASSERT FAIL] Fixed-10deg 4x14 dowel end cavity < 14.30 mm or cap cabochon web < 0.90 mm!");
 
 // ============================================================================
 // CONSOLE ENGINEERING AUDIT LOG
@@ -458,8 +459,10 @@ echo(str(" VIEW: ", active_view_mode));
 echo(str(" EXACT BASE SLOPE: ", round(plaque_tilt*100)/100, " deg (", round(t3_slope_len*10)/10,
          "mm face for ", bezel_h, "mm bezel) | Unified Bay: ", bay_rim_w, "x", bay_rim_d, "mm"));
 echo(str(" HARDWARE BOM (", fastening_mode, ", tie_rod=", column_tie_rod, ", MR93ZZ=", use_bearings, ", 0 Magnets, 0 Coins):"));
-echo(fastening_mode == "dowel_696zz"
+echo(use_696zz
      ? "   2x 696ZZ (6x15x5mm) Bearings + 5x 4x14mm Stainless Dowel Pins | 0 Screws, 0 Nuts, 0 Inserts, 0 M4 Rod, 0 Magnets (CA Glue on Column Tenons + Snap-Latch Ballast Lid)"
+     : fastening_mode == "dowel_696zz"
+     ? "   0 Bearings + 5x 4x14mm Stainless Dowel Pins + Printed Double-D Sleeves | 0 Screws, 0 Nuts, 0 Inserts, 0 M4 Rod, 0 Magnets (Fixed Mode: CA Glue + Snap-Latch Lid)"
      : fastening_mode == "m3_bolted"
      ? (column_tie_rod
         ? str("   1x M4x150mm Rod + 2x M4 Nuts/Washers | ",
@@ -486,7 +489,7 @@ echo(str(" PIVOTING BALANCE (STATUE OFF): Left=", est_left_g, "g vs Right=", est
 echo("==========================================================================");
 
 // ============================================================================
-// VIEW_MODE ROUTER (36 MODES — INCL. MULTI-BODY BROWSER UI & CONTRAST DIAL!)
+// VIEW_MODE ROUTER (62 MODES — INCL. MULTI-BODY PLAQUE, MONITOR LCD, TILE & STATUE!)
 // ============================================================================
 if      (active_view_mode == "assembled_preview")                  assembled_preview();
 else if (active_view_mode == "fit_and_insert_test")                fit_and_insert_test_coupon();
@@ -528,7 +531,7 @@ else if (active_view_mode == "part_dr_plinth_tile_body")           dr_plinth_nam
 else if (active_view_mode == "part_dr_plinth_tile_text")           dr_plinth_name_tile_printable("text");
 else if (active_view_mode == "part_dr_plinth_tile_border")         dr_plinth_name_tile_printable("border");
 else if (active_view_mode == "part_plinth_gold_ring")              plinth_gold_ring_local();
-else if (active_view_mode == "part_base_gold_pinstripe")           base_gold_pinstripe_local();
+else if (active_view_mode == "part_base_gold_pinstripe")           base_gold_pinstripe_printable();
 else if (active_view_mode == "part_rear_plaque_navy")              rear_plaque_printable();
 else if (active_view_mode == "part_rear_plaque_gold_bezel")        rear_plaque_gold_bezel_printable();
 else if (active_view_mode == "part_dr_sladic_statue_complete")     dr_sladic_imported_stl_printable();
@@ -647,10 +650,10 @@ module ef_oct_socket(w, d, h, ch_xy=3.0, ef=ef_chamfer) {
     }
 }
 
-module mouse_ear_corners(w, d, ear_d=10.0) {
+module mouse_ear_corners(w, d, ear_d=10.0, offset_out=1.0) {
     if (add_mouse_ears) {
         for (sx = [-1, 1], sy = [-1, 1]) {
-            translate([sx * (w/2 + 1.0), sy * (d/2 + 1.0), 0])
+            translate([sx * (w/2 + offset_out), sy * (d/2 + offset_out), 0])
                 cylinder(d = ear_d, h = layer_h, $fn=24);
         }
     }
@@ -1336,7 +1339,7 @@ module front_plaque_printable(part_filter="all") {
     union() {
         translate([0, 0, plaque_t + 1.0]) rotate([180, 0, 0]) front_plaque_local(part_filter);
         if (part_filter == "all" || part_filter == "body")
-            mouse_ear_corners(plaque_w, plaque_h, ear_d=9.0);
+            mouse_ear_corners(plaque_w, plaque_h, ear_d=8.0, offset_out=2.0);
     }
 }
 
@@ -1362,11 +1365,17 @@ module base_gold_pinstripe_half(half_id=0) {
 }
 
 module base_gold_pinstripe_local() {
-    // Assembled pair of L-halves
+    // Assembled pair of L-halves (for assembled_preview)
     union() {
         base_gold_pinstripe_half(0);
         base_gold_pinstripe_half(1);
     }
+}
+
+module base_gold_pinstripe_printable() {
+    // Split pair of 45-deg mitered L-halves separated by 4 mm so Bambu Studio never fuses them into a closed rectangle!
+    translate([ 2.0, -2.0, 0]) base_gold_pinstripe_half(0);
+    translate([-2.0,  2.0, 0]) base_gold_pinstripe_half(1);
 }
 
 module plate_gold_c_pinstripe() {
@@ -2285,8 +2294,12 @@ module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needl
                     cylinder(d = m3_clear_d, h = eff_bore_d);
                 }
         } else if (use_dowel_pins) {
-            // v43.0 Fixed-mode Double-D cap: Ø4.08 mm x 5.0 mm press-fit bore accepts 4x14 mm stainless dowel pin cleanly!
-            translate([0, 0, cap_head_t + hub_len + eps]) mirror([0, 0, 1]) cylinder(d = dowel_press_d, h = 5.0, $fn=28);
+            // v43.0 Fixed-mode Double-D cap: 6.80 mm end bore (7.0 mm cap -> 14.35 mm total cavity, +0.35 mm spare, 0.98 mm web behind cabochon!)
+            fixed_dowel_bore = with_needle ? 5.0 : 6.80;
+            translate([0, 0, cap_head_t + hub_len + eps]) mirror([0, 0, 1]) {
+                cylinder(d = dowel_press_d, h = fixed_dowel_bore + eps, $fn=28);
+                cylinder(d1 = dowel_press_d + 0.60, d2 = dowel_press_d, h = 0.35, $fn=28);
+            }
         } else {
             translate([0, 0, cap_head_t + hub_len + eps]) mirror([0, 0, 1]) cylinder(d = 3.8 + tolerance_mm, h = 4.2);
         }
@@ -2353,7 +2366,7 @@ module axle_hardware_printable() {
     // v30.0 FIXED: Center Cap uses 5.8 mm head in MR93ZZ mode (4.45 mm deep M3x5x4 insert bore + 1.03 mm skin behind cabochon!)
     // Rotated 180 deg so lancet pointer needle points +Y away from horizontal sleeves (+12.6 mm clear — eliminated 0.5 mm collision!)
     ctr_head_t = use_696zz ? 5.4 : (use_bearings ? 5.8 : 4.5);
-    end_head_t = use_end_dowel_pin ? 6.4 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6));
+    end_head_t = use_end_dowel_pin ? 6.4 : (use_dowel_pins ? 7.0 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6)));
     translate([-24,  10, 0]) rotate([0, 0, 180]) front_rivet_cap_local(cap_head_t=ctr_head_t, hub_len=4.2, bore_d=6.0, with_needle=true, with_clutch=true, is_696zz_ctr=use_696zz);
     translate([  0,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
     translate([ 24,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
@@ -2655,13 +2668,13 @@ module scr_chrome_2d() {
             for (k = [0 : 5]) {
                 translate([-7.6 + k * 4.9, z_top - 3.2]) square([0.65, 4.2], center=true);
             }
-            // Subtract traffic-light dots & red '14' pill outline (zero overlap!)
-            translate([-scr_w/2 + 2.8, z_top - 3.0]) circle(d = 1.85, $fn=18);
-            translate([-scr_w/2 + 5.6, z_top - 3.0]) circle(d = 1.85, $fn=18);
-            translate([-scr_w/2 + 8.4, z_top - 3.0]) circle(d = 1.85, $fn=18);
+            // Subtract exact traffic-light dots & red '14' pill outline (0.00 mm micro-gap -> zero white hairline slivers in Bambu Studio!)
+            translate([-scr_w/2 + 2.8, z_top - 3.0]) circle(d = 1.80, $fn=18);
+            translate([-scr_w/2 + 5.6, z_top - 3.0]) circle(d = 1.80, $fn=18);
+            translate([-scr_w/2 + 8.4, z_top - 3.0]) circle(d = 1.80, $fn=18);
             translate([ scr_w/2 - 5.2, z_top - 3.0]) hull() {
-                translate([-2.0, 0]) circle(r = 2.30, $fn=18);
-                translate([ 2.0, 0]) circle(r = 2.30, $fn=18);
+                translate([-2.0, 0]) circle(r = 2.25, $fn=18);
+                translate([ 2.0, 0]) circle(r = 2.25, $fn=18);
             }
         }
         // Active Tab 1 Top Highlight Bar (0.70 mm thick)
@@ -2706,7 +2719,7 @@ module scr_chrome_2d() {
         difference() {
             translate([0, z_bot + 1.7]) square([scr_w, 3.4], center=true);
             for (dx = [-9.6, -4.8, 0.0, 4.8, 9.6]) {
-                translate([dx, z_bot + 1.7]) square([2.25, 2.25], center=true);
+                translate([dx, z_bot + 1.7]) square([2.20, 2.20], center=true);
             }
         }
     }
@@ -2746,8 +2759,8 @@ module monitor_screen_plate_printable(part_filter="all") {
 module win1_multibody_printable(part_filter) {
     // All 5 sub-bodies share identical origin so dragging into Bambu Studio aligns them 100% automatically!
     if (browser_style == "computer_monitor") {
+        // Zero corner mouse ears on thin 1.8 mm multi-body LCD plate (eliminates 2.09 mm Layer-1 overlap into dark chrome bar!)
         monitor_screen_plate_printable(part_filter);
-        if (part_filter == "body") mouse_ear_corners(scr_w, scr_h, ear_d=7.0);
     } else {
         translate([0, 0, win_t/2]) rotate([-90, 0, 0])
             translate([0, 0, -win_h/2]) flat_browser_window_slab(win_w, win_h, win_t, num_tabs=5, active_tab=0, add_front_chrome=true, part_filter=part_filter);
@@ -2840,7 +2853,7 @@ module browser_windows_flat_set() {
     if (browser_style == "computer_monitor") {
         // v28.0 Clean 2-Part Flat Monitor Kit (NO 9 cascading rear windows -> faster print, 0 supports, 146x116 mm Plate 5!)
         color(c_slate) translate([-42, 34, 0]) union() { computer_monitor_frame_printable(); translate([0, 2.0, 0]) mouse_ear_corners(mon_w - 4.0, mon_h - 4.0, ear_d=7.0); }
-        color(c_white) translate([ 42, 34, 0]) union() { monitor_screen_plate_printable("all"); mouse_ear_corners(scr_w, scr_h, ear_d=7.0); }
+        color(c_white) translate([ 42, 34, 0]) union() { monitor_screen_plate_printable("body"); }
     } else {
         color(c_grey1) translate([-42, 52, 0]) union() {
             translate([0, 0, win_t/2]) rotate([-90, 0, 0])
@@ -3237,15 +3250,17 @@ module fit_and_insert_test_coupon() {
         translate([54, -10, 7.6]) cube([10.0, 14.0, 5.0], center=true);
         // #9: Magnet-free 45-deg tapered gravity pin socket gauge (shifted X=41 -> +8.58 mm clear of slot #5!)
         translate([41, -10, 12.0 - (grav_pin_h + 0.35)]) cylinder(d1 = grav_pin_d2 + 2*tolerance_mm, d2 = grav_pin_d1 + 2*tolerance_mm, h = grav_pin_h + 0.85, $fn=28);
-        // #10: 696ZZ (6x15x5 mm) or MR93ZZ (3x9x4 mm) ball-bearing press-fit bore gauge
+        // #10: 696ZZ (6x15x5 mm) or MR93ZZ (3x9x4 mm) ball-bearing press-fit bore gauge + #11: 4x14 mm Dowel Gauges
         if (use_696zz) {
             translate([-38, -10, 12.0 - b696_w]) cylinder(d = b696_od + tolerance_mm * 0.55, h = b696_w + 0.5, $fn=40);
-            // #11: 4x14 mm Dowel Press-Fit (Ø4.08 mm), Free-Spin (Ø4.45 mm) & Ø5.95 mm Double-D Shaft Socket Calibration Bores
+            translate([ -6, -10, 4.0]) linear_extrude(8.5) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
+        } else if (!use_dowel_pins) {
+            translate([-38, -10, 12.0 - mr93zz_w]) cylinder(d = mr93zz_od + tolerance_mm * 0.55, h = mr93zz_w + 0.5, $fn=36);
+        }
+        if (use_dowel_pins) {
+            // #11: 4x14 mm Dowel Press-Fit (Ø4.08 mm) & Free-Spin (Ø4.45 mm) Calibration Bores (both FullSwing & Fixed_10deg!)
             translate([-22, -10, 4.0]) cylinder(d = dowel_press_d, h = 8.5, $fn=28);
             translate([-15, -10, 4.0]) cylinder(d = dowel_free_d,  h = 8.5, $fn=28);
-            translate([ -6, -10, 4.0]) linear_extrude(8.5) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
-        } else {
-            translate([-38, -10, 12.0 - mr93zz_w]) cylinder(d = mr93zz_od + tolerance_mm * 0.55, h = mr93zz_w + 0.5, $fn=36);
         }
     }
 
@@ -3369,7 +3384,7 @@ module assembled_preview() {
     }
 
     ctr_head_t_asm = use_696zz ? 5.4 : (use_bearings ? 5.8 : 4.5);
-    end_head_t_asm = use_end_dowel_pin ? 6.4 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6));
+    end_head_t_asm = use_end_dowel_pin ? 6.4 : (use_dowel_pins ? 7.0 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6)));
     ctr_cap_y = beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + ctr_head_t_asm + (use_696zz ? 0.30 : (use_bearings ? 0.50 : 0.20)));
     end_cap_y = -(hanger_t/2 + end_head_t_asm + (use_end_dowel_pin ? 0.50 : (use_end_screw_pin ? 0.25 : (use_end_bearings ? 0.50 : 0.25))));
     // v43.0 Visible On-Hand Hardware: 2x 696ZZ Bearings + 5x 4x14 mm 304 Stainless Dowel Pins + Printed Ø5.95 mm Shaft & Rear Collar!

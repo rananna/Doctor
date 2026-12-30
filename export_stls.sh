@@ -52,7 +52,7 @@ PRESET_LABEL="none (baked-in SCAD parameters)"
 if [[ "$NO_PRESET" == "1" ]]; then
   echo "[INFO] Using baked-in parameters from ${SCAD_FILE} (skipping JSON preset)."
 elif [[ -f "$PRESET_FILE" ]]; then
-  if ! grep -Fq "\"${PRESET_NAME}\"" "$PRESET_FILE"; then
+  if ! grep -Fq "\"${PRESET_NAME}\": {" "$PRESET_FILE"; then
     echo "[ERROR] Preset '${PRESET_NAME}' not found in ${PRESET_FILE}!" >&2
     exit 1
   fi
@@ -98,9 +98,11 @@ if [[ "$PLATES_ONLY" == "0" ]]; then
 fi
 {
   echo "Dr. Sladic Zero-Defect Heirloom Scale v43.0 -- STL Export Manifest"
+  echo "Date    : $(date '+%Y-%m-%d %H:%M:%S')"
   echo "SCAD    : ${SCAD_FILE}"
   echo "Preset  : ${PRESET_LABEL}"
   echo "Mode    : PlatesOnly=${PLATES_ONLY}"
+  echo "Engine  : ${OPENSCAD} ${BACKEND_ARGS[*]:-}"
   echo "--------------------------------------------------------------------------"
 } > "$MANIFEST"
 
@@ -129,7 +131,7 @@ render_one() {
     exit 1
   fi
   if [[ ! -f "$dest" ]]; then echo "[FAIL] ${dest} was not created!" >&2; exit 1; fi
-  local sz; sz=$(wc -c < "$dest")
+  local sz; sz=$(wc -c < "$dest" | tr -d '[:space:]')
   if [[ "$sz" -lt 200 ]]; then echo "[FAIL] ${dest} too small" >&2; exit 1; fi
   PASS_COUNT=$((PASS_COUNT + 1))
   echo "[PASS] ${mode}.stl : ${sz} bytes" | tee -a "$MANIFEST"

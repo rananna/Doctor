@@ -104,7 +104,7 @@ set "USE_PRESET=0"
 if "%NO_PRESET%"=="1" (
     echo [INFO] Using baked-in parameters from "%SCAD_FILE%" ^(skipping JSON preset^).
 ) else if exist "%PRESET_FILE%" (
-    findstr /C:"\"%PRESET_NAME%\"" "%PRESET_FILE%" >nul 2>&1
+    findstr /C:"\"%PRESET_NAME%\": {" "%PRESET_FILE%" >nul 2>&1
     if errorlevel 1 (
         echo [ERROR] Preset "%PRESET_NAME%" not found in "%PRESET_FILE%"^!
         echo [INFO] Available presets:
@@ -120,12 +120,12 @@ if "%NO_PRESET%"=="1" (
 
 set "OPENSCAD="
 for %%P in (
+    "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
+    "C:\Program Files\OpenSCAD (Nightly)\openscad.exe"
     "openscad.com"
     "openscad.exe"
     "C:\Program Files\OpenSCAD\openscad.com"
     "C:\Program Files\OpenSCAD\openscad.exe"
-    "C:\Program Files\OpenSCAD (Nightly)\openscad.com"
-    "C:\Program Files\OpenSCAD (Nightly)\openscad.exe"
     "C:\Program Files (x86)\OpenSCAD\openscad.com"
     "C:\Program Files (x86)\OpenSCAD\openscad.exe"
 ) do (
