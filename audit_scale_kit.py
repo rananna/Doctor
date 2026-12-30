@@ -695,10 +695,10 @@ def main():
                   'cli_view_mode' in hidden_blk and 'active_view_mode' in hidden_blk
                   and full_presets_ok
                   and 'cli_view_mode=\\"!R_MODE!\\""' in bat_txt_80
-                  and 'findstr /C:"VIEW: !R_MODE!\""' in bat_txt_80
+                  and 'findstr /C:"VIEW: !R_MODE!\\""' in bat_txt_80
                   and '--plates-only' in bat_txt_80
                   and 'cli_view_mode=\\"${mode}\\"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
-                  and 'grep -Fq "VIEW: ${mode}\""' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
+                  and 'grep -Fq "VIEW: ${mode}\\""' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
                   "Hidden cli_view_mode/cli_render_quality bypasses -P>-D precedence + active VIEW match guard + --plates-only")
     # P81: Embedded .scad Byte-for-Byte SHA-256 Parity + Custom .scad Auto-No-Preset Support in .bat/.sh
     m_scad_b64 = re.search(r'const EMBEDDED_SCAD_GZ_B64 = "([A-Za-z0-9+/=]+)";', html)
