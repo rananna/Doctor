@@ -115,8 +115,13 @@ pivot_z            = 182.0; // Pivot axis height above desk (Z=0)
 hanger_drop        = 98.0;  // Identical left & right symmetric tall lyres
 
 /* [Hidden] */
+// CLI overrides under [Hidden] bypass OpenSCAD Issue #4419 (where -p/-P customizer presets silently overwrite -D!)
+cli_view_mode         = "";
+cli_render_quality    = "";
+active_view_mode      = (cli_view_mode != "") ? cli_view_mode : view_mode;
+active_render_quality = (cli_render_quality != "") ? cli_render_quality : render_quality;
 eps          = 0.05;
-$fn          = (render_quality == "export") ? 72 : 36;
+$fn          = (active_render_quality == "export") ? 72 : 36;
 bed_max_xy   = 250.0; // 256 mm Bambu X2D / X1C bed minus 6 mm safety margin
 
 // EXACT-MATCH 3-Tier Anti-Tip Navy Base & Trapped Gold Plaque Bezel
@@ -449,7 +454,7 @@ assert(((10.40 + rear_collar_sock) - shaft6_len/2.0) >= 0.35 && (rear_collar_t +
 echo("==========================================================================");
 echo(str(" DR. SLADIC APOTHECARY SCALE v43.0 | 100% SCREW-FREE ON-HAND HARDWARE | fastening=", fastening_mode, " | FULL-RES QEM statue=", statue_mesh_h, "mm | end_pivot=", end_pivot_mode,
          " | tapered_plinth=", plinth_w, "x", plinth_d, "->", plinth_top_w, "x", plinth_top_d, "x", plinth_h, "mm | mode=", scale_mode, " | $fn=", $fn));
-echo(str(" VIEW: ", view_mode));
+echo(str(" VIEW: ", active_view_mode));
 echo(str(" EXACT BASE SLOPE: ", round(plaque_tilt*100)/100, " deg (", round(t3_slope_len*10)/10,
          "mm face for ", bezel_h, "mm bezel) | Unified Bay: ", bay_rim_w, "x", bay_rim_d, "mm"));
 echo(str(" HARDWARE BOM (", fastening_mode, ", tie_rod=", column_tie_rod, ", MR93ZZ=", use_bearings, ", 0 Magnets, 0 Coins):"));
@@ -483,69 +488,69 @@ echo("==========================================================================
 // ============================================================================
 // VIEW_MODE ROUTER (36 MODES — INCL. MULTI-BODY BROWSER UI & CONTRAST DIAL!)
 // ============================================================================
-if      (view_mode == "assembled_preview")                  assembled_preview();
-else if (view_mode == "fit_and_insert_test")                fit_and_insert_test_coupon();
-else if (view_mode == "plate_navy_base_column")             plate_navy_base_column();
-else if (view_mode == "plate_gold_a_structural")            plate_gold_a_structural();
-else if (view_mode == "plate_gold_b_precision")             plate_gold_b_precision();
-else if (view_mode == "plate_white_plinth_and_tile_020mm")  plate_white_plinth_and_tile_020mm();
-else if (view_mode == "plate_white_sculpture_012mm")        plate_white_sculpture_012mm();
-else if (view_mode == "plate_grey_browser_flat_kit")        plate_grey_browser_flat_kit();
-else if (view_mode == "plate_gold_c_pinstripe")             plate_gold_c_pinstripe();
-else if (view_mode == "part_base_only")                     base_plinth();
-else if (view_mode == "part_base_ballast_cover")            base_ballast_cover_local();
-else if (view_mode == "part_fluted_column")                 fluted_column();
-else if (view_mode == "part_column_base_ring_gold")         column_base_ring_local();
-else if (view_mode == "part_front_plaque")                  front_plaque_printable("all");
-else if (view_mode == "part_front_plaque_body")             front_plaque_printable("body");
-else if (view_mode == "part_front_plaque_text")             front_plaque_printable("text");
-else if (view_mode == "part_front_plaque_border")           front_plaque_printable("border");
-else if (view_mode == "part_plaque_gold_bezel")             plaque_gold_bezel_printable();
-else if (view_mode == "part_capital_collar")                capital_collar_printable();
-else if (view_mode == "part_fulcrum_saddle")                fulcrum_saddle_local();
-else if (view_mode == "part_saddle_dial_insert_navy")       saddle_dial_insert_printable();
-else if (view_mode == "part_saddle_finial")                 saddle_finial_printable();
-else if (view_mode == "part_arched_beam")                   arched_beam_printable();
-else if (view_mode == "part_lyre_hangers")                  lyre_hangers_printable();
-else if (view_mode == "part_octagonal_pans")                octagonal_pans_printable();
-else if (view_mode == "part_axle_hardware_gold")            axle_hardware_printable();
-else if (view_mode == "part_browser_carrier")               browser_carrier_local();
-else if (view_mode == "part_browser_windows_flat")          browser_windows_flat_set();
-else if (view_mode == "part_win1_body_grey")                win1_multibody_printable("body");
-else if (view_mode == "part_win1_chrome_navy")              win1_multibody_printable("chrome");
-else if (view_mode == "part_win1_dot_red")                  win1_multibody_printable("dot_red");
-else if (view_mode == "part_win1_dot_amber")                win1_multibody_printable("dot_amber");
-else if (view_mode == "part_win1_dot_green")                win1_multibody_printable("dot_green");
-else if (view_mode == "part_dr_plinth_body")                dr_plinth_body_local();
-else if (view_mode == "part_dr_plinth_gold_bezel")          dr_plinth_gold_bezel_printable();
-else if (view_mode == "part_dr_plinth_name_tile")           dr_plinth_name_tile_printable("all");
-else if (view_mode == "part_dr_plinth_tile_body")           dr_plinth_name_tile_printable("body");
-else if (view_mode == "part_dr_plinth_tile_text")           dr_plinth_name_tile_printable("text");
-else if (view_mode == "part_dr_plinth_tile_border")         dr_plinth_name_tile_printable("border");
-else if (view_mode == "part_plinth_gold_ring")              plinth_gold_ring_local();
-else if (view_mode == "part_base_gold_pinstripe")           base_gold_pinstripe_local();
-else if (view_mode == "part_rear_plaque_navy")              rear_plaque_printable();
-else if (view_mode == "part_rear_plaque_gold_bezel")        rear_plaque_gold_bezel_printable();
-else if (view_mode == "part_dr_sladic_statue_complete")     dr_sladic_imported_stl_printable();
-else if (view_mode == "part_dr_sladic_pad_marble")          dr_sladic_pad_marble_printable();
-else if (view_mode == "part_dr_sladic_statue_ivory")        dr_sladic_statue_ivory_printable();
-else if (view_mode == "part_landing_pads_gold")             landing_pads_printable();
-else if (view_mode == "part_left_pan_marble_coaster")       left_pan_marble_coaster_local();
-else if (view_mode == "part_bun_feet_gold")                 bun_feet_printable();
-else if (view_mode == "part_browser_gold_ring")             browser_gold_ring_local();
-else if (view_mode == "part_apothecary_weights_gold")       apothecary_weights_printable();
-else if (view_mode == "part_deck_stringing_gold")           deck_stringing_local();
-else if (view_mode == "part_bullseye_bezel_gold")           bullseye_bezel_local();
-else if (view_mode == "part_side_escutcheons_gold")         side_escutcheons_printable();
-else if (view_mode == "part_pivot_cabochons_navy")          pivot_cabochons_printable();
-else if (view_mode == "part_pan_rosettes_gold")             pan_rosettes_printable();
-else if (view_mode == "part_trim_thumbwheels_gold")         trim_thumbwheels_printable();
-else if (view_mode == "part_rear_acorn_caps_gold")          rear_acorn_caps_printable();
-else if (view_mode == "part_weight_tray_navy")              weight_tray_local();
-else if (view_mode == "part_popup_card_white")              popup_card_printable();
-else if (view_mode == "part_monitor_frame_slate")           computer_monitor_frame_printable();
-else if (view_mode == "part_monitor_screen_plate")          monitor_screen_plate_printable("all");
-else assert(false, str("[ASSERT FAIL] Unknown view_mode: ", view_mode));
+if      (active_view_mode == "assembled_preview")                  assembled_preview();
+else if (active_view_mode == "fit_and_insert_test")                fit_and_insert_test_coupon();
+else if (active_view_mode == "plate_navy_base_column")             plate_navy_base_column();
+else if (active_view_mode == "plate_gold_a_structural")            plate_gold_a_structural();
+else if (active_view_mode == "plate_gold_b_precision")             plate_gold_b_precision();
+else if (active_view_mode == "plate_white_plinth_and_tile_020mm")  plate_white_plinth_and_tile_020mm();
+else if (active_view_mode == "plate_white_sculpture_012mm")        plate_white_sculpture_012mm();
+else if (active_view_mode == "plate_grey_browser_flat_kit")        plate_grey_browser_flat_kit();
+else if (active_view_mode == "plate_gold_c_pinstripe")             plate_gold_c_pinstripe();
+else if (active_view_mode == "part_base_only")                     base_plinth();
+else if (active_view_mode == "part_base_ballast_cover")            base_ballast_cover_local();
+else if (active_view_mode == "part_fluted_column")                 fluted_column();
+else if (active_view_mode == "part_column_base_ring_gold")         column_base_ring_local();
+else if (active_view_mode == "part_front_plaque")                  front_plaque_printable("all");
+else if (active_view_mode == "part_front_plaque_body")             front_plaque_printable("body");
+else if (active_view_mode == "part_front_plaque_text")             front_plaque_printable("text");
+else if (active_view_mode == "part_front_plaque_border")           front_plaque_printable("border");
+else if (active_view_mode == "part_plaque_gold_bezel")             plaque_gold_bezel_printable();
+else if (active_view_mode == "part_capital_collar")                capital_collar_printable();
+else if (active_view_mode == "part_fulcrum_saddle")                fulcrum_saddle_local();
+else if (active_view_mode == "part_saddle_dial_insert_navy")       saddle_dial_insert_printable();
+else if (active_view_mode == "part_saddle_finial")                 saddle_finial_printable();
+else if (active_view_mode == "part_arched_beam")                   arched_beam_printable();
+else if (active_view_mode == "part_lyre_hangers")                  lyre_hangers_printable();
+else if (active_view_mode == "part_octagonal_pans")                octagonal_pans_printable();
+else if (active_view_mode == "part_axle_hardware_gold")            axle_hardware_printable();
+else if (active_view_mode == "part_browser_carrier")               browser_carrier_local();
+else if (active_view_mode == "part_browser_windows_flat")          browser_windows_flat_set();
+else if (active_view_mode == "part_win1_body_grey")                win1_multibody_printable("body");
+else if (active_view_mode == "part_win1_chrome_navy")              win1_multibody_printable("chrome");
+else if (active_view_mode == "part_win1_dot_red")                  win1_multibody_printable("dot_red");
+else if (active_view_mode == "part_win1_dot_amber")                win1_multibody_printable("dot_amber");
+else if (active_view_mode == "part_win1_dot_green")                win1_multibody_printable("dot_green");
+else if (active_view_mode == "part_dr_plinth_body")                dr_plinth_body_local();
+else if (active_view_mode == "part_dr_plinth_gold_bezel")          dr_plinth_gold_bezel_printable();
+else if (active_view_mode == "part_dr_plinth_name_tile")           dr_plinth_name_tile_printable("all");
+else if (active_view_mode == "part_dr_plinth_tile_body")           dr_plinth_name_tile_printable("body");
+else if (active_view_mode == "part_dr_plinth_tile_text")           dr_plinth_name_tile_printable("text");
+else if (active_view_mode == "part_dr_plinth_tile_border")         dr_plinth_name_tile_printable("border");
+else if (active_view_mode == "part_plinth_gold_ring")              plinth_gold_ring_local();
+else if (active_view_mode == "part_base_gold_pinstripe")           base_gold_pinstripe_local();
+else if (active_view_mode == "part_rear_plaque_navy")              rear_plaque_printable();
+else if (active_view_mode == "part_rear_plaque_gold_bezel")        rear_plaque_gold_bezel_printable();
+else if (active_view_mode == "part_dr_sladic_statue_complete")     dr_sladic_imported_stl_printable();
+else if (active_view_mode == "part_dr_sladic_pad_marble")          dr_sladic_pad_marble_printable();
+else if (active_view_mode == "part_dr_sladic_statue_ivory")        dr_sladic_statue_ivory_printable();
+else if (active_view_mode == "part_landing_pads_gold")             landing_pads_printable();
+else if (active_view_mode == "part_left_pan_marble_coaster")       left_pan_marble_coaster_local();
+else if (active_view_mode == "part_bun_feet_gold")                 bun_feet_printable();
+else if (active_view_mode == "part_browser_gold_ring")             browser_gold_ring_local();
+else if (active_view_mode == "part_apothecary_weights_gold")       apothecary_weights_printable();
+else if (active_view_mode == "part_deck_stringing_gold")           deck_stringing_local();
+else if (active_view_mode == "part_bullseye_bezel_gold")           bullseye_bezel_local();
+else if (active_view_mode == "part_side_escutcheons_gold")         side_escutcheons_printable();
+else if (active_view_mode == "part_pivot_cabochons_navy")          pivot_cabochons_printable();
+else if (active_view_mode == "part_pan_rosettes_gold")             pan_rosettes_printable();
+else if (active_view_mode == "part_trim_thumbwheels_gold")         trim_thumbwheels_printable();
+else if (active_view_mode == "part_rear_acorn_caps_gold")          rear_acorn_caps_printable();
+else if (active_view_mode == "part_weight_tray_navy")              weight_tray_local();
+else if (active_view_mode == "part_popup_card_white")              popup_card_printable();
+else if (active_view_mode == "part_monitor_frame_slate")           computer_monitor_frame_printable();
+else if (active_view_mode == "part_monitor_screen_plate")          monitor_screen_plate_printable("all");
+else assert(false, str("[ASSERT FAIL] Unknown view_mode: ", active_view_mode));
 
 // ============================================================================
 // SHARED PRIMITIVES & PRINTABILITY HELPERS
@@ -943,12 +948,12 @@ module base_ballast_cover_local() {
         difference() {
             union() {
                 chamfer_slab(cw, cd, lh, ch=0.35);
-                // Left-end 45-deg self-supporting tapered retention tongue (X=-72.9..-75.1, Y=-10..+10 -> 0 deg overhang!)
-                translate([-cw/2 + 0.1, 0, 0]) rotate([90, 0, 0]) linear_extrude(20.0, center=true)
-                    polygon(points=[[0, 0], [0, lh], [-(lh - 0.15), lh], [0, 0.15]]);
-                // Right-end 45-deg self-supporting snap barb at cantilever tip (Y=0..+6, X=+72.9..+73.9 -> clicks into base pocket!)
+                // Left-end 45-deg self-supporting tapered retention tongue (root embedded -0.45 mm past 0.35 mm bevel -> ZERO top seam gap!)
+                translate([-cw/2 + 0.45, 0, 0]) rotate([90, 0, 0]) linear_extrude(20.0, center=true)
+                    polygon(points=[[0, 0], [0, lh], [-(lh + 0.20), lh], [-0.35, 0.15]]);
+                // Right-end 45-deg self-supporting snap barb (root embedded -0.45 mm past 0.35 mm bevel -> solid full-height bond!)
                 translate([cw/2 - 0.1, 3.0, 0]) rotate([90, 0, 0]) linear_extrude(6.0, center=true)
-                    polygon(points=[[0, 1.30], [latch_barb_out, lh], [0, lh]]);
+                    polygon(points=[[-0.45, 1.30], [latch_barb_out, lh], [-0.45, lh]]);
                 // Dual anti-rattle 1/2" fender washer cradles (X=+/-34, Y=0, nested cleanly inside 112x38 mm vault!)
                 for (wx = [-cradle_x, cradle_x]) {
                     translate([wx, 0, lh - 0.15]) {
@@ -961,16 +966,14 @@ module base_ballast_cover_local() {
                         }
                     }
                 }
-                // 4 internal corner registration ribs nested inside 112x38 mm vault skirt (zero sideways play!)
+                // 4 internal corner registration ribs at X=+/-52.8 (1.5 mm tilted-insertion shift room inside 112 mm vault!)
                 for (sx = [-1, 1], sy = [-1, 1]) {
-                    translate([sx * 54.0, sy * 17.0, lh - 0.15]) chamfer_slab(3.4, 3.4, 4.4, ch=0.4);
+                    translate([sx * 52.8, sy * 17.0, lh - 0.15]) chamfer_slab(3.4, 3.4, 4.4, ch=0.4);
                 }
             }
-            // Integral 20 mm U-Cantilever Flex-Latch Relief Slot (X=+68.4..+70.9, Y=-14..+9 + tip release Y=+6..+9)
-            translate([cw/2 - latch_beam_w - 1.25, -2.5, -eps]) linear_extrude(lh + 2*eps) square([2.5, 23.0], center=true);
-            translate([cw/2 - latch_beam_w/2 + 0.5, 7.75, -eps]) linear_extrude(lh + 2*eps) square([latch_beam_w + 3.6, 2.5], center=true);
-            // Subtle thumbnail catch pocket on cantilever tip underside for tool-free release
-            translate([cw/2 - 1.1, 3.0, -eps]) linear_extrude(0.85 + eps) square([1.8, 5.4], center=true);
+            // Integral 20 mm U-Cantilever Flex-Latch Relief Slot (2.8 mm wide for tool-free fingernail grip; keeps full 2.40 mm beam strength!)
+            translate([cw/2 - latch_beam_w - 1.40, -2.5, -eps]) linear_extrude(lh + 2*eps) square([2.8, 23.0], center=true);
+            translate([cw/2 - latch_beam_w/2 + 0.5, 7.75, -eps]) linear_extrude(lh + 2*eps) square([latch_beam_w + 3.9, 2.5], center=true);
         }
     } else {
     // Unified flush 145.9 x 43.9 mm bolted/snap cover WITH dual molded 33 mm anti-rattle washer cradles!

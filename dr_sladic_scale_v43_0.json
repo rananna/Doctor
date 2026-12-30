@@ -2,8 +2,6 @@
   "fileFormatVersion": "1",
   "parameterSets": {
     "Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG": {
-      "view_mode": "assembled_preview",
-      "render_quality": "export",
       "doctor_style": "imported_stl",
       "imported_stl_file": "dr_sladic_statue_v43.stl",
       "imported_stl_is_raw": "false",
@@ -57,8 +55,6 @@
       "end_pivot_mode": "dowel_pin"
     },
     "Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG": {
-      "view_mode": "assembled_preview",
-      "render_quality": "export",
       "doctor_style": "imported_stl",
       "imported_stl_file": "dr_sladic_statue_v43.stl",
       "imported_stl_is_raw": "false",
@@ -112,8 +108,6 @@
       "end_pivot_mode": "printed_sleeve"
     },
     "Dr_Sladic_v43_0_Zero_Hardware_Fixed_PETG": {
-      "view_mode": "assembled_preview",
-      "render_quality": "export",
       "doctor_style": "imported_stl",
       "imported_stl_file": "dr_sladic_statue_v43.stl",
       "imported_stl_is_raw": "false",
@@ -170,7 +164,9 @@
       "view_mode": "fit_and_insert_test",
       "render_quality": "export",
       "tolerance_mm": "0.22",
-      "insert_hole_d": "4.20"
+      "insert_hole_d": "4.20",
+      "fastening_mode": "dowel_696zz",
+      "scale_mode": "pivoting"
     }
   }
 }

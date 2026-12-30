@@ -9,6 +9,7 @@
 | **Stainless Dowel Pins** | **4 × 14 mm** centerless-ground 304 SS | **5** | `1×` center shaft core, `2×` free-spin beam-end axles, `2×` pan-to-lyre mounts |
 | **Adhesive** | CA glue (superglue) or 2-part epoxy | — | Bonds Base → Base Ring → Column → Capital → Saddle tenons |
 | **Optional Ballast / Feet** | `1/2"` fender washers (`33 mm` cradles) | — | Inside zero-bridge snap-latch ballast lid |
+| **First Calibration Print** | `view_mode = "fit_and_insert_test"` | 1 | Verify `696ZZ` (`Ø15.12`), `4×14` dowel (`Ø4.08` / `Ø4.45`) & `DD6` fits before full plates |
 
 ---
 
@@ -556,7 +557,8 @@ A third full 40-pass recursive sweep of v32.0 caught and resolved **8 final edge
   * In `dowel_696zz` + `scale_mode = "fixed"`, Double-D sleeves, front caps (`5.0 mm` blind bore), and beam end cheeks (`3.8 mm` blind bore) all switch to **`Ø4.08 mm` (`dowel_press_d`)** so the same `5× 4 × 14 mm` stainless dowels lock Fixed `10°` mode cleanly with zero bearings.
 * **Bonded Column & Saddle + Zero-Bridge Drop-In `45°` Tongue & `20 mm` PETG Snap-Latch Ballast Lid:**
   * Base → Base Ring → Column → Capital Collar → Saddle lock via deep `13.0 mm` octagonal & `14.8 mm` square tenons bonded with CA glue or epoxy (zero M4 rod, zero bolts).
-  * Compact **`145.8 × 43.8 × 2.40 mm`** ballast lid drops directly into the existing vaulted bay (no `123 mm` rear tunnel bridge, solid unbroken rear mahogany base & LED channel!): left **`45°` tapered tongue** hooks under a matching `45°` receding wall in the base (`0°` overhang on base & lid), and a **`20 mm` integral PETG U-cantilever snap latch** (`0.83%` peak bending strain = `5.5×` PETG safety factor!) clicks into a `45°` right catch pocket.
+  * Compact **`145.8 × 43.8 × 2.40 mm`** ballast lid drops directly into the existing vaulted bay (no `123 mm` rear tunnel bridge, solid unbroken rear mahogany base & LED channel!): left **`45°` tapered tongue** (embedded `-0.45 mm` past the `0.35 mm` bevel) hooks under a matching `45°` receding wall in the base (`0°` overhang on base & lid), corner registration ribs sit at `X = ±52.8 mm` (`+1.5 mm` tilted-insertion room), and a full-thickness **`20 mm` integral PETG U-cantilever snap latch** (`0.83%` peak bending strain = `5.5×` PETG safety factor, `2.8 mm` fingernail slot) clicks into a `45°` right catch pocket.
 * **Updated Calibration Coupon (`fit_and_insert_test`) & Hardened `74`-Assert Suite:**
   * Now includes **`696ZZ` (`Ø15.12 mm`)**, **dowel press-fit (`Ø4.08 mm`)**, **dowel free-spin (`Ø4.45 mm`)**, and **`Ø5.95 mm` Double-D shaft socket** test gauges right on the coupon, plus enum asserts for `fastening_mode` and `end_pivot_mode` and `tolerance_mm` sweep cleanliness from `0.14` to `0.32 mm`.
+* **Quick Pin-Length Caliper Tip:** The `uxcell 4 × 14 mm` listing states a `±0.02"` (`~±0.5 mm`) length tolerance—spot-check your 5 pins before pressing. At `13.75–14.25 mm`, every joint has positive play/spare; if a pin measures near `13.50 mm`, leave it `~0.4 mm` proud inside the beam cheek so the end cap keeps side-to-side play, and if one exceeds `14.35 mm`, check the pan boss before fully seating the bottom rosette.
 * **Git-Ready `.gitignore`:** Pre-whitelists `!dr_sladic_statue_v43.stl` so `git add .` tracks the full-res statue automatically!

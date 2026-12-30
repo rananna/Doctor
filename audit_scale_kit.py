@@ -644,6 +644,57 @@ def main():
                   and 'blr.textContent = "Lift Off Right (Dr. Sladic)"' in html
                   and "clearCaliper();" in html[html.index('document.getElementById("btnResetCfg")'):html.index('// Auto-save whenever')],
                   "0 unescaped .bat echo `!` under EnableDelayedExpansion + btnResetCfg resets lifted pans, swing & caliper cleanly")
+    # P76-P79: Round-2 Multi-Pass Recursive Audit Permanent Regressions
+    # P76: Windows CMD parenthesis-escape integrity inside all parenthesized if/else/for blocks
+    bat_lines_a = bat_raw_b.decode("ascii").splitlines()
+    cmd_depth = 0; bad_parens = []
+    for li, ln in enumerate(bat_lines_a, 1):
+        st = ln.strip()
+        if st.startswith("REM") or st.startswith("::") or not st: continue
+        if cmd_depth > 0 and st.lower().startswith("echo ") and ")" in st.replace("^(","").replace("^)",""):
+            bad_parens.append(li)
+        cl = re.sub(r'"[^"]*"', "", st.replace("^(","").replace("^)",""))
+        cmd_depth = max(0, cmd_depth + cl.count("(") - cl.count(")"))
+    runner.record(76, "Round-2 Pass-3: Zero Unescaped `)` in .bat Parenthesized CMD Blocks & Safe `where`",
+                  len(bad_parens) == 0 and cmd_depth == 0 and 'if "%%~dpP"=="" where "%%~P"' in bat_raw_b.decode("ascii"),
+                  f"0 CMD-crashing unescaped parens inside if/else/for blocks, end_depth={cmd_depth}")
+    # P77: Snap-latch rib clearance (+/-52.8), bevel root overlap (-0.45) & full-thickness 2.8 mm flex slot
+    bc_mod = scad[scad.index("module base_ballast_cover_local()"):scad.index("module landing_pad_local()")]
+    runner.record(77, "Round-2 Pass-1: Snap-Latch Lid Tilted-Insertion Rib Clear (+/-52.8), Bevel Overlap & Solid Tip",
+                  "sx * 52.8" in bc_mod and "[-0.45, 1.30]" in bc_mod and "square([2.8, 23.0]" in bc_mod
+                  and "square([1.8, 5.4]" not in bc_mod,
+                  "Registration ribs +/-52.8 (+1.5 mm shift clear), tongue/barb embedded -0.45 mm, full 2.40 mm beam thickness")
+    # P78: HTML Plate 5 win0 flush (Y=2.2), screw_pin endCap (Y=11.25), dynamic tiltDeg max & Reset exits stlMode
+    runner.record(78, "Round-2 Pass-2: HTML Plate 5/3 Virtual Bed Parity, Dynamic tiltDeg Clamp & Reset Exits stlMode",
+                  "M4.trans(0, 2.2, -24)" in html
+                  and 'state.endPivotMode==="screw_pin" ? 11.25 : 10.85' in html
+                  and 'const tLim = (state.fasteningMode === "dowel_696zz") ? 29.0 : 31.4;' in html
+                  and 'if (state.stlMode) { state.stlMode = false;' in html,
+                  "win0 flush Y=2.2, screw_pin endCap Y=11.25, tiltDeg dynamically clamped ±29.0°/±31.4°, Reset exits stlMode")
+    # P79: Fit Coupon JSON explicit dowel_696zz + README caliper tip
+    fit_p = pdata["parameterSets"]["Fit_and_Insert_Test_Coupon"]
+    runner.record(79, "Round-2 Pass-3: Fit Coupon Explicit dowel_696zz Preset & README Caliper Tip",
+                  fit_p.get("fastening_mode") == "dowel_696zz" and fit_p.get("scale_mode") == "pivoting"
+                  and "13.75–14.25 mm" in readme and "fit_and_insert_test" in readme[:2000],
+                  "Fit_and_Insert_Test_Coupon explicitly prints 696ZZ + 4x14 + DD6 gauges + ±0.02\" caliper guidance")
+    # P80: OpenSCAD Issue #4419 Immunity (-P customizer presets cannot overwrite -D cli_view_mode/cli_render_quality!)
+    hidden_blk = scad[scad.index("/* [Hidden] */"):scad.index("/* [Hidden] */")+600]
+    bat_txt_80 = bat_raw_b.decode("ascii")
+    full_presets_ok = all(
+        "view_mode" not in pdata["parameterSets"][pn] and "render_quality" not in pdata["parameterSets"][pn]
+        for pn in ["Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG",
+                   "Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG",
+                   "Dr_Sladic_v43_0_Zero_Hardware_Fixed_PETG"]
+    )
+    runner.record(80, "OpenSCAD Issue #4419 Immunity: Hidden cli_view_mode + VIEW Verification Guard + --plates-only",
+                  'cli_view_mode' in hidden_blk and 'active_view_mode' in hidden_blk
+                  and full_presets_ok
+                  and 'cli_view_mode=\\"!R_MODE!\\""' in bat_txt_80
+                  and 'findstr /C:"VIEW: !R_MODE!"' in bat_txt_80
+                  and '--plates-only' in bat_txt_80
+                  and 'cli_view_mode=\\"${mode}\\"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read()
+                  and 'grep -Fq "VIEW: ${mode}"' in open(os.path.join(d, "export_stls.sh"), encoding="utf-8").read(),
+                  "Hidden cli_view_mode/cli_render_quality bypasses -P>-D precedence + active VIEW match guard + --plates-only")
     sys.exit(0 if runner.report() else 1)
 
 if __name__ == "__main__":

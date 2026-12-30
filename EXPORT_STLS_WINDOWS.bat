@@ -9,6 +9,7 @@ REM           assert() failure detection, atomic staging & export_manifest.txt!
 REM Usage:
 REM   EXPORT_STLS_WINDOWS.bat
 REM   EXPORT_STLS_WINDOWS.bat --dry-run
+REM   EXPORT_STLS_WINDOWS.bat --plates-only
 REM   EXPORT_STLS_WINDOWS.bat Dr_Sladic_v43_0_Clean_Computer_Screen_Fixed_10deg_PETG
 REM ============================================================================
 
@@ -17,10 +18,13 @@ set "SCAD_FILE=%SCRIPT_DIR%dr_sladic_scale_v43_0.scad"
 set "PRESET_FILE=%SCRIPT_DIR%dr_sladic_scale_v43_0.json"
 set "PRESET_NAME=Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"
 set "DRY_RUN=0"
+set "PLATES_ONLY=0"
 
 for %%A in (%*) do (
     if /I "%%~A"=="--dry-run" (
         set "DRY_RUN=1"
+    ) else if /I "%%~A"=="--plates-only" (
+        set "PLATES_ONLY=1"
     ) else if exist "%%~A" (
         set "SCAD_FILE=%%~fA"
     ) else (
@@ -65,7 +69,7 @@ for %%P in (
     "C:\Program Files (x86)\OpenSCAD\openscad.exe"
 ) do (
     if not defined OPENSCAD (
-        where %%~P >nul 2>&1 && set "OPENSCAD=%%~P"
+        if "%%~dpP"=="" where "%%~P" >nul 2>&1 && set "OPENSCAD=%%~P"
         if not defined OPENSCAD if exist %%P set "OPENSCAD=%%~P"
     )
 )
@@ -79,9 +83,9 @@ set "BACKEND_FLAG="
 "%OPENSCAD%" --help 2>&1 | findstr /I /C:"manifold" >nul 2>&1
 if !ERRORLEVEL!==0 (
     set "BACKEND_FLAG=--backend=Manifold"
-    echo [INFO] Detected Manifold CSG backend support (fast mode enabled).
+    echo [INFO] Detected Manifold CSG backend support ^(fast mode enabled^).
 ) else (
-    echo [INFO] Using standard CGAL backend (OpenSCAD 2021.01+).
+    echo [INFO] Using standard CGAL backend ^(OpenSCAD 2021.01+^).
 )
 
 set "CORE_PLATES=fit_and_insert_test plate_navy_base_column plate_gold_a_structural plate_gold_b_precision plate_white_plinth_and_tile_020mm plate_white_sculpture_012mm plate_gold_c_pinstripe plate_grey_browser_flat_kit"
@@ -94,7 +98,7 @@ set "DOC_MULTIBODY=part_dr_sladic_pad_marble part_dr_sladic_statue_ivory"
 if "%DRY_RUN%"=="1" (
     echo [DRY-RUN] OpenSCAD   : "%OPENSCAD%" %BACKEND_FLAG%
     echo [DRY-RUN] SCAD       : "%SCAD_FILE%"
-    echo [DRY-RUN] Preset     : "%PRESET_NAME%" (UsePreset=%USE_PRESET%)
+    echo [DRY-RUN] Preset     : "%PRESET_NAME%" ^(UsePreset=%USE_PRESET%^)
     echo [DRY-RUN] Out Dir    : "%OUT_DIR%"
     echo [DRY-RUN] Plates     : %CORE_PLATES%
     echo [DRY-RUN] Parts      : %INDIVIDUAL_PARTS%
@@ -124,14 +128,16 @@ set "FAIL_COUNT=0"
 set "PASS_COUNT=0"
 
 for %%M in (%CORE_PLATES%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\%%M.stl" "%%M.stl"
-for %%M in (%INDIVIDUAL_PARTS%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\individual_parts\%%M.stl" "individual_parts\%%M.stl"
-for %%M in (%WIN1_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\win1_multibody\%%M.stl" "win1_multibody\%%M.stl"
-for %%M in (%PLAQUE_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\front_plaque_multibody\%%M.stl" "front_plaque_multibody\%%M.stl"
-for %%M in (%TILE_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\plinth_tile_multibody\%%M.stl" "plinth_tile_multibody\%%M.stl"
-for %%M in (%DOC_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\dr_sladic_multibody\%%M.stl" "dr_sladic_multibody\%%M.stl"
+if "%PLATES_ONLY%"=="0" (
+    for %%M in (%INDIVIDUAL_PARTS%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\individual_parts\%%M.stl" "individual_parts\%%M.stl"
+    for %%M in (%WIN1_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\win1_multibody\%%M.stl" "win1_multibody\%%M.stl"
+    for %%M in (%PLAQUE_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\front_plaque_multibody\%%M.stl" "front_plaque_multibody\%%M.stl"
+    for %%M in (%TILE_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\plinth_tile_multibody\%%M.stl" "plinth_tile_multibody\%%M.stl"
+    for %%M in (%DOC_MULTIBODY%) do call :RENDER_ONE "%%M" "%STAGE_DIR%\dr_sladic_multibody\%%M.stl" "dr_sladic_multibody\%%M.stl"
+)
 
 if !FAIL_COUNT! GTR 0 (
-    echo [ERROR] !FAIL_COUNT! export^(s^) failed (!PASS_COUNT! passed). Staging preserved at "%STAGE_DIR%".
+    echo [ERROR] !FAIL_COUNT! export^(s^) failed ^(!PASS_COUNT! passed^). Staging preserved at "%STAGE_DIR%".
     exit /b 1
 )
 
@@ -141,11 +147,13 @@ if not exist "%OUT_DIR%\win1_multibody" mkdir "%OUT_DIR%\win1_multibody"
 if not exist "%OUT_DIR%\front_plaque_multibody" mkdir "%OUT_DIR%\front_plaque_multibody"
 if not exist "%OUT_DIR%\plinth_tile_multibody" mkdir "%OUT_DIR%\plinth_tile_multibody"
 if not exist "%OUT_DIR%\dr_sladic_multibody" mkdir "%OUT_DIR%\dr_sladic_multibody"
-xcopy /Y /Q "%STAGE_DIR%\individual_parts\*.stl" "%OUT_DIR%\individual_parts\" >nul
-xcopy /Y /Q "%STAGE_DIR%\win1_multibody\*.stl" "%OUT_DIR%\win1_multibody\" >nul
-xcopy /Y /Q "%STAGE_DIR%\front_plaque_multibody\*.stl" "%OUT_DIR%\front_plaque_multibody\" >nul
-xcopy /Y /Q "%STAGE_DIR%\plinth_tile_multibody\*.stl" "%OUT_DIR%\plinth_tile_multibody\" >nul
-xcopy /Y /Q "%STAGE_DIR%\dr_sladic_multibody\*.stl" "%OUT_DIR%\dr_sladic_multibody\" >nul
+if "%PLATES_ONLY%"=="0" (
+    xcopy /Y /Q "%STAGE_DIR%\individual_parts\*.stl" "%OUT_DIR%\individual_parts\" >nul
+    xcopy /Y /Q "%STAGE_DIR%\win1_multibody\*.stl" "%OUT_DIR%\win1_multibody\" >nul
+    xcopy /Y /Q "%STAGE_DIR%\front_plaque_multibody\*.stl" "%OUT_DIR%\front_plaque_multibody\" >nul
+    xcopy /Y /Q "%STAGE_DIR%\plinth_tile_multibody\*.stl" "%OUT_DIR%\plinth_tile_multibody\" >nul
+    xcopy /Y /Q "%STAGE_DIR%\dr_sladic_multibody\*.stl" "%OUT_DIR%\dr_sladic_multibody\" >nul
+)
 rmdir /s /q "%STAGE_DIR%"
 
 echo [SUCCESS] All !PASS_COUNT! STLs verified and saved to: "%OUT_DIR%"
@@ -158,9 +166,9 @@ set "R_LABEL=%~3"
 set "R_LOG=%STAGE_DIR%\_last_render.log"
 echo [RENDER] !R_LABEL! ...
 if "%USE_PRESET%"=="1" (
-    "%OPENSCAD%" %BACKEND_FLAG% -p "%PRESET_FILE%" -P "%PRESET_NAME%" -o "!R_DEST!" -D "view_mode=\"!R_MODE!\"" -D "render_quality=\"export\"" "%SCAD_FILE%" >"!R_LOG!" 2>&1
+    "%OPENSCAD%" %BACKEND_FLAG% -p "%PRESET_FILE%" -P "%PRESET_NAME%" -o "!R_DEST!" -D "cli_view_mode=\"!R_MODE!\"" -D "cli_render_quality=\"export\"" "%SCAD_FILE%" >"!R_LOG!" 2>&1
 ) else (
-    "%OPENSCAD%" %BACKEND_FLAG% -o "!R_DEST!" -D "view_mode=\"!R_MODE!\"" -D "render_quality=\"export\"" "%SCAD_FILE%" >"!R_LOG!" 2>&1
+    "%OPENSCAD%" %BACKEND_FLAG% -o "!R_DEST!" -D "cli_view_mode=\"!R_MODE!\"" -D "cli_render_quality=\"export\"" "%SCAD_FILE%" >"!R_LOG!" 2>&1
 )
 set "R_ERR=!ERRORLEVEL!"
 findstr /I /C:"ASSERT FAIL" "!R_LOG!" >nul 2>&1
@@ -172,6 +180,14 @@ if !ERRORLEVEL!==0 (
 )
 if !R_ERR! NEQ 0 (
     echo [FAIL] !R_LABEL! exited with code !R_ERR!
+    type "!R_LOG!"
+    set /a FAIL_COUNT+=1
+    exit /b 0
+)
+findstr /C:"VIEW: !R_MODE!" "!R_LOG!" >nul 2>&1
+if !ERRORLEVEL! NEQ 0 (
+    echo [FAIL] !R_LABEL! rendered the wrong view ^(expected VIEW: !R_MODE!^)^!
+    type "!R_LOG!"
     set /a FAIL_COUNT+=1
     exit /b 0
 )

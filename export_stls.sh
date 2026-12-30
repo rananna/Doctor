@@ -6,9 +6,11 @@ SCAD_FILE="${SCRIPT_DIR}/dr_sladic_scale_v43_0.scad"
 PRESET_FILE="${SCRIPT_DIR}/dr_sladic_scale_v43_0.json"
 PRESET_NAME="Dr_Sladic_v43_0_Clean_Computer_Screen_FullSwing_PETG"
 DRY_RUN=0
+PLATES_ONLY=0
 
 for arg in "$@"; do
   if [[ "$arg" == "--dry-run" ]]; then DRY_RUN=1
+  elif [[ "$arg" == "--plates-only" ]]; then PLATES_ONLY=1
   elif [[ -f "$arg" ]]; then SCAD_FILE="$arg"
   else PRESET_NAME="$arg"
   fi
@@ -60,9 +62,14 @@ echo "Dr. Sladic Zero-Defect Heirloom Scale v43.0 — STL Export Manifest" > "$M
 render_one() {
   local mode="$1" dest="$2" logf="${STAGE_DIR}/_last_render.log"
   echo "[RENDER] ${mode}.stl ..."
-  "$OPENSCAD" "${BACKEND_ARGS[@]}" "${PRESET_ARGS[@]}" -o "$dest" -D "view_mode=\"${mode}\"" -D 'render_quality="export"' "$SCAD_FILE" >"$logf" 2>&1
+  "$OPENSCAD" "${BACKEND_ARGS[@]}" "${PRESET_ARGS[@]}" -o "$dest" -D "cli_view_mode=\"${mode}\"" -D 'cli_render_quality="export"' "$SCAD_FILE" >"$logf" 2>&1
   if grep -qi "ASSERT FAIL" "$logf"; then
     echo "[ASSERT FAIL] ${mode} tripped an OpenSCAD engineering guard!" >&2
+    cat "$logf" >&2
+    exit 1
+  fi
+  if ! grep -Fq "VIEW: ${mode}" "$logf"; then
+    echo "[FAIL] ${mode} rendered the wrong view (expected VIEW: ${mode})!" >&2
     cat "$logf" >&2
     exit 1
   fi
@@ -73,18 +80,22 @@ render_one() {
 }
 
 for M in "${CORE_PLATES[@]}"; do render_one "$M" "${STAGE_DIR}/${M}.stl"; done
-for M in "${INDIVIDUAL_PARTS[@]}"; do render_one "$M" "${STAGE_DIR}/individual_parts/${M}.stl"; done
-for M in "${WIN1_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/win1_multibody/${M}.stl"; done
-for M in "${PLAQUE_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/front_plaque_multibody/${M}.stl"; done
-for M in "${TILE_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/plinth_tile_multibody/${M}.stl"; done
-for M in "${DOC_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/dr_sladic_multibody/${M}.stl"; done
+if [[ "$PLATES_ONLY" == "0" ]]; then
+  for M in "${INDIVIDUAL_PARTS[@]}"; do render_one "$M" "${STAGE_DIR}/individual_parts/${M}.stl"; done
+  for M in "${WIN1_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/win1_multibody/${M}.stl"; done
+  for M in "${PLAQUE_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/front_plaque_multibody/${M}.stl"; done
+  for M in "${TILE_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/plinth_tile_multibody/${M}.stl"; done
+  for M in "${DOC_MULTIBODY[@]}"; do render_one "$M" "${STAGE_DIR}/dr_sladic_multibody/${M}.stl"; done
+fi
 
 rm -f "${STAGE_DIR}/_last_render.log"
 mv -f "${STAGE_DIR}"/*.stl "${OUT_DIR}/"
-mv -f "${STAGE_DIR}/individual_parts"/*.stl "${OUT_DIR}/individual_parts/"
-mv -f "${STAGE_DIR}/win1_multibody"/*.stl "${OUT_DIR}/win1_multibody/"
-mv -f "${STAGE_DIR}/front_plaque_multibody"/*.stl "${OUT_DIR}/front_plaque_multibody/"
-mv -f "${STAGE_DIR}/plinth_tile_multibody"/*.stl "${OUT_DIR}/plinth_tile_multibody/"
-mv -f "${STAGE_DIR}/dr_sladic_multibody"/*.stl "${OUT_DIR}/dr_sladic_multibody/"
+if [[ "$PLATES_ONLY" == "0" ]]; then
+  mv -f "${STAGE_DIR}/individual_parts"/*.stl "${OUT_DIR}/individual_parts/"
+  mv -f "${STAGE_DIR}/win1_multibody"/*.stl "${OUT_DIR}/win1_multibody/"
+  mv -f "${STAGE_DIR}/front_plaque_multibody"/*.stl "${OUT_DIR}/front_plaque_multibody/"
+  mv -f "${STAGE_DIR}/plinth_tile_multibody"/*.stl "${OUT_DIR}/plinth_tile_multibody/"
+  mv -f "${STAGE_DIR}/dr_sladic_multibody"/*.stl "${OUT_DIR}/dr_sladic_multibody/"
+fi
 rmdir "${STAGE_DIR}/individual_parts" "${STAGE_DIR}/win1_multibody" "${STAGE_DIR}/front_plaque_multibody" "${STAGE_DIR}/plinth_tile_multibody" "${STAGE_DIR}/dr_sladic_multibody" "${STAGE_DIR}"
 echo "[SUCCESS] All 61 STLs saved to ${OUT_DIR}/"

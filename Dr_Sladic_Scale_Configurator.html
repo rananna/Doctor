@@ -381,7 +381,7 @@
         </div>
         <div class="ctrl">
           <label>Rigged Tilt Angle (Full Swing to Base!) <span class="val" id="tiltVal">29.0&deg;</span></label>
-          <input type="range" id="tiltDeg" min="-31.4" max="31.4" step="0.2" value="29.0" />
+          <input type="range" id="tiltDeg" min="-29.0" max="29.0" step="0.2" value="29.0" />
         </div>
         <div class="ctrl">
           <label>Exploded Assembly (60 FPS GPU) <span class="val" id="explodeVal">0%</span></label>
@@ -2501,8 +2501,8 @@
         { id:"centerPin",     part: gpuParts.centerPin,       m: M4.mul(M4.trans(-18, state.fasteningMode==="dowel_696zz" ? 16.1 : 13.5, 44), flatFaceDn) },
         { id:"centerShaft6",  part: gpuParts.centerShaft6,    m: M4.trans(-7, 2.97, 52) },
         { id:"rearCollar6",   part: gpuParts.rearCollar6,     m: M4.mul(M4.trans(22, 14.9, 58), flatFaceUp) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, state.fasteningMode==="dowel_696zz" ? 11.90 : 10.85, 42), flatFaceDn) },
-        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, state.fasteningMode==="dowel_696zz" ? 11.90 : 10.85, 42), flatFaceDn) }
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans(  8, state.fasteningMode==="dowel_696zz" ? 11.90 : (state.endPivotMode==="screw_pin" ? 11.25 : 10.85), 42), flatFaceDn) },
+        { id:"endCap",        part: gpuParts.endCap,          m: M4.mul(M4.trans( 30, state.fasteningMode==="dowel_696zz" ? 11.90 : (state.endPivotMode==="screw_pin" ? 11.25 : 10.85), 42), flatFaceDn) }
       ];
       if (state.rearPlaque) arr.push({ id:"rearPlaque", part: gpuParts.rearBezelFlat, m: M4.trans(6, 0, 79) });
       return arr;
@@ -2528,7 +2528,7 @@
       if (state.browserStyle === "computer_monitor") {
         return [
           { id:"browserCarrier", part: gpuParts.browserCarrier, m: M4.trans(0, 0, 38) },
-          { id:"win0", part: gpuParts.win0, m: M4.mul(M4.trans(0, 4.6, -24), flatFaceUp), quad: "browser" }
+          { id:"win0", part: gpuParts.win0, m: M4.mul(M4.trans(0, 2.2, -24), flatFaceUp), quad: "browser" }
         ];
       }
       return [
@@ -3015,6 +3015,7 @@
     const clipEl = document.getElementById("clipZ");
     clipEl.max = Math.ceil(sz + 5); clipEl.value = clipEl.max; state.clipZ = parseFloat(clipEl.value);
     document.getElementById("clipVal").textContent = "Off (Full)";
+    if (state.stlMode) { state.stlMode = false; state.stlMeshes.forEach(m => deleteGpuPart(m.gpu)); state.stlMeshes = []; document.getElementById("stlInfo").classList.remove("show"); }
     clearCaliper();
     updateFloorTexture();
     updateHudStats();
@@ -3521,6 +3522,14 @@
   }
 
   function updateSidebarTextAndBOM() {
+    const tdEl = document.getElementById("tiltDeg");
+    if (tdEl) {
+      const tLim = (state.fasteningMode === "dowel_696zz") ? 29.0 : 31.4;
+      tdEl.min = String(-tLim); tdEl.max = String(tLim);
+      if (state.tiltDeg > tLim) state.tiltDeg = tLim;
+      if (state.tiltDeg < -tLim) state.tiltDeg = -tLim;
+      tdEl.value = String(state.tiltDeg);
+    }
     document.getElementById("tiltVal").textContent = state.tiltDeg.toFixed(1) + "\u00B0";
     document.getElementById("explodeVal").textContent = Math.round(state.explode * 100) + "%";
     document.getElementById("tolVal").textContent = state.tolMm.toFixed(2) + " mm";
@@ -4061,7 +4070,6 @@
       fileFormatVersion: "1",
       parameterSets: {
         Dr_Sladic_Custom_v43_0: {
-          view_mode: "assembled_preview", render_quality: "export",
           doctor_style: "imported_stl", imported_stl_file: "dr_sladic_statue_v43.stl", imported_stl_is_raw: "false",
           statue_mount_mode: state.statueMountMode,
           add_statue_weight_cavity: state.padWeight ? "true" : "false",
