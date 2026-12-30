@@ -1,0 +1,9 @@
+STL_Export_*/
+_staging/
+*.stl
+*.3mf
+*.gcode
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db
