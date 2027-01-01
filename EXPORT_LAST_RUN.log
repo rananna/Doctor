@@ -1,0 +1,3 @@
+[2027-01-01 13:32:35.86] [START] EXPORT_STLS_WINDOWS.bat --skip-custom --no-audit
+[2027-01-01 13:32:46.44] [3MF] py -3 build_bambu_3mf.py "C:\doctor scale\STL_Export_v45_7_Dr_Sladic_v45_7_X2D_4Plate_FullSwing_PLA\STL_Plates" --pure-pla
+[2027-01-01 13:32:50.89] [SUCCESS] rc=0 out="C:\doctor scale\STL_Export_v45_7_Dr_Sladic_v45_7_X2D_4Plate_FullSwing_PLA"

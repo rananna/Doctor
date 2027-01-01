@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Dr. Sladic Apothecary Scale v45.7 (r18) -- Bambu X2D Edge-Safe 3MF & STL Exporter
+# Dr. Sladic Apothecary Scale v45.7 (r19) -- Bambu X2D Edge-Safe 3MF & STL Exporter
 # ==============================================================================
 set -euo pipefail
 
@@ -164,10 +164,10 @@ fi
 
 if [[ "$RUN_AUDIT" == "1" && "$DRY_RUN" == "0" && "$DO_3MF_ONLY" == "0" && -z "${DR_SLADIC_IN_AUDIT:-}" && -f "${SCRIPT_DIR}/audit_scale_kit.py" ]]; then
   if command -v python3 >/dev/null 2>&1; then
-    echo "[AUDIT] Running 200-check kit audit (python3)..."
+    echo "[AUDIT] Running 202-check kit audit (python3)..."
     (cd "$SCRIPT_DIR" && DR_SLADIC_IN_AUDIT=1 python3 audit_scale_kit.py) || exit $?
   elif command -v python >/dev/null 2>&1; then
-    echo "[AUDIT] Running 200-check kit audit (python)..."
+    echo "[AUDIT] Running 202-check kit audit (python)..."
     (cd "$SCRIPT_DIR" && DR_SLADIC_IN_AUDIT=1 python audit_scale_kit.py) || exit $?
   else
     echo "[WARN] Python 3 not found on PATH -- skipping audit_scale_kit.py pre-flight."
@@ -209,7 +209,7 @@ if [[ "$DO_3MF_ONLY" == "0" ]]; then
   fi
 
   {
-    echo "Dr. Sladic Scale v45.7 (r18) STL & 3MF Export Manifest"
+    echo "Dr. Sladic Scale v45.7 (r19) STL & 3MF Export Manifest"
     echo "Date    : $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
     echo "SCAD    : ${SCAD_FILE}"
     echo "Preset  : ${PRESET_LABEL}"

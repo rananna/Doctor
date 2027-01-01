@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 
 REM ============================================================================
-REM Dr. Sladic Apothecary Scale v45.7 (r18) -- Bambu X2D Edge-Safe 3MF & STL Exporter
+REM Dr. Sladic Apothecary Scale v45.7 (r19) -- Bambu X2D Edge-Safe 3MF & STL Exporter
 REM Pure ASCII CRLF, Nightly Manifold auto-detect, exact VIEW & assert() guards
 REM Auto-packs edge-safe individually editable Bambu Studio .3mf plates!
 REM ============================================================================
@@ -290,10 +290,10 @@ goto PARSE_ARGS
 
 :SHOW_HELP
 echo.
-echo Dr. Sladic Apothecary Scale v45.7 (r18) -- Bambu X2D Edge-Safe 3MF ^& STL Exporter
+echo Dr. Sladic Apothecary Scale v45.7 (r19) -- Bambu X2D Edge-Safe 3MF ^& STL Exporter
 echo.
 echo Usage:
-echo   %~nx0                                        Auto: 200-check audit + newest/custom .scad + 5 Pure-PLA .3mf
+echo   %~nx0                                        Auto: 202-check audit + newest/custom .scad + 5 Pure-PLA .3mf
 echo   %~nx0 --menu                                 Opens interactive menu
 echo   %~nx0 --audit / --audit-only / --no-audit    Control pre-flight kit audit ^(auto on zero-arg run^)
 echo   %~nx0 --skip-custom / --clean                Ignore custom .scad auto-pick / prune prior export folder
@@ -424,7 +424,7 @@ if "%RUN_AUDIT%"=="1" if "%DRY_RUN%"=="0" if "%DO_3MF_ONLY%"=="0" if not defined
             python -c "import sys" >nul 2>&1 && set "AUD_PY=python"
         )
         if defined AUD_PY (
-            echo [AUDIT] Running Windows-native 200-check kit audit ^(!AUD_PY!^)...
+            echo [AUDIT] Running Windows-native 202-check kit audit ^(!AUD_PY!^)...
             set "DR_SLADIC_IN_AUDIT=1"
             pushd "%SCRIPT_DIR%"
             !AUD_PY! "audit_scale_kit.py"
@@ -459,7 +459,7 @@ goto VALIDATE_AND_RUN
 call :REFRESH_PRESET_LABEL
 echo.
 echo ==========================================================================
-echo  DR. SLADIC APOTHECARY SCALE v45.7 (r18) -- BAMBU X2D 3MF ^& STL EXPORTER
+echo  DR. SLADIC APOTHECARY SCALE v45.7 (r19) -- BAMBU X2D 3MF ^& STL EXPORTER
 echo ==========================================================================
 echo  SCAD   : %SCAD_FILE%
 echo  Preset : !PRESET_LABEL!
@@ -805,7 +805,7 @@ if "%DO_MULTIBODY%"=="1" (
     for %%D in (win1_multibody front_plaque_multibody plinth_tile_multibody dr_sladic_multibody base_multibody column_multibody dial_multibody pivot_caps_multibody) do mkdir "%STAGE_DIR%\%%D"
 )
 
-echo Dr. Sladic Scale v45.7 (r18) STL ^& 3MF Export Manifest > "%MANIFEST%"
+echo Dr. Sladic Scale v45.7 (r19) STL ^& 3MF Export Manifest > "%MANIFEST%"
 echo Date    : %DATE% %TIME% >> "%MANIFEST%"
 echo SCAD    : %SCAD_FILE% >> "%MANIFEST%"
 echo Preset  : !PRESET_LABEL! >> "%MANIFEST%"

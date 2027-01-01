@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Dr. Sladic Apothecary Scale v45.7 (r18) -- Bambu Studio Edge-Safe Editable 3MF Plate Packer
+Dr. Sladic Apothecary Scale v45.7 (r19) -- Bambu Studio Edge-Safe Editable 3MF Plate Packer
 Zero external dependencies (Python 3 stdlib only).
 
 Merges exported single-part & multi-body STLs into ready-to-slice Bambu Lab X2D .3mf plates:
@@ -171,12 +171,12 @@ PLATES = [
         "index": 3,
         "pure_pla": True,
         "filename": "Plate3_SmoothPEI_Graphics_PLA.3mf",
-        "plater_name": "Plate 3: Smooth-PEI Face-Down Graphics (PLA, Arachne)",
-        "title": "Plate 3: Smooth-PEI Face-Down Mirror-Gloss Graphics (3 Editable Multi-Color Objects, >=61.5 mm Margin)",
+        "plater_name": "Plate 3: Textured-PEI Crisp-Text Graphics (PLA, Arachne)",
+        "title": "Plate 3: Textured-PEI Face-Down Crisp-Text Graphics (3 Editable Multi-Color Objects, 0.40 mm Tuned)",
         "objects": [
             {
                 "name": "Front_Base_Plaque", "pos": (0.0, +26.0, 0.0),
-                "meta": {"wall_generator": "arachne", "detect_thin_wall": "1", "elefant_foot_compensation": "0.15"},
+                "meta": {"layer_height": "0.16", "wall_generator": "arachne", "detect_thin_wall": "1", "min_bead_width": "75%", "min_feature_size": "15%", "only_one_wall_first_layer": "1", "outer_wall_line_width": "0.36", "line_width": "0.38", "outer_wall_speed": "50", "elefant_foot_compensation": "0.05"},
                 "parts": [
                     ("part_front_plaque_body.stl",   "Plaque_Body_Mahogany", 1),
                     ("part_front_plaque_text.stl",   "Plaque_Text_Ivory",    3),
@@ -185,7 +185,7 @@ PLATES = [
             },
             {
                 "name": "Monitor_LCD_Screen", "pos": (-22.0, -16.0, 0.0),
-                "meta": {"wall_generator": "arachne", "detect_thin_wall": "1", "elefant_foot_compensation": "0.15"},
+                "meta": {"layer_height": "0.16", "wall_generator": "arachne", "detect_thin_wall": "1", "min_bead_width": "75%", "min_feature_size": "15%", "only_one_wall_first_layer": "1", "outer_wall_line_width": "0.36", "line_width": "0.38", "outer_wall_speed": "50", "elefant_foot_compensation": "0.05"},
                 "parts": [
                     ("part_win1_body_grey.stl",   "LCD_Body_White",  3),
                     ("part_win1_chrome_navy.stl", "LCD_Chrome_Dark", 1),
@@ -196,7 +196,7 @@ PLATES = [
             },
             {
                 "name": "Chronometer_Arc_Dial", "pos": (+34.0, -16.0, 0.0),
-                "meta": {"wall_generator": "arachne", "detect_thin_wall": "1", "elefant_foot_compensation": "0.15"},
+                "meta": {"layer_height": "0.16", "wall_generator": "arachne", "detect_thin_wall": "1", "min_bead_width": "75%", "min_feature_size": "15%", "only_one_wall_first_layer": "1", "outer_wall_line_width": "0.36", "line_width": "0.38", "outer_wall_speed": "50", "elefant_foot_compensation": "0.05"},
                 "parts": [
                     ("part_dial_body_navy.stl",  "Dial_Body_Mahogany", 1),
                     ("part_dial_ticks_gold.stl", "Dial_Ticks_Brass",   2),
@@ -540,6 +540,7 @@ def build_plate_3mf(stl_index, out_dir, plate_spec, mesh_cache, xml_cache):
     cfg_xml.append('    <metadata key="plater_id" value="1"/>')
     cfg_xml.append(f'    <metadata key="plater_name" value="{escape(_safe_plater_name(plate_spec["plater_name"]))}"/>')
     cfg_xml.append('    <metadata key="locked" value="false"/>')
+    cfg_xml.append('    <metadata key="bed_type" value="textured_plate"/>')
     for idx_i, oid in enumerate(plate_instances, 1):
         cfg_xml.append("    <model_instance>")
         cfg_xml.append(f'      <metadata key="object_id" value="{oid}"/>')
@@ -553,7 +554,7 @@ def build_plate_3mf(stl_index, out_dir, plate_spec, mesh_cache, xml_cache):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n'
         f'  <metadata name="Title">{escape(plate_spec["title"])}</metadata>\n'
-        '  <metadata name="Application">Dr. Sladic Scale v45.7 (r18) Bambu X2D 3MF Packer</metadata>\n'
+        '  <metadata name="Application">Dr. Sladic Scale v45.7 (r19) Bambu X2D 3MF Packer</metadata>\n'
         '  <resources>\n' + "\n".join(obj_xml) + "\n  </resources>\n"
         '  <build>\n' + "\n".join(build_xml) + "\n  </build>\n"
         "</model>\n"
@@ -781,7 +782,7 @@ def build_all_plates_3mf(stl_index, out_dir, plate_specs, mesh_cache, xml_cache)
                 f"edges L={ml:.1f} R={mr:.1f} F={mf:.1f} B={mb:.1f} mm, max_Z={pl_max_z:.1f}/256 mm"
             )
 
-        bed_key = "hot_plate" if is_plate3 else "textured_plate"
+        bed_key = "textured_plate"  # v45.7 r19: All 5 plates unified on Textured PEI Plate
         p_blk = [
             "  <plate>",
             f'    <metadata key="plater_id" value="{pl_idx}"/>',
@@ -848,7 +849,7 @@ def build_all_plates_3mf(stl_index, out_dir, plate_specs, mesh_cache, xml_cache)
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
         'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">\n'
-        '  <metadata name="Title">Dr. Sladic Scale v45.7 (r18) — All 5 Pure-PLA Plates (Bambu X2D)</metadata>\n'
+        '  <metadata name="Title">Dr. Sladic Scale v45.7 (r19) — All 5 Pure-PLA Plates (Bambu X2D)</metadata>\n'
         '  <metadata name="Application">BambuStudio-02.00.00.00</metadata>\n'
         '  <metadata name="BambuStudio:3mfVersion">1</metadata>\n'
         '  <resources>\n' + "\n".join(obj_xml) + "\n  </resources>\n"

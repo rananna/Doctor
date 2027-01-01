@@ -1,6 +1,6 @@
-# EXPORT_STLS_WINDOWS.bat README (v45.7 r18)
+# EXPORT_STLS_WINDOWS.bat README (v45.7 r19)
 
-`EXPORT_STLS_WINDOWS.bat` is the Windows command-line, drag-and-drop, and interactive exporter for **Dr. Sladic Apothecary Scale v45.7 (r18)**. It locates OpenSCAD (preferring Nightly with `--backend=Manifold`, including `%LOCALAPPDATA%` user installs, falling back to OpenSCAD 2021.01+ CGAL), verifies `dr_sladic_statue_v44.stl` before rendering, resolves relative `.scad` filenames from any working directory, renders STLs into a staged folder with per-part failure log retention, skips disabled optional cosmetic sub-parts cleanly, writes a timestamped `export_manifest.txt`, and packs edge-safe editable Bambu Studio `.3mf` plates via `build_bambu_3mf.py` (probing `py -3` first to avoid the Windows 11 Microsoft Store `python.exe` stub).
+`EXPORT_STLS_WINDOWS.bat` is the Windows command-line, drag-and-drop, and interactive exporter for **Dr. Sladic Apothecary Scale v45.7 (r19)**. It locates OpenSCAD (preferring Nightly with `--backend=Manifold`, including `%LOCALAPPDATA%` user installs, falling back to OpenSCAD 2021.01+ CGAL), verifies `dr_sladic_statue_v44.stl` before rendering, resolves relative `.scad` filenames from any working directory, renders STLs into a staged folder with per-part failure log retention, skips disabled optional cosmetic sub-parts cleanly, writes a timestamped `export_manifest.txt`, and packs edge-safe editable Bambu Studio `.3mf` plates via `build_bambu_3mf.py` (probing `py -3` first to avoid the Windows 11 Microsoft Store `python.exe` stub).
 
 ## Prerequisites
 
@@ -12,9 +12,9 @@
 
 | Command | Behavior |
 | :--- | :--- |
-| `EXPORT_STLS_WINDOWS.bat` | **Auto-mode (1-click):** picks `dr_sladic_scale_v45_7_custom.scad` (or newest `.scad`, ignoring `*.orig.scad`), runs the Windows-native 200-check `audit_scale_kit.py`, renders Pure-PLA STLs, and packs all `5 / 5` individual `.3mf` plates **plus** the combined 5-plate `All_Plates_X2D_PLA.3mf` project with full Pure-PLA project settings. |
+| `EXPORT_STLS_WINDOWS.bat` | **Auto-mode (1-click):** picks `dr_sladic_scale_v45_7_custom.scad` (or newest `.scad`, ignoring `*.orig.scad`), runs the Windows-native 202-check `audit_scale_kit.py`, renders Pure-PLA STLs, and packs all `5 / 5` individual `.3mf` plates **plus** the combined 5-plate `All_Plates_X2D_PLA.3mf` project with full Pure-PLA project settings. |
 | `EXPORT_STLS_WINDOWS.bat --menu` | Opens the interactive menu (options `[0]`–`[9]`). |
-| `EXPORT_STLS_WINDOWS.bat --audit` / `--audit-only` | Runs the 200-check kit audit before exporting / runs only the audit and exits. |
+| `EXPORT_STLS_WINDOWS.bat --audit` / `--audit-only` | Runs the 202-check kit audit before exporting / runs only the audit and exits. |
 | `EXPORT_STLS_WINDOWS.bat --no-audit` | Skips the pre-flight `audit_scale_kit.py` check. |
 | `EXPORT_STLS_WINDOWS.bat --skip-custom` | Ignores custom `.scad` auto-detection and uses the default `.scad`. |
 | `EXPORT_STLS_WINDOWS.bat --clean` | Deletes any prior `STL_Export_v45_7_*` folder before exporting. |
@@ -86,7 +86,11 @@ Map your AMS 2 Pro slots once in Bambu Studio—every Pure-PLA `.3mf` plate uses
 * **3MF packing skipped or failed:** Verify Python 3 responds to `py -3 -c "import sys"` or `python -c "import sys"`; `build_bambu_3mf.py` now returns a non-zero exit code if any expected plate fails to pack.
 
 
-### Crash Protection & Error Logging (`v45.7 r18`)
+### Crash Protection & Error Logging (`v45.7 r19`)
 * Pre-flight kit audits warn and continue in export mode (non-fatal unless `--audit-only` is passed).
 * Every fatal error routes through `:FATAL_EXIT`, logs the exact cause and exit code to `EXPORT_LAST_ERROR.log`, and pauses the window when launched from File Explorer.
 * Every run also writes a timestamped trace to `EXPORT_LAST_RUN.log`, captures `build_bambu_3mf.py` output on errors into `EXPORT_LAST_ERROR.log`, and pauses on fatal errors unless `--no-pause` is passed.
+
+
+### Textured-PEI Crisp-Text Graphics (`v45.7 r19`)
+* All 5 plates now standardize on **Textured PEI Plate** (`bed_type = "textured_plate"`), with larger `0.40 mm`-friendly fonts (`5.35 / 4.35 mm` front plaque, `3.85 mm` URL inside a taller `4.50 mm` omnibox, `3.90 mm` badge, `5.70 / 4.35 mm` viewport text with clean margins) and Plate 3 per-object crisp-text overrides (`layer_height = 0.16`, `outer_wall_line_width = 0.36`, `line_width = 0.38`, `only_one_wall_first_layer = 1`, `min_bead_width = 75%`, `min_feature_size = 15%`, `outer_wall_speed = 50`, `elefant_foot_compensation = 0.05`).

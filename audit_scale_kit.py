@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Dr. Sladic Apothecary Scale v45.7 (r4) -- 100% Pure-PLA Bambu X2D Recursive Audit Suite (200 Checks)
+# Dr. Sladic Apothecary Scale v45.7 (r4) -- 100% Pure-PLA Bambu X2D Recursive Audit Suite (202 Checks)
 import os, sys, re, json, gzip, base64, struct, math, hashlib, subprocess, shutil, zipfile, tempfile
 import xml.etree.ElementTree as ET
 
@@ -944,7 +944,7 @@ fi
         bat_rdm_p = os.path.join(d, "EXPORT_STLS_WINDOWS_README.md")
         bat_rdm = _read_text(bat_rdm_p) if os.path.isfile(bat_rdm_p) else ""
         runner.record(166, "Pass-10 Single-Plate (--plate0), --3mf-only Repack & Batch README r4 Parity",
-                      ok_p166_sh and "--plate0" in bat_rdm and "--3mf-only" in bat_rdm and "Unified AMS Extruder Slots" in bat_rdm and "v45.7 r18" in bat_rdm,
+                      ok_p166_sh and "--plate0" in bat_rdm and "--3mf-only" in bat_rdm and "Unified AMS Extruder Slots" in bat_rdm and "v45.7 r19" in bat_rdm,
                       "--plate0 + --3mf-only + EXPORT_STLS_WINDOWS_README.md v45.7 r4 verified")
 
         # P167: Zero-Arg Auto-Mode, Pipe-Free .orig.scad Filter, Audit/Clean Flags & Recursion Guard
@@ -991,7 +991,7 @@ fi
         runner.record(170, "Pass-11 Full Project Sync: README.md, Batch README & Configurator HTML Match v45.7 r4",
                       "What's New in v45.7 r4" in readme and "Unified AMS 2 Pro Extruder Slots" in readme
                       and "zero-arg auto-mode" in readme and "double-click EXPORT_STLS_WINDOWS.bat" in html
-                      and "v45.7 r18" in bat_rdm,
+                      and "v45.7 r19" in bat_rdm,
                       "README.md + EXPORT_STLS_WINDOWS_README.md + Configurator HTML 100% synced")
 
         # P171-P176: PASS-12 (v45.7 r5) WEBGL CONFIGURATOR UI RECURSIVE AUDIT SUITE
@@ -1117,9 +1117,9 @@ fi
                       and c4.count('key="enable_support" value="1"') == 1
                       and 'key="wall_generator" value="arachne"' in c4 and 'key="detect_thin_wall" value="1"' in c4,
                       "Plate 4 has 3 editable objects: Statue (0.16 mm Tree), Desk (0 supports), Flat Monitor (0 supports + Arachne)")
-        runner.record(191, "Pass-15 3MF Printability Polish: 0.15 mm Elephant-Foot Comp (P0 & P3) + 45 mm/s Silk Gold Pans (P2)",
+        runner.record(191, "Pass-15/19 3MF Printability Polish: 0.15 mm EFC (P0), 0.05 mm Crisp-Text EFC (P3) + 45 mm/s Silk Gold Pans (P2)",
                       'key="elefant_foot_compensation" value="0.15"' in c0
-                      and c3.count('key="elefant_foot_compensation" value="0.15"') == 3
+                      and c3.count('key="elefant_foot_compensation" value="0.05"') == 3
                       and c2.count('key="top_surface_speed" value="45"') == 2,
                       "P0 Coupon & P3 Graphics 0.15 mm elephant-foot comp + P2 Silk Gold pans 45 mm/s top speed")
         runner.record(192, "Pass-15/16 HTML Configurator x2d_plate4 Split Preview & Zero Legacy Cover Controls",
@@ -1158,7 +1158,7 @@ fi
         runner.record(196, "Pass-16 Upgraded Plate 0 Coupon (4.08/4.12/4.16 mm Dowel Step Gauge + Ø6.30 mm Lyre Bore) & r9 Sync",
                       scad.count("d_g = 4.08 + i * 0.04;") == 2
                       and scad.count("cylinder(d = end_lyre_bore_d, h = 8.5, $fn=36);") == 2
-                      and "What's New in v45.7 r9" in readme and "v45.7 r18" in bat_rdm,
+                      and "What's New in v45.7 r9" in readme and "v45.7 r19" in bat_rdm,
                       "Plate 0 3-step dowel gauge + Ø6.30 mm lyre bore + r9 docs verified")
 
         # P197-P198: PASS-17 (v45.7 r10) COMBINED 5-PLATE All_Plates_X2D_PLA.3mf & FULL PROJECT SETTINGS
@@ -1188,8 +1188,8 @@ fi
                 and 'printable="0"' not in _amdl
                 and "BambuStudio:plater_id=" not in _amdl
                 and _acfg.count("<plate>") == 5
-                and _acfg.count('key="bed_type" value="hot_plate"') == 1
-                and _acfg.count('key="bed_type" value="textured_plate"') == 4
+                and _acfg.count('key="bed_type" value="hot_plate"') == 0
+                and _acfg.count('key="bed_type" value="textured_plate"') == 5
                 and _acfg.count('key="layer_height" value="0.12"') == 3
                 and _acfg.count('key="support_top_z_distance" value="0.16"') == 1
                 and len(_id_ids) == 26 and len(set(_id_ids)) == 26
@@ -1217,7 +1217,7 @@ fi
             )
         runner.record(197, "Pass-17/18 All_Plates_X2D_PLA.3mf: Native 307.2 mm 3-Col Grid (-Y Row 2), printable=1, Unique IDs & bed_type",
                       ok_all_exists and ok_all_xml,
-                      "5 plates on 307.2/-307.2 mm grid, 26 unique identify_ids, hot_plate on P3, 0.12 mm on P4, zig-zag infill")
+                      "5 plates on 307.2/-307.2 mm grid, 26 unique identify_ids, Textured PEI on all 5 plates, 0.16 mm crisp P3, 0.12 mm P4, zig-zag infill")
         runner.record(198, "Pass-17/18 All_Plates_X2D_PLA.3mf Complete Bambu Lab X2D 256x256x256 project_settings.config (12-Slot PLA)",
                       ok_all_proj and "All_Plates_X2D_PLA.3mf" in readme and "All_Plates_X2D_PLA.3mf" in bat_rdm,
                       "X2D 0.4 nozzle + 256x256 printable_area + 12-slot PLA Basic + chamber OFF + 55 C bed verified")
@@ -1229,12 +1229,40 @@ fi
             and "EXPORT_LAST_ERROR.log" in bat and "EXPORT_LAST_RUN.log" in bat and "else if !SKIP_OPT_COUNT!" not in bat
             and "Aborting export." not in bat
             and "continuing export" in bat
-            and "v45.7 r18" in bat_rdm
-            and "v45.7 r18" in readme
+            and "v45.7 r19" in bat_rdm
+            and "v45.7 r19" in readme
         )
-        runner.record(200, "Pass-18 Non-Crashing Batch Exporter (:FATAL_EXIT + EXPORT_LAST_ERROR.log + Non-Fatal Audit) & r17 Sync",
+        runner.record(200, "Pass-18 Non-Crashing Batch Exporter (:FATAL_EXIT + EXPORT_LAST_ERROR.log + Non-Fatal Audit) & r19 Sync",
                       ok_bat_safe,
-                      "Pre-flight audit non-fatal + :FATAL_EXIT + EXPORT_LAST_RUN/ERROR.log + flat exit block + r18 docs verified")
+                      "Pre-flight audit non-fatal + :FATAL_EXIT + EXPORT_LAST_RUN/ERROR.log + flat exit block + r19 docs verified")
+        ok_r19_scad = (
+            "size = 5.35" in scad and "size = 4.35" in scad
+            and "size = 3.85" in scad and "size = 3.90" in scad
+            and "size = 5.70" in scad and "size = 4.85" in scad
+            and "circle(r = 2.90, $fn=18)" in scad and "circle(r = 2.25, $fn=18)" in scad
+            and "v45.7 r19 Crisp-text omnibox or plaque vertical breathing room" in scad
+            and len(dec_scad) == len(scad.encode("utf-8")) and hashlib.sha256(dec_scad).hexdigest() == hashlib.sha256(scad.encode("utf-8")).hexdigest()
+        )
+        runner.record(201, "Pass-19 Crisp 0.40 mm Fonts (Plaque 5.35/4.35, Monitor 4.50 mm Omnibox & 3.90 Badge) + HTML SCAD Parity",
+                      ok_r19_scad,
+                      "Larger 0.40 mm fonts, omnibox/viewport clearance fixes & exact HTML EMBEDDED_SCAD_GZ_B64 SHA-256 parity")
+        ok_r19_3mf = (
+            ok_all_exists
+            and _acfg.count('key="only_one_wall_first_layer" value="1"') == 3
+            and _acfg.count('key="outer_wall_line_width" value="0.36"') == 3
+            and _acfg.count('key="line_width" value="0.38"') == 3
+            and _acfg.count('key="min_bead_width" value="75%"') == 3
+            and _acfg.count('key="min_feature_size" value="15%"') == 3
+            and _acfg.count('key="outer_wall_speed" value="50"') == 3
+            and _acfg.count('key="layer_height" value="0.16"') == 3
+            and _acfg.count('key="elefant_foot_compensation" value="0.05"') == 3
+            and c3.count('key="only_one_wall_first_layer" value="1"') == 3
+            and c3.count('key="outer_wall_line_width" value="0.36"') == 3
+            and c3.count('key="bed_type" value="textured_plate"') == 1
+        )
+        runner.record(202, "Pass-19 Plate 3 Textured-PEI Crisp-Text Slicer Overrides (0.36 Wall, 1-Wall L1, 0.05 EFC, 0.16 LH)",
+                      ok_r19_3mf,
+                      "All 3 Plate 3 graphics objects carry crisp-text 0.40 mm Textured-PEI overrides in both single & combined 3MFs")
     finally:
         if mock_bin and os.path.exists(mock_bin):
             shutil.rmtree(mock_bin, ignore_errors=True)

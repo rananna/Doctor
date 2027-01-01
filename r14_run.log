@@ -1,0 +1,204 @@
+[AUDIT] Running Windows-native 198-check kit audit (py -3)...
+==================================================================================================================
+ DR. SLADIC APOTHECARY SCALE v45.7 PURE-PLA RECURSIVE AUDIT: 195 / 198 PASS | 3 ERRORS
+==================================================================================================================
+ [P001 | PASS] Kit File Inventory (11 Core v45.7 Pure-PLA Files) -- missing=[]
+ [P002 | PASS] Zero UTF-8 BOMs Across All 11 Files -- boms=[]
+ [P003 | PASS] SCAD Balanced Delimiters & >=95 Pure-PLA Engineering Asserts -- balanced=True, asserts=99, lines=3653
+ [P004 | PASS] SCAD 100 Declared Views <-> Router 100% Parity (Zero Legacy Hardware) -- declared=100, routed=100
+ [P005 | PASS] Zero Citation Artifacts & Clean .gitignore (.3mf + !dr_sladic_statue_v44.stl) -- zero [cite:] artifacts & clean .gitignore
+ [P006 | PASS] Pure ASCII CRLF .bat Encoding -- 44,447 B pure ASCII CRLF
+ [P007 | PASS] Pure LF .sh Encoding & `bash -n` Syntax Pass -- 23,720 B LF (Windows host: bash -n skipped)
+ [P008 | PASS] Full-Res 68.0 mm QEM Statue STL Integrity (180k Tris) -- tris=180,000
+ [P009 | PASS] All 4 JSON Presets Pure-PLA (tolerance_mm=0.20) & 100% SCAD Parity -- presets=['Dr_Sladic_v45_7_X2D_4Plate_FullSwing_PLA', 'Dr_Sladic_v45_7_X2D_Fixed_10deg_PLA', 'Dr_Sladic_v45_7_Zero_Hardware_Fixed_PLA', 'Fit_and_Insert_Test_Coupon']
+ [P010 | PASS] OpenSCAD Issue #4419 Immunity (Hidden cli_view_mode & Exact VIEW Guard) -- Hidden CLI overrides + exact quoted VIEW match
+ [P011 | PASS] PLA Tolerance Calibration: tolerance_mm = 0.20 mm -- tolerance_mm=0.20 mm
+ [P012 | PASS] PLA Steel Press-Fit Dowel Bore: dowel_press_d = 4.12 mm -- Ø4.12 mm prevents splitting rigid PLA
+ [P013 | PASS] PLA 696ZZ Bearing Pocket: Ø15.15 mm + 0.60 mm 45-deg Entry Chamfers -- Ø15.15 mm pocket + dual 0.60 mm 45-deg chamfers on front & rear ears
+ [P014 | PASS] PLA Beam-End Shoulder Boss Reinforced: Ø5.80 mm / Ø6.30 mm Lyre Bore -- boss=5.80 mm (wall=0.84 mm), lyre=6.30 mm (+0.25 mm/side play)
+ [P015 | PASS] PLA Ballast Latch Redesigned: 26 mm x 1.60 mm Cantilever <= 0.35% Strain -- peak_strain=0.34% (SF=4.4x Basic / 3.6x Silk PLA)
+ [P016 | PASS] PLA Ballast Latch Root Relief Circle (Ø2.8 mm) & Zero-Creep Catch Pocket -- Zero 90-deg stress riser + 0.0 mm resting deflection (0 creep)
+ [P017 | PASS] PLA Horseshoe Spring Rear C-Clip: OD 14.0 mm, 1.00 mm Gap, <= 0.45% Strain -- peak_strain=0.41% (was 4.22%! SF=3.6x Basic / 2.9x Silk)
+ [P018 | PASS] PLA Parametric +0.06 mm/side Crush Ribs & Softened Bun Foot / Dovetail / Ramped Screen Detents -- All 4 PLA snap/crush features parametrically tuned to gentle +0.06 mm/side engagement
+ [P019 | PASS] Silk-PLA Reinforced Asclepius Finial Staff (Ø4.0 -> Ø3.0 mm, +77% Stiffness) -- Reinforced vertical staff prevents Silk PLA Z-snap
+ [P020 | PASS] Pure-PLA Density Balance Physics (1.24 g/cm3: 16.4 g Right vs 14.5 g Left) -- +1.9 g Right-Heavy seated / -14.5 g lifted
+ [P021 | PASS] Plate 0 Coupon Updated: Ø15.15 mm 696ZZ Pocket & PLA C-Clip Snap Test Post -- Test Ø15.15 mm bearing, Ø4.12 mm dowel & PLA C-Clip snap on Plate 0!
+ [P022 | PASS] All 8 Inlays Verified >= 2.00 mm Deep & Enforced by SCAD Assert -- All 8 inlays >= 2.00 mm deep
+ [P023 | PASS] SCAD Live Asserts Enforce <= 0.50% PLA Strain on Both Latch & Horseshoe C-Clip -- Both PLA flexures guarded by live OpenSCAD asserts
+ [P024 | PASS] SCAD Live Assert Enforces PLA 4 mm Outer Brim Clearances on Plates 1 & 2 -- Stand 4 mm brim (+8.0 mm to Lid) & Beam 4 mm brim (+4.2 mm to Lyres)
+ [P025 | PASS] 45-deg Dovetail Pan Lock + Micro-Trim Pockets + 2.00 mm Deep Coaster Intact -- All v44 mechanical enhancements intact
+ [P026 | PASS] All 16 Single-Instance Editable Object Modes Routed -- 16/16 routed
+ [P027 | PASS] Plate 1 Edge-Safe Layout w/ 4 mm Stand Brim & Open Prime Tower Corners -- Stand brim 8.0 mm from Lid, 5.5 mm from Bun Feet, Dual-X 13.75 mm w/ brim
+ [P028 | PASS] Plate 2 Hollow-Lyre Nested Layout w/ 4 mm Beam Brim & OD 14.0 mm C-Clip -- Beam brim 4.2 mm from Lyres, C-Clip 18.2 mm clear inside Right Lyre
+ [P029 | PASS] Plate 3 Smooth-PEI Graphics Centered (>= 61.5 mm Edge Margin) -- Centered
+ [P030 | PASS] Plate 4 Payloads Centered (>= 64.6 mm Edge Margin, 3-Object Split) -- Centered 3-object split
+ [P031 | PASS] Asymmetric Rotational Keyways & Upright 40-deg Column Abacus Intact -- Keyways intact
+ [P032 | PASS] Zero Bullseye, Zero Base Weights, Zero Coins, Zero Magnets, Zero Rear Plaque -- Clean defaults
+ [P033 | PASS] All 16 Rotate-Extrude Profiles Strictly X >= 0 -- 0 negative-X
+ [P034 | PASS] Full-Swing +/-31.4 deg Touchdown Centered on X=+/-71.7 mm Brass Landing Pads -- Touchdown X=+/-71.68 mm
+ [P035 | PASS] Pointer Needle Clears Flush 2.00 mm Dial by >= 3.0 mm -- +3.30 mm clear
+ [P036 | PASS] HTML Embedded SCAD Exact Byte-for-Byte SHA-256 Parity w/ v45.7 SCAD -- SHA256=7012619870dc0b8c (232,869 B)
+ [P037 | PASS] HTML Zero Duplicate IDs & 100% Static DOM Binding Parity -- 103 IDs, 85 bindings
+ [P038 | PASS] HTML 100% Offline (Zero External CDN Links) -- Zero external deps
+ [P039 | PASS] HTML Pure-PLA Defaults Synced (tolMm=0.20, 1.24 g/cm3, PLA Palette/Layers) -- Pure-PLA UI & balance physics synced
+ [P040 | PASS] HTML Zero Stale v44_1 Filenames & Valid JS Delimiters -- Zero stale refs, JS balanced
+ [P041 | PASS] Exporters .bat & .sh Exact 99 Unique Printable STL Parity w/ SCAD -- unique=99 == 99 SCAD
+ [P042 | PASS] .bat Zero Literal ^ Carets Inside Quoted Strings -- lines=[]
+ [P043 | PASS] .bat Zero Odd-Quote Redirections (0 FINDSTR >nul Errors) -- lines=[]
+ [P044 | PASS] .bat Zero Unescaped ) & Zero Odd-Quote Lines Inside CMD Blocks -- depth=0
+ [P045 | PASS] .bat & .sh Default to 33 Pure-PLA STLs + 5 Auto-Merged .3mf Plates -- Pure-PLA default skips TPU unless --all
+ [P046 | PASS] .bat & .sh OpenSCAD Nightly Manifold Priority & Auto 3MF Packer -- Nightly + 3MF auto-packer
+ [P047 | PASS] .bat Standalone :PRESET_CUSTOM w/ Dir Guard & Checked xcopy Rollback -- Hardened .bat
+ [P048 | PASS] .sh Bash 3.2 Safe Array Expansion & Portable `wc -c` -- Bash 3.2 safe
+ [P049 | PASS] build_bambu_3mf.py Zero External Dependencies (Stdlib Only) -- Pure stdlib
+ [P050 | PASS] Preset Naming 100% Synced (_PLA) Across JSON, .bat & .sh -- Preset parity OK
+ [P051 | PASS] Live End-to-End: --pure-pla Auto-Builds All 5 Pure-PLA .3mf Plates (Windows Native) -- 5/5 Pure-PLA .3mf plates built natively on Windows
+ [P052 | PASS] 3MF XML, <plate> & Editable Structure Valid: Plate0_Coupon_PressJig_PLA.3mf -- items=4/4 movable, composites=0/0 merged
+ [P053 | PASS] 3MF Edge-Safe Bed Transforms: Plate0_Coupon_PressJig_PLA.3mf -- all 4 object origins strictly inside [28..228] mm
+ [P054 | PASS] 3MF XML, <plate> & Editable Structure Valid: Plate1_Stand_Lid_Feet_PLA.3mf -- items=6/6 movable, composites=1/1 merged
+ [P055 | PASS] 3MF Edge-Safe Bed Transforms: Plate1_Stand_Lid_Feet_PLA.3mf -- all 6 object origins strictly inside [28..228] mm
+ [P056 | PASS] 3MF XML, <plate> & Editable Structure Valid: Plate2_Mechanics_Nested_PLA.3mf -- items=10/10 movable, composites=3/3 merged
+ [P057 | PASS] 3MF Edge-Safe Bed Transforms: Plate2_Mechanics_Nested_PLA.3mf -- all 10 object origins strictly inside [28..228] mm
+ [P058 | PASS] 3MF XML, <plate> & Editable Structure Valid: Plate3_SmoothPEI_Graphics_PLA.3mf -- items=3/3 movable, composites=3/3 merged
+ [P059 | PASS] 3MF Edge-Safe Bed Transforms: Plate3_SmoothPEI_Graphics_PLA.3mf -- all 3 object origins strictly inside [28..228] mm
+ [P060 | PASS] 3MF XML, <plate> & Editable Structure Valid: Plate4_Payloads_PLA.3mf -- items=3/3 movable, composites=2/2 merged
+ [P061 | PASS] 3MF Edge-Safe Bed Transforms: Plate4_Payloads_PLA.3mf -- all 3 object origins strictly inside [28..228] mm
+ [P062 | PASS] Plate 1 PLA 3MF: 4 mm Outer Brim + 3 Walls + 20% Gyroid on Monolithic_Stand (Unified Extruders 1-2) -- 4 mm Stand brim & 0 AMS swaps verified
+ [P063 | PASS] Plate 2 PLA 3MF: 4 mm Beam Brim, 4 Walls/35% Gyroid on Beam & Lyres -- Beam 4 mm brim + 4 walls on Beam, Lyres, Shaft & C-Clip
+ [P064 | PASS] Plate 2 PLA 3MF: Octagram Spiral Pans + Ironing OFF (Silk Gold Luster) -- Octagram Spiral + no ironing on both pans
+ [P065 | FAIL] Plate 2 PLA 3MF: 100% Rectilinear Infill on Center Shaft (5 mm Brim) & C-Clip (Unified Extruders 1-2) -- 100% rectilinear infill on Shaft & C-Clip, 0 AMS swaps
+ [P066 | PASS] Plate 3 PLA 3MF: All 6 Unified Smooth-PEI Graphic Colors Assigned (Slots 1,2,3,5,6,7) + Arachne -- Unified Slots 1,2,3,5,6,7 + Arachne + thin-wall detection verified
+ [P067 | PASS] Plate 4 PLA 3MF (CRITICAL): 0.16 mm Support Z-Gap on Statue & 0 Supports on Split Desk+Monitor! -- 0.16 mm top/bottom Z-gap on Statue + 100% support-free Desk & Flat Monitor
+ [P068 | FAIL] Plate 4 PLA 3MF: Per-Object Balance Infill (100% Rectilinear Right vs 10% Lightning / 2 Walls Left) -- Per-object pure-PLA balance infill verified
+ [P069 | PASS] All 5 Pure-PLA 3MFs Have Zero Global Machine/AMS Overrides (0 Filament-Grouping Errors) -- Preserves user's X2D & AMS 2 Pro PLA profiles
+ [P070 | PASS] Windows Native 3MF: --plate 0 Builds 1 / 1 Plate0_PLA .3mf -- Plate0 1/1 OK
+ [P071 | PASS] Windows Native .bat Check: --plates-only Scope Defined (18 STLs) -- 18/18 scope present
+ [P072 | PASS] Windows Native .bat Check: --multibody-only Scope Defined (21 STLs) -- 21/21 scope present
+ [P073 | PASS] Windows Native .bat Check: --parts-only Scope Defined (40 STLs) -- 40/40 scope present
+ [P074 | PASS] Windows Native 3MF: Full 6-Plate Build (incl. Optional TPU) -- 6/6 .3mf OK
+ [P075 | PASS] Windows Native .bat Guard Parity: ASSERT FAIL, VIEW & Preset Guards Present -- 3/3 guards present
+ [P076 | PASS] Windows Native .bat Guard Parity: --dry-run Non-Destructive Guard Present -- Dry-run guard present
+ [P077 | PASS] Math Audit: Center Pointer Cap Nested Inside Left Lyre (>=15 mm Clear) -- min_clr=15.75 mm
+ [P078 | PASS] Math Audit: Left End Cap Nested Inside Left Lyre (>=12 mm Clear) -- min_clr=12.00 mm
+ [P079 | PASS] Math Audit: Right End Cap Nested Inside Left Lyre (>=12 mm Clear) -- min_clr=12.00 mm
+ [P080 | PASS] Math Audit: Center Shaft (Incl. 5 mm Brim!) Nested Inside Right Lyre (>=17 mm Clear) -- min_clr=17.25 mm
+ [P081 | PASS] Math Audit: PLA Horseshoe C-Clip (OD 14.0 mm) Nested Inside Right Lyre (>=18 mm Clear) -- min_clr=18.20 mm
+ [P082 | PASS] Math Audit: Internal Gap Pointer Cap <-> End Caps (>=9.5 mm) -- gap=9.7 mm
+ [P083 | PASS] Math Audit: Internal Gap Shaft 5 mm Brim <-> PLA Horseshoe C-Clip (>=12 mm) -- gap=12.5 mm
+ [P084 | PASS] Math Audit: Plate 1 Stand 4 mm Brim Clear of Ballast Lid (>=8 mm) & Bun Feet (>=5.5 mm) -- Stand brim <-> Lid=8.0 mm, <-> BunFeet=5.5 mm
+ [P085 | PASS] Math Audit: Plate 1 Stand 4 mm Brim Inside X2D Dual-X Zone (>=13.5 mm Margin) -- Dual-X=13.75 mm, 256-edge=24.0 mm
+ [P086 | PASS] Math Audit: Plate 1 Rear Prime Tower Corners Unobstructed Even w/ 4 mm Stand Brim -- 62x56 mm rear corners open
+ [P087 | PASS] Math Audit: Plate 2 Beam 4 mm Brim Clear of Lyres (>=4.2 mm) & Rear Edge (>=23.5 mm) -- brim-lyre=4.2 mm, rear_brim_margin=23.6 mm
+ [P088 | PASS] Math Audit: Plate 2 Lyres <-> Pans Gap (>=7.0 mm) & Front Margin (>=28.0 mm) -- lyre-pan=7.0 mm, front=28.1 mm
+ [P089 | PASS] Math Audit: Plate 3 Smooth-PEI Graphics Margins >= 61.5 mm From Every Edge -- L/R=61.5 mm, F/R=92.3+ mm
+ [P090 | PASS] Math Audit: Plate 4 Split 3-Object Margins >= 64.6 mm From Every Edge -- L/R=64.6+ mm, F/R=78.3+ mm, Desk<->Mon=13.3 mm
+ [P091 | PASS] Math Audit: PLA 26 mm Ballast Latch Fits Inside 43.84 mm Lid (>=6.4 mm Margin Both Ends) -- Bottom=6.4 mm, Top=8.9 mm solid border
+ [P092 | PASS] Math Audit: PLA Saddle Ear Wall Around Ø15.15 mm 696ZZ Pocket (>=2.40 mm) -- wall=2.425 mm
+ [P093 | PASS] Math Audit: PLA Center Shaft Wall Around Ø4.12 mm Dowel Bore (>=0.91 mm) -- wall=0.915 mm
+ [P094 | PASS] Math Audit: PLA Shoulder Boss Wall Around Ø4.12 mm Dowel Bore (>=0.84 mm) -- wall=0.840 mm
+ [P095 | PASS] Math Audit: PLA Lyre Eye Outer Wall Around Ø6.30 mm Free-Spin Bore (>=4.45 mm) -- wall=4.450 mm
+ [P096 | PASS] Math Audit: PLA Horseshoe C-Clip Inner Hub (Ø8.80 mm) Clears 696ZZ Outer Shield (Ø15.0 mm) -- Contacts Ø8.6 mm inner race cleanly, avoids bearing shield
+ [P097 | PASS] Math Audit: PLA C-Clip Groove Solid Zone on Center Shaft (>=3.4 mm) & Flange (>=1.35 mm) -- 3.40 mm solid zone + 2.45 mm groove (+0.15 mm over 2.30 mm C-clip!) + 1.35 mm rear flange
+ [P098 | PASS] Math Audit: Tolerance-Proof End Pivot Axial Play (+0.50 mm) & Max-Pin Cavity (14.60 mm) -- Immune across 13.0–14.5 mm pins
+ [P099 | PASS] Math Audit: Silk-PLA Asclepius Staff Tip Bending Stiffness Gain (>= +75%) -- +77.3% tip bending stiffness
+ [P100 | PASS] Math Audit: Pure-PLA Balance Margin Seated (+1.9 g Right) & Lifted (-14.5 g Left) -- Seated=+1.91 g, Lifted=-14.5 g
+ [P101 | PASS] README.md Top Banner Documents v45.7 100% Pure-PLA Edition -- v45.7 banner synced
+ [P102 | PASS] README.md Documents All 5 Pure-PLA Auto-Merged .3mf Plate Files -- 5/5 Pure-PLA .3mf plates documented
+ [P103 | PASS] README.md Documents CRITICAL Vented Chamber (< 35–40 °C) & 55 °C Bed for PLA -- PLA thermal safety documented
+ [P104 | PASS] README.md Documents CRITICAL 0.16 mm Plate 4 PLA-on-PLA Support Z-Gap -- Plate 4 anti-welding Z-gap documented
+ [P105 | PASS] README.md Documents 0.41%-Strain Horseshoe PLA Rear C-Clip Redesign -- PLA C-Clip redesign documented
+ [P106 | PASS] README.md Documents 26 mm 0.34%-Strain Zero-Creep PLA Ballast Latch -- PLA ballast latch documented
+ [P107 | PASS] README.md Documents Ø4.12 mm Dowels, Ø15.15 mm Chamfered 696ZZ & Ø5.80/Ø6.30 Boss -- Steel-in-PLA press fits documented
+ [P108 | PASS] README.md Documents Parametric +0.06 mm/side PLA Crush Ribs & +77% Reinforced Silk-PLA Finial -- Parametric crush ribs & finial documented
+ [P109 | PASS] README.md Documents Pure-PLA 1.24 g/cm3 Balance (16.4 g vs 14.5 g) -- PLA balance documented
+ [P110 | PASS] README.md Documents 4 mm Outer Brims on Stand & Beam + Ironing OFF for Silk Gold -- Brims & Silk Gold luster documented
+ [P111 | PASS] README.md Documents Hollow-Lyre Nesting & >= 27.6 mm Edge Margins -- Edge-safe layout documented
+ [P112 | PASS] README.md Documents All 8 Verified >= 2.00 mm Deep Inlays -- 8 inlays documented
+ [P113 | PASS] README.md Documents Plate 0 PLA C-Clip Snap Test Post -- Plate 0 C-Clip post documented
+ [P114 | PASS] README.md Documents 5-Step Zero-Glue Pure-PLA Assembly Guide -- 5-step guide synced
+ [P115 | PASS] README.md Documents OpenSCAD Nightly & 33 Pure-PLA STL Workflow -- Quick start synced
+ [P116 | PASS] README.md Documents Zero Global Overrides (0 Filament-Grouping Errors) -- AMS profile safety documented
+ [P117 | PASS] README.md Documents WebGL Z-Slicer FAQ & Mid-Run .bat Caution -- FAQ complete
+ [P118 | PASS] README.md Documents Tolerance-Proof 13.0–14.5 mm Ends & Micro-Trim Pockets -- Mechanical upgrades documented
+ [P119 | PASS] README.md Preserves v44.0–v45.7 Pure-PLA Changelog & Complete Batch Guide -- Pure-PLA docs complete
+ [P120 | PASS] README.md Zero Obsolete Threaded-Hardware BOM / Archive Clutter -- Zero obsolete hardware in README
+ [P121 | PASS] Pass-2 Physical Fix: PLA Horseshoe C-Clip Thumb Tab Seated Dead-Flat at Z=0.00 mm -- Z=0.00..2.00 mm flush on PEI bed w/ 0.80 mm solid root overlap (fixed Z=1.00 floating tab!)
+ [P122 | PASS] Pass-2 Physical Fix: Plate 0 Dowel Collar Open-Top Trough (Z=2.9..6.3) & 2.28 mm Post Wall -- 28 mm collar w/ open-top trough & 2.28 mm solid wall to PLA C-Clip post (fixed enclosed pocket!)
+ [P123 | PASS] Pass-2 Zero-Drift Fix: Zero Residual 'PETG' Strings Anywhere in Pure-PLA HTML Configurator -- 0 residual PETG mentions in HTML (100% Pure-PLA synced)
+ [P124 | PASS] Pass-3 Critical Axial Fix: Center Shaft C-Clip Groove 2.45 mm Wide (z=+10.40..+12.85, +0.15 mm Over 2.30 mm C-Clip) -- Eliminated -0.15 mm axial interference between 2.30 mm C-clip + thrust land and old 2.15 mm groove!
+ [P125 | PASS] Pass-3 Sync Fix: Plate 0 Dowel Collar C-Clip Test Post Matches Exact 2.45 mm Groove & 1.35 mm Top Flange -- 1:1 twin of real center shaft groove on Plate 0 test jig
+ [P126 | PASS] Pass-3 Preview & Jig Fix: Assembled Shaft Rotated Correctly (-90 deg -> Rear +Y) & Combined Coupon Gap 8.0 mm -- Preview groove aligns inside rear C-clip + 8.0 mm combined coupon gap
+ [P127 | PASS] Pass-3 Zero-Drift Fix: Zero Stale v44 Bore/Mass Numbers (15.12/4.08/6.15/295+) in Pure-PLA HTML Configurator -- All HTML BOM tooltips, steps & filament mass synced to v45.7 Pure-PLA specs
+ [P128 | PASS] Pass-3 Live OpenSCAD Assert Guards 2.45 mm C-Clip Groove Clearance & README Documents v45.7 Axial Fix -- Permanent SCAD assert + README synced
+ [P129 | PASS] Pass-4 Strict OpenSCAD Grammar Parse (Full Recursive-Descent Token Audit -> 0 Syntax Errors) -- parsed 39,175 tokens, syntax_errors=0 []
+ [P130 | PASS] Pass-4 Monolithic Stand Fusion Fix: Solid Base+Column+Saddle Navy Cores & Sealed Finial Crown Bore -- 1 unbroken manifold navy stand shell + 0.00 mm flush gold collar/saddle bonds
+ [P131 | PASS] Pass-4/15 Plate 4 Option (A) Split: Open Beveled Desk Socket & Flat-Back Press-Fit Monitor -- Desk keeps open 45-deg beveled neck socket + Slate Monitor prints dead-flat at Z=0
+ [P132 | PASS] Pass-4 Parametric Pan Dovetail Detent & Ballast CGAL Overlap: +0.125 mm Click & +0.20 mm Slot Overlap -- Exact +0.125 mm click engagement across 0.14..0.32 mm tolerance + 0.20 mm CGAL overlap
+ [P133 | PASS] Pass-4 Multi-Body Flush Cabochons (Ø5.25 mm) & Auto-Clamped eff_tilt_deg for 5-Dowel Pan Mode -- All 3 fused Plate 2 cabochons 0.00 mm flush + dowel_pin pan mode assert-safe
+ [P134 | PASS] Pass-4 JSON Customizer Normalization: All 4 Presets Use Canonical Uniform String Values -- fileFormatVersion=1 uniform string schema across all 4 presets
+ [P135 | PASS] Pass-4 Zero Dead Top-Level Vars & README Documents v45.7 Deep OpenSCAD Audit -- 0 unused top-level SCAD variables + README synced
+ [P136 | PASS] Pass-5 Plate 4 Micro-Trim Fix: White Coaster Unseals Twin Ø12.2 mm M6-Washer Pockets at X=+/-21.5 mm -- Both underside balance trim pockets stay open beneath fused Plate 4 workstation
+ [P137 | PASS] Pass-5 Plate 4 Gold Ring Fix: 62.5 mm Fused Ring Seated Inside 62.4 mm Coaster Top Flat (0 Overhang) -- Ring bottom flat 61.8 mm sits 0.30 mm/side inside 62.4 mm coaster top flat
+ [P138 | PASS] Pass-5 Plate 1 Bun Foot Fix: Ø20.64 mm Shoulder + Ø0.28 mm PLA Ribs -> Ø20.92 mm Press-Fit in Ø20.80 Socket -- +0.06 mm/side gentle PLA press-fit (eliminated -0.21 mm/side loose dropout!)
+ [P139 | PASS] Pass-5 Plate 1 Front Bezel Fix: Hollow Perimeter Frame Plug Seals 0.20 mm Trench in Monolith & Base -- 0.00 mm flush multi-body gold bezel bond while plaque cavity & tenons stay 100% open
+ [P140 | PASS] Pass-5 Plate 0 Calibration Parity: Female Pan Dovetail Slot, 0.60 mm 696ZZ Chamfer & Parametric Test Rail Detent -- 1:1 Plate 0 pan dovetail, 696ZZ chamfer & detent parity + README synced
+ [P141 | PASS] Pass-6 Plaque & Pan-Peg Crush Ribs: Parametric rib_proud = tolerance_mm + 0.06 (+0.06 mm/side Press-Fit) -- Front plaque, rear plaque, coupon peg & zero-hardware pan peg engage cleanly across tol=0.14..0.32
+ [P142 | PASS] Pass-6 Monitor LCD Snap Pips: Support-Free 45-deg Ramped Parametric Pips Inside Solid Backing (Z=2.0..2.9) -- +0.06 mm/side snap retention with 0 mid-air overhang & 0 front chrome interference
+ [P143 | PASS] Pass-6 Optional Plinth Bezel & Tile: pocket_d = p_tile_t (2.80 mm Flush) + Parametric Tile Ribs -- Eliminated +1.20 mm tile protrusion on both bezel & Plate 0 coupon mini bezel
+ [P144 | PASS] Pass-6 Standalone Modular Press-Fits: Landing Pads (lp_plug_d + Ø0.28 Ribs) & Monitor Neck (+0.06 mm/side) -- Standalone modular landing pads & monitor neck engage cleanly (+0.06 mm/side)
+ [P145 | PASS] Pass-6 Preview Tilt Sync (eff_tilt_deg), Clean Comments & README Documents v45.7 Audit -- assembled_preview synced in dowel_pin pan mode + comments & README synced
+ [P146 | PASS] Pass-7/16 Pivot Cap Cabochon Web Guard: 696ZZ & End Dowel Caps Preserve >= 1.00 mm Solid Web -- All pivot caps preserve >= 1.00 mm web behind 2.00 mm cabochons
+ [P147 | PASS] Pass-7 Zero-Hardware Pin Ribs: Horizontal Flanks [90, 270] w/ Parametric d = 0.16 + tolerance_mm -- Ribs clear of Z=0 bed shave -> +0.06 mm/side press-fit across all tolerances
+ [P148 | PASS] Pass-7/16 Fixed-Mode eff_tilt_deg Sync: All 4 Beam Keyways & Pointer Needle Track eff_tilt_deg -- Fixed + dowel_pin pan mode physically matches clamped +/-29.0 deg assert envelope
+ [P149 | PASS] Pass-7 Statue Dowels & Classic Browser Ribs: Parametric +0.06 mm/side Press-Fits -- Both statue_mount_mode=dowels & classic_stack window ribs engage cleanly across 0.14..0.32 mm
+ [P150 | PASS] Pass-7 16/16 Support-Free Lathe Overhangs (<= 45.0 deg) & README Documents v45.7 Audit -- Apothecary weight knob 40.3 deg + side escutcheon 45.0 deg -> 16/16 profiles <= 45 deg + README synced
+ [P151 | PASS] Pass-8 Windows CMD Safety: 0 Unescaped & | < > or ) in EXPORT_STLS_WINDOWS.bat echo Lines -- bad_echo_lines=[]
+ [P152 | PASS] Pass-8 3MF Packer Invocation: py -3 Fallback (.bat) & Non-Zero Exit Code Guard (.bat + .sh) -- Both Windows .bat (python + py -3) and Unix .sh fail loudly if 3MF packing fails
+ [P153 | PASS] Pass-8 Pure-PLA Dry-Run Parity: .bat Gates Plate 5 TPU & Reports 5 Pure-PLA Plates by Default -- .bat --dry-run matches actual Pure-PLA 5-plate build accurately
+ [P154 | PASS] Pass-8 HTML Studio Tilt & PART_BOM Parity: panMountMode Tilt Check & 2.00 mm Inlay Tooltips -- WebGL tilt readout & all click-to-inspect PART_BOM tooltips synced to v45.7 Pure-PLA
+ [P155 | PASS] Pass-8 Bundled Statue STL Integrity (180k Tris Exact Binary Size) & README Documents v45.7 Audit -- dr_sladic_statue_v44.stl=180,000 tris (9,000,084 B) + README v45.7 synced
+ [P156 | PASS] Pass-9 Windows Store Python Stub Guard (.bat), --x2d-4plate Studio Banner & README v45.7 -- Live Python probes defeat Win10/11 Store stub + Studio banner & README synced
+ [P157 | PASS] Pass-10 .bat Path & Scope Ergonomics: CWD-Independent Custom .scad, --plate0..4 & --3mf-only -- Custom .scad resolves from any CWD + single-plate & 3MF-only modes added
+ [P158 | PASS] Pass-10 .bat Input Safety & Explorer UX: Quote-Sanitized Menus & Drag-and-Drop Pause -- All set /p inputs sanitized + Explorer drag-and-drop stays open
+ [P159 | PASS] Pass-10 Pre-Flight Statue Guard, Per-Part Failure Logs & --plates-only Dry-Run Fix -- Statue pre-flight check + preserved failure logs + accurate --plates-only dry-run
+ [P160 | PASS] Pass-10 --all Duplicate-Render Elimination & py -3 First Probe Order -- Staged plate STLs reused during --all + py -3 probed before Store python stub
+ [P161 | PASS] Pass-10 3MF Unified AMS Slots & Plate Names Across All 5 Pure-PLA Plates -- All 5 plates carry native <plate> plater_name + Plate 0 3-wall coupon parity
+ [P162 | FAIL] Pass-10 3MF Slicer Overrides: Rectilinear 100% Infill & Plate 3 Arachne/Thin-Wall -- Zero 100%-infill pattern warnings + Arachne enabled on Smooth-PEI graphics
+ [P163 | PASS] Pass-10 3MF Parser Hardening & Byte-Identical Deterministic Builds -- trailing_bin=True, reject_nan=True, no_neg_zero=True, det_sha256=True
+ [P164 | PASS] Pass-10 3MF Strict Exit Code: Fails Non-Zero on Missing Expected Plates (Deduplicated Log) -- rc=1, missing filenames deduplicated
+ [P165 | PASS] Pass-10 Custom Configurator Toggles: Disabled Optional Sub-Parts Skip Cleanly (Plates 2 & 4 Build) -- Optional cabochons & gold ring omitted gracefully without failing plate
+ [P166 | PASS] Pass-10 Single-Plate (--plate0), --3mf-only Repack & Batch README r4 Parity -- --plate0 + --3mf-only + EXPORT_STLS_WINDOWS_README.md v45.7 r4 verified
+ [P167 | PASS] Pass-11 Zero-Arg Auto-Mode, Pipe-Free .orig.scad Filter, --audit-only/--clean & Recursion Guard -- Zero-arg auto-audit + pipe-free custom SCAD pickup + .bat/.sh parity verified
+ [P168 | PASS] Pass-11 3MF Case-Insensitive ASCII STL, Unified [AMS MAP] Legend & Clean File Handles -- Uppercase ASCII STL parsed + [AMS MAP] console legend verified
+ [P169 | PASS] Pass-11 Audit Self-Hygiene: Zero Bare open() File Handles & Strict P044 Paren Balance -- bare_open=[], strict raw paren depth active
+ [P170 | PASS] Pass-11 Full Project Sync: README.md, Batch README & Configurator HTML Match v45.7 r4 -- README.md + EXPORT_STLS_WINDOWS_README.md + Configurator HTML 100% synced
+ [P171 | PASS] Pass-12 HTML Offline Share-Link Fallback & Zero Residual Case-Insensitive 'petg' in JS -- file:// clipboard fallback active + 0 case-insensitive 'petg' identifiers in JS
+ [P172 | PASS] Pass-12 HTML parseSTLBuffer() Hardening (Padded Binary, Case-Insensitive ASCII & NaN Guard) -- Binary padding, uppercase ASCII STL & finite-vertex guards verified
+ [P173 | PASS] Pass-12 HTML v45.7 X2D 4-Plate Previews & 235.5 mm Dual-Nozzle PEI Bed Overlay -- X2D Plates 1-4 previews + 235.5 mm dual-nozzle bed overlay verified
+ [P174 | PASS] Pass-12 HTML Live Unified AMS Slot Legend, Plate 0 Tolerance Guide & Tilt-Stop Slider Sync -- AMS 1-7 legend + Plate 0 rib guide + chkTiltStops slider clamp synced
+ [P175 | PASS] Pass-12 HTML State Reset, Toast Timer Guard, 4K PNG Finally & MediaRecorder Fallback -- Full reset + debounced toast + guarded 4K PNG & WebM recorder verified
+ [P176 | PASS] Pass-12 HTML Accessibility Zoom, Escape/Sidebar Shortcuts & README r5 Sync -- Accessible viewport + Escape/H panel toggle + README v45.7 r5 synced
+ [P177 | PASS] Pass-13 SCAD C-Clip Jaw Bridge Fix: Mask Cube Covers Full 2.00 mm Bridge Height (Z=-1.20..+3.80) -- Eliminated 0.50 mm top notch across rear C-clip upper jaw bridges
+ [P178 | PASS] Pass-13 SCAD Bed-Flush Plate 2 Dovetail Rail & Synced Pan Stop (0 Mid-Air Overhang) -- Lyre male rail starts flush at Z_bed=0.00 mm + pan channel Y_pan=[-5.80..+21.20] centered
+ [P179 | PASS] Pass-13 SCAD 45-deg Wall-Parallel Dovetail Click Detents (0 Floating Overhang on P0 & P2) -- Both lyre & Plate 0 test rail detents tilted 45 deg parallel to dovetail flanks
+ [P180 | PASS] Pass-13 SCAD Parametric Dial Crush Pips (+0.06 mm/side) & <=45 deg Latch / Faceted Urn / Post Flange -- Dial pips parametric + ballast pocket 44.0 deg + barb 43.8 deg + faceted_urn & post flange 45.0 deg
+ [P181 | PASS] Pass-13 SCAD Preview Convexity=6 on All rotate_extrude() & Text Inlays + >=95 Asserts -- convexity=6 sites=25, top-level asserts=99
+ [P182 | PASS] Pass-13 Embedded SCAD Re-Synced in HTML & README Documents v45.7 r6 Geometry Audit -- HTML EMBEDDED_SCAD_GZ_B64 exact SHA-256 match + README r6 synced
+ [P183 | PASS] Pass-14 SCAD Base Pinstripe Toggle Guard: Deep 2.25 mm Trench Gated on add_base_pinstripe -- Unchecking Gold Pinstripe leaves clean 0.60 mm reveal instead of 2.20 mm 90-deg moat
+ [P184 | PASS] Pass-14 SCAD Multi-Body Toggle Guards: Plaque/Tile Borders & Left Workstation Coaster/Monitor -- Zero overlapping border/coaster/monitor sub-bodies when optional toggles are disabled
+ [P185 | PASS] Pass-14 SCAD Vertically Fused Side Escutcheon <= 45 deg (44.0 deg) & Parametric Plinth Bezel Ribs -- Escutcheon outer bevel 44.0 deg + bezel ribs +0.06 mm/side + asserts=99
+ [P186 | PASS] Pass-14 SCAD Preview Convexity & Comment Hygiene (scr_inlay_extrude, Tile Inlays & Zero Stale 0.60 mm) -- All text/inlay extrudes carry convexity=6 + stale 0.60 mm & PETG comments cleaned
+ [P187 | PASS] Pass-14 Full 6-Part Optional Toggle Sync Across SCAD, .bat, .sh & build_bambu_3mf.py -- All 6 toggleable sub-parts synced across exporters & packer (live 5/5 build passed)
+ [P188 | PASS] Pass-14 Embedded SCAD Re-Synced in HTML & README Documents v45.7 r7 Audit -- HTML EMBEDDED_SCAD_GZ_B64 exact SHA-256 match + README r7 synced
+ [P189 | PASS] Pass-15 SCAD Option (A) Plate 4 Split: Flat-Back Monitor + 0.45 mm Neck & Socket Bevels (>=95 Asserts) -- Flat-back monitor + dual 45-deg lead-in bevels + asserts=99
+ [P190 | PASS] Pass-15 3MF Plate 4 Split Layout: 3 Editable Objects (Statue Tree Support; Desk & Flat Monitor 0 Supports) -- Plate 4 has 3 editable objects: Statue (0.16 mm Tree), Desk (0 supports), Flat Monitor (0 supports + Arachne)
+ [P191 | PASS] Pass-15 3MF Printability Polish: 0.15 mm Elephant-Foot Comp (P0 & P3) + 45 mm/s Silk Gold Pans (P2) -- P0 Coupon & P3 Graphics 0.15 mm elephant-foot comp + P2 Silk Gold pans 45 mm/s top speed
+ [P192 | PASS] Pass-15/16 HTML Configurator x2d_plate4 Split Preview & Zero Legacy Cover Controls -- WebGL Plate 4 split flat monitor preview + all legacy cover controls removed
+ [P193 | PASS] Pass-15 Embedded SCAD Byte-for-Byte Parity After r8 Split Monitor Upgrade -- HTML EMBEDDED_SCAD_GZ_B64 exact SHA-256 match (232,869 B)
+ [P194 | PASS] Pass-15 README.md & EXPORT_STLS_WINDOWS_README.md Synced to v45.7 r8 -- README.md + EXPORT_STLS_WINDOWS_README.md synced to r8
+ [P195 | PASS] Pass-16 Zero Legacy Hardware Across All 8 Kit Files (SCAD/JSON/HTML/3MF/BAT/SH/READMEs) -- legacy_hardware_hits={}
+ [P196 | PASS] Pass-16 Upgraded Plate 0 Coupon (4.08/4.12/4.16 mm Dowel Step Gauge + Ø6.30 mm Lyre Bore) & r9 Sync -- Plate 0 3-step dowel gauge + Ø6.30 mm lyre bore + r9 docs verified
+ [P197 | PASS] Pass-17 Combined 5-Plate All_Plates_X2D_PLA.3mf Built w/ Native BambuStudio Metadata & 5 Plates -- All_Plates_X2D_PLA.3mf: 5 <plate> blocks, Smooth PEI on P3, 0.12 mm on P4, 0.16 mm Statue support
+ [P198 | PASS] Pass-17 All_Plates_X2D_PLA.3mf Balanced 7-Slot project_settings.config (Chamber OFF, 55 C Bed) & r10 Docs -- 12-slot balanced Pure-PLA project_settings.config + _safe_plater_name() + r11 docs verified
+==================================================================================================================
+[ERROR] audit_scale_kit.py failed with exit code 1 Aborting export.

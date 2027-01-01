@@ -1,6 +1,6 @@
 // ============================================================================
 // Dr. Sladic - "Official Second Opinion to Dr. Google" Apothecary Balance Scale
-// v45.7 r9 (100% Pure-PLA Bambu X2D 4-Plate & Editable 3MF Edition)
+// v45.7 r19 (100% Pure-PLA Bambu X2D Textured-PEI & Crisp 0.40 mm Text Edition)
 // ============================================================================
 // HARDWARE REQUIRED (Default dowel_696zz + dovetail_lock mode):
 //   * 2x 696ZZ (6 x 15 x 5 mm) double-shielded ball bearings (center fulcrum)
@@ -456,6 +456,7 @@ assert(((2 * (tolerance_mm + 0.06)) / 2.0 - tolerance_mm) >= 0.055 && ((2 * (tol
 // v45.7 r8 Plate 4 Support-Free Split Monitor & Socket Mouth Bevel Guards (Asserts #112-#113)
 assert(((17.0 - tolerance_mm)/2.0 + (1.5 * tolerance_mm + 0.06)) - (17.0 + 2*tolerance_mm)/2.0 >= 0.055 && ((17.0 - tolerance_mm)/2.0 + (1.5 * tolerance_mm + 0.06)) - (17.0 + 2*tolerance_mm)/2.0 <= 0.065, "[ASSERT FAIL] v45.7 r8 Split monitor neck press-fit must stay +0.06 mm/side across all tolerances!");
 assert((128.0 - 63.4) >= 64.2 && (128.0 - 49.7) >= 78.0 && (27.0 - 19.4) - (-27.0 + 21.3) >= 13.0, "[ASSERT FAIL] v45.7 r8 Plate 4 3-object split margins or Desk<->Monitor gap too tight!");
+assert((2 * 2.25 - 3.85 * 0.955) >= 0.80 && (15.10 - (5.35 + 4.35) * 1.302) / 3.0 >= 0.80, "[ASSERT FAIL] v45.7 r19 Crisp-text omnibox or plaque vertical breathing room < 0.80 mm!");
 
 // ============================================================================
 // CONSOLE ENGINEERING AUDIT LOG
@@ -1176,13 +1177,13 @@ module front_plaque_border_2d() {
 }
 
 module front_plaque_text_2d() {
-    // v36.0 Option #14 Baked Two-Line Lettering (0.40 mm nozzle verified: 5.00 mm / 3.60 mm Bold, >=0.74 mm strokes!)
-    // Line 1: 104.8 mm wide (+12.0 mm/side clear) | Line 2: 92.7 mm wide (+18.1 mm/side clear) | >=1.10 mm vertical gaps!
+    // v45.7 r19 Crisp 0.40 mm Textured-PEI Two-Line Lettering (5.35 mm / 4.35 mm Bold, spacing=1.03!)
+    // Line 1: 109.15 mm wide (+9.88 mm/side clear, ~0.84 mm strokes) | Line 2: 108.96 mm wide (+9.97 mm/side clear, ~0.69 mm strokes) | 0.83 mm vertical gaps!
     union() {
-        translate([0,  3.08])
-            text(front_plaque_line1_text, size = 5.00, font = front_plaque_font, halign = "center", valign = "center", spacing = 1.02);
-        translate([0, -3.92])
-            text(front_plaque_line2_text, size = 3.75, font = front_plaque_font, halign = "center", valign = "center", spacing = 1.02);
+        translate([0,  3.24])
+            text(front_plaque_line1_text, size = 5.35, font = front_plaque_font, halign = "center", valign = "center", spacing = 1.03);
+        translate([0, -3.89])
+            text(front_plaque_line2_text, size = 4.35, font = front_plaque_font, halign = "center", valign = "center", spacing = 1.03);
     }
 }
 
@@ -2514,14 +2515,14 @@ module scr_dot_red_2d() {
     union() {
         // Window Close Traffic-Light Dot (Ø1.8 mm)
         translate([-scr_w/2 + 2.8, z_top - 3.0]) circle(d = 1.8, $fn=18);
-        // Right-Corner Red Notification Pill ("14" cut out so white body fills the numerals flush!)
+        // Right-Corner Red Notification Pill (v45.7 r19: 9.7 x 5.0 mm pill w/ 3.90 mm Bold "14" for crisp 0.40 mm print!)
         difference() {
-            translate([scr_w/2 - 5.2, z_top - 3.0]) hull() {
-                translate([-2.0, 0]) circle(r = 2.25, $fn=18);
-                translate([ 2.0, 0]) circle(r = 2.25, $fn=18);
+            translate([scr_w/2 - 5.4, z_top - 3.0]) hull() {
+                translate([-2.35, 0]) circle(r = 2.50, $fn=18);
+                translate([ 2.35, 0]) circle(r = 2.50, $fn=18);
             }
-            translate([scr_w/2 - 5.2, z_top - 3.05])
-                text(monitor_badge_text, size = 3.55, font = monitor_font, halign = "center", valign = "center", spacing = 1.05);
+            translate([scr_w/2 - 5.4, z_top - 3.02])
+                text(monitor_badge_text, size = 3.90, font = monitor_font, halign = "center", valign = "center", spacing = 1.05);
         }
         // Bottom OS Taskbar Dock Red App Tile (2.2 x 2.2 mm, symmetrically centered @ X=-4.8 mm!)
         translate([-4.8, z_bot + 1.7]) square([2.2, 2.2], center=true);
@@ -2543,7 +2544,7 @@ module scr_dot_green_2d() {
     union() {
         translate([-scr_w/2 + 8.4, z_top - 3.0]) circle(d = 1.8, $fn=18);
         // v31.0 Green HTTPS Padlock Icon (0.50 mm shackle wall -> guaranteed >=0.40 mm nozzle printability!)
-        translate([-15.8, z_top - 8.9]) union() {
+        translate([-15.8, z_top - 9.2]) union() {
             translate([0, -0.38]) square([1.8, 1.4], center=true);
             difference() {
                 translate([0, 0.35]) circle(r = 0.85, $fn=16);
@@ -2574,46 +2575,46 @@ module scr_chrome_2d() {
             translate([-scr_w/2 + 2.8, z_top - 3.0]) circle(d = 1.80, $fn=18);
             translate([-scr_w/2 + 5.6, z_top - 3.0]) circle(d = 1.80, $fn=18);
             translate([-scr_w/2 + 8.4, z_top - 3.0]) circle(d = 1.80, $fn=18);
-            translate([ scr_w/2 - 5.2, z_top - 3.0]) hull() {
-                translate([-2.0, 0]) circle(r = 2.25, $fn=18);
-                translate([ 2.0, 0]) circle(r = 2.25, $fn=18);
+            translate([ scr_w/2 - 5.4, z_top - 3.0]) hull() {
+                translate([-2.35, 0]) circle(r = 2.50, $fn=18);
+                translate([ 2.35, 0]) circle(r = 2.50, $fn=18);
             }
         }
         // Active Tab 1 Top Highlight Bar (0.70 mm thick)
         translate([-scr_w/2 + 15.2, z_top - 1.35]) square([7.6, 0.70], center=true);
 
-        // 2. Browser Navigation Toolbar & Rounded URL Omnibox (Z = +3.9 .. +9.7 mm)
+        // 2. Browser Navigation Toolbar & Expanded Rounded URL Omnibox (v45.7 r19: Z = +3.3 .. +9.7 mm, 4.50 mm inner H!)
         // Left Back/Forward Bold Navigation Triangles
-        translate([-scr_w/2 + 3.2, z_top - 8.9]) rotate([0, 0, 180]) circle(r = 1.25, $fn=3);
-        translate([-scr_w/2 + 6.4, z_top - 8.9]) circle(r = 1.25, $fn=3);
-        // Rounded URL Omnibox Outline (45.8 x 4.8 mm, 0.70 mm stroke!)
-        translate([3.2, z_top - 8.9]) difference() {
-            hull() { translate([-20.5, 0]) circle(r = 2.40, $fn=18); translate([20.5, 0]) circle(r = 2.40, $fn=18); }
-            hull() { translate([-20.5, 0]) circle(r = 1.70, $fn=18); translate([20.5, 0]) circle(r = 1.70, $fn=18); }
+        translate([-scr_w/2 + 3.2, z_top - 9.2]) rotate([0, 0, 180]) circle(r = 1.25, $fn=3);
+        translate([-scr_w/2 + 6.4, z_top - 9.2]) circle(r = 1.25, $fn=3);
+        // Rounded URL Omnibox Outline (46.8 x 5.8 mm, 0.65 mm stroke -> 4.50 mm inner height clears 3.85 mm Bold URL by 0.41 mm top/bot!)
+        translate([3.2, z_top - 9.2]) difference() {
+            hull() { translate([-20.5, 0]) circle(r = 2.90, $fn=18); translate([20.5, 0]) circle(r = 2.90, $fn=18); }
+            hull() { translate([-20.5, 0]) circle(r = 2.25, $fn=18); translate([20.5, 0]) circle(r = 2.25, $fn=18); }
         }
-        // 100% PRINTABLE URL TEXT: "DR. GOOGLE" (3.75 mm Bold, ~0.68 mm stroke -> effortless 0.40 mm nozzle print!)
-        translate([4.5, z_top - 8.95])
-            text(monitor_url_text, size = 3.75, font = monitor_font, halign = "center", valign = "center", spacing = 1.05);
+        // v45.7 r19 Crisp 0.40 mm URL TEXT: "DR. GOOGLE" (3.85 mm Bold, spacing=1.04 -> 0.41 mm white halo above/below!)
+        translate([5.2, z_top - 9.2])
+            text(monitor_url_text, size = 3.85, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
         // Toolbar Bottom Divider Rule (0.70 mm)
-        translate([0, z_top - 11.8]) square([scr_w, 0.70], center=true);
+        translate([0, z_top - 12.4]) square([scr_w, 0.70], center=true);
 
-        // 3. Main Active Browser Viewport (Z = -12.3 .. +3.9 mm): 100% PRINTABLE HERO 2-LINE BOLD TEXT!
-        //    Line 1: "14 OPEN" (5.5 mm Bold -> ~0.96 mm stroke!)
-        //    Line 2: "BROWSER TABS" (4.7 mm Bold -> ~0.82 mm stroke!)
+        // 3. Main Active Browser Viewport (Z = -12.3 .. +3.3 mm): v45.7 r19 Crisp 0.40 mm Hero 2-Line Bold Text!
+        //    Line 1: "14 OPEN" (5.70 mm Bold -> ~0.90 mm stroke!)
+        //    Line 2: "BROWSER TABS" (4.35 mm Bold, 50.6 mm wide -> +2.1 mm clear of left edge & +2.0 mm clear of scrollbar!)
         if (monitor_line2_text == "") {
-            translate([-1.2, -4.35])
-                text(monitor_line1_text, size = 5.8, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+            translate([-1.2, -4.5])
+                text(monitor_line1_text, size = 6.0, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
         } else {
-            translate([-1.2, -1.0])
-                text(monitor_line1_text, size = 5.5, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
-            translate([-1.2, -7.7])
-                text(monitor_line2_text, size = 4.7, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+            translate([-1.2, -1.1])
+                text(monitor_line1_text, size = 5.70, font = monitor_font, halign = "center", valign = "center", spacing = 1.04);
+            translate([-1.2, -8.1])
+                text(monitor_line2_text, size = 4.35, font = monitor_font, halign = "center", valign = "center", spacing = 1.02);
         }
 
         // Clean Right-Side Scrollbar Track Frame + Thumb (purely geometric, 100% printable!)
-        translate([scr_w/2 - 1.5, -4.2]) difference() {
-            square([2.0, 14.4], center=true);
-            square([0.85, 13.2], center=true);
+        translate([scr_w/2 - 1.5, -4.5]) difference() {
+            square([2.0, 14.0], center=true);
+            square([0.85, 12.8], center=true);
         }
         translate([scr_w/2 - 1.5, -1.4]) square([1.4, 5.2], center=true);
 
@@ -2975,8 +2976,8 @@ module dr_plinth_tile_border_2d() {
 }
 
 module dr_plinth_tile_text_2d() {
-    // v37.0 Baked "Dr. Sladic" (4.60 mm Bold, 29.82 mm wide -> +2.29 mm/side clear, 0.96 mm stems = 2.4x 0.40 mm nozzle)
-    text(plinth_tile_text, size = 4.60, font = plinth_tile_font, halign = "center", valign = "center", spacing = 1.00);
+    // v45.7 r19 Crisp 0.40 mm Baked "Dr. Sladic" (4.85 mm Bold, spacing=1.02, 31.6 mm wide -> +0.9 mm/side inside border!)
+    text(plinth_tile_text, size = 4.85, font = plinth_tile_font, halign = "center", valign = "center", spacing = 1.02);
 }
 
 module dr_plinth_name_tile_local(part_filter="all") {

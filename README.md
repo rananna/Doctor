@@ -88,6 +88,16 @@
 
 ---
 
+## What's New in v45.7 r19 (Textured-PEI Unified All-Plate Layout, Larger 0.40 mm Fonts & Crisp-Text Plate 3 Slicer Overrides)
+* **Unified Textured PEI Across All 5 Plates:** Updated `build_bambu_3mf.py` so every plate in `All_Plates_X2D_PLA.3mf` (including Plate 3 / Plate 04 Graphics) uses `bed_type = "textured_plate"` — zero build-plate swaps required.
+* **Larger `0.40 mm`-Nozzle Crisp Lettering & Fixed Monitor Geometry (`dr_sladic_scale_v45_7.scad` + HTML Configurator):**
+  * **Front Base Plaque:** Enlarged Line 1 (`5.00 -> 5.35 mm`) and Line 2 (`3.75 -> 4.35 mm`, `+16%` thicker strokes, `spacing = 1.03`), equalizing both lines at `~109 mm` wide with `0.83 mm` vertical breathing room.
+  * **Monitor LCD Screen:** Expanded URL omnibox inner height (`3.40 -> 4.50 mm`) to eliminate text-frame contact and bumped `"DR. GOOGLE"` to `3.85 mm` (`0.41 mm` white halo top/bottom); widened the red notification pill (`9.7 x 5.0 mm`) with `3.90 mm` `"14"`; bumped `"14 OPEN"` to `5.70 mm`; and fixed `"BROWSER TABS"` width (`4.35 mm`, `spacing = 1.02`) so it stays `+2.0 mm` clear of both the left bezel and scrollbar.
+  * **Plinth Name Tile:** Enlarged `"Dr. Sladic"` (`4.60 -> 4.85 mm`).
+* **Baked Plate 3 Crisp-Text Slicer Overrides:** All 3 Plate 3 graphics objects now carry `layer_height = 0.16`, `wall_generator = arachne`, `detect_thin_wall = 1`, `min_bead_width = 75%`, `min_feature_size = 15%`, `only_one_wall_first_layer = 1`, `outer_wall_line_width = 0.36`, `line_width = 0.38`, `outer_wall_speed = 50`, and `elefant_foot_compensation = 0.05` (while Plate 0 Coupon keeps `0.15 mm` elephant-foot comp for bearing/dowel press-fit calibration).
+
+---
+
 ## What's New in v45.7 r18 (Bambu Studio 2.8.2+ `check_project_config` Fix & Bulletproof Batch Exit/Transcript Logging)
 * **Fixed `The 3mf file has invalid config, load geometry data only` in Bambu Studio 2.8.2+:** Removed the partial 2-entry `nozzle_diameter` / `extruder_colour` arrays from `All_Plates_X2D_PLA.3mf`'s `Metadata/project_settings.config` (which tripped `Plater::check_project_config()` when `extruder_type` wasn't paired) and added `_detect_x2d_filament_preset()` defaulting to `Bambu PLA Basic @BBL X2D 0.4 nozzle`, so Bambu Studio cleanly inherits your installed X2D dual-nozzle hardware, keeps the `256x256x256 mm` bed, and separates all 5 plates onto the `307.2 mm` / `-307.2 mm` grid with zero errors.
 * **Eliminated End-of-Batch Crash & Silent Close (`EXPORT_STLS_WINDOWS.bat`):** Removed all 3 literal `^` carets inside quoted strings (restoring `200 / 200 PASS`), flattened the final `[SUCCESS]` block (eliminating compound `else if` parse risk), added `EXPORT_LAST_RUN.log` phase logging + `build_bambu_3mf.py` error capture into `EXPORT_LAST_ERROR.log`, made `:FATAL_EXIT` pause unconditionally (unless `--no-pause` is passed), and enabled custom `.scad` auto-detection during `--3mf-only`.
