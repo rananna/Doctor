@@ -1,10 +1,12 @@
 STL_Export_*/
-_staging/
 *.stl
+!dr_sladic_statue_v44.stl
 *.3mf
-*.gcode
-*.bak
+*.png
+*.webm
+_staging/
 __pycache__/
 .DS_Store
 Thumbs.db
-!dr_sladic_statue_v43.stl
+
+*.log

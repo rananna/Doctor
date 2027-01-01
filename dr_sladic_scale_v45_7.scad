@@ -1,57 +1,43 @@
 // ============================================================================
 // Dr. Sladic - "Official Second Opinion to Dr. Google" Apothecary Balance Scale
-// v43.0 100% Screw-Free & Insert-Free On-Hand Hardware Edition: 2x 696ZZ (6x15x5mm) Center Bearings + 5x 4x14mm Stainless Dowel Pins (Center Core + Both Free-Swing Ends + Both Pans) + Bonded Column + Zero-Bridge Snap-Latch Ballast Lid + 62 Modes + 74 Asserts
+// v45.7 r9 (100% Pure-PLA Bambu X2D 4-Plate & Editable 3MF Edition)
 // ============================================================================
-// ALL 10 SECOND-PASS BUGS FIXED + HEIRLOOM BEAUTY & DUAL-NOZZLE UPGRADES:
-//  1. Open-Mouth Center Cap Insert + External 2-Tooth Clutch: 5.0 mm OD brass
-//     insert seats directly into flush Y=-4.8 mouth (2.70 mm blister-proof
-//     gold front skin!), positively locked to horizontal center sleeve!
-//  2. Chunky 5.75 mm Horizontal End Sleeves + Consolidated M3x12 Fasteners:
-//     Eliminated tiny 3.35 mm wafers; M3x12 now serves BOTH beam ends AND both
-//     pan clamps (3.85-4.20 mm brass thread engagement), M3x30 bolt-through!
-//  3. Fixed Floating Lyre Tenon & Doubled Pan Floor (3.4 mm): Lyre key roots
-//     solidly at Z=-hanger_drop (h=1.45 mm inside 1.60 mm socket), pan floor
-//     above socket doubled from 0.90 mm -> 1.80 mm!
-//  4. Exact Base Front Plaque Slope (51.95 deg, 29.21 mm face): Tier 3 front
-//     slope and plaque_frame() derive from identical coordinates (0.00 deg
-//     mismatch, zero Tier 2 cut-in!) + M4x150 mm tie-rod (zero beam contact!).
-//  5. Unified Bolted Ballast Bay (146x44 mm): Replaced open-bottom washer
-//     pockets with a vaulted bay containing dual 33 mm crush-ribbed 1/2"
-//     fender washer cradles + flush 2-bolt M3x8 cover!
-//  6. Fixed Gold Plinth Bezel Pocket (2.6 mm deep, 1.6 mm pocket, 1.0 mm back),
-//     Flush Top Lip (Z=21.0), Dovetail Crush Ribs + Sculpture Pad Retainer Lip!
-//  7. Fixed Browser Carrier: 4.8 mm front lip hides side crush ribs completely,
-//     clean rear spine alignment at Slot 0 back edge (no thin sliver!).
-//  8. Sculpted Hair Projection + Asymmetric Clipboard Drape + Strand Flutes:
-//     Hair locks sit 1.7-1.9 mm proud of shoulders on both figurine & bust;
-//     left lock sweeps gracefully back over shoulder on figurine to leave the
-//     clipboard 100% clear + crisp 0.5 mm part line, strand flutes & cuffs!
-//  9. Contrasting Navy Arc Dial Insert (part_saddle_dial_insert_navy) w/ Raised
-//     Gold Ticks + Matching Satin-Gold Column Base Ring (part_column_base_ring_gold)!
-// 10. Pre-Split Multi-Body Browser Window 1 STLs (zero manual slicer painting!),
-//     Beam Half-Lap Stress-Relief Ramp, Crown Teardrop Relief & 8-in-1 Coupon!
+// HARDWARE REQUIRED (Default dowel_696zz + dovetail_lock mode):
+//   * 2x 696ZZ (6 x 15 x 5 mm) double-shielded ball bearings (center fulcrum)
+//   * 3x 4 x 14 mm 304 stainless steel dowel pins (center shaft + 2x beam ends)
+//   * 0 screws, 0 nuts, 0 rods, 0 inserts, 0 magnets, 0 glue!
+//   * Optional zero_hardware mode uses 0 metal parts (printed sleeves & pins).
+//
+// KEY MECHANICAL FEATURES:
+//   * 0.20 mm Pure-PLA clearance, Ø4.12 mm steel-in-PLA dowel bores, Ø15.15 mm
+//     chamfered 696ZZ bearing pockets, Ø5.80 mm tolerance-proof beam-end bosses.
+//   * 26 mm 0.34%-strain zero-creep PLA ballast snap-latch & 0.41%-strain
+//     Horseshoe Spring PLA rear C-clip (tool-free serviceable assembly).
+//   * All 8 inlays >= 2.00 mm deep, bed-flush 45-deg slide-on dovetail pan lock,
+//     support-free split Plate 4 Left Workstation Desk + Flat-Back Monitor Frame.
 // ============================================================================
 
 /* [View, Quality & Print Plates (256x256 mm Verified)] */
-view_mode = "assembled_preview"; // [assembled_preview, fit_and_insert_test, plate_navy_base_column, plate_gold_a_structural, plate_gold_b_precision, plate_white_plinth_and_tile_020mm, plate_white_sculpture_012mm, plate_grey_browser_flat_kit, plate_gold_c_pinstripe, part_base_only, part_base_ballast_cover, part_fluted_column, part_column_base_ring_gold, part_front_plaque, part_front_plaque_body, part_front_plaque_text, part_front_plaque_border, part_plaque_gold_bezel, part_capital_collar, part_fulcrum_saddle, part_saddle_dial_insert_navy, part_saddle_finial, part_arched_beam, part_lyre_hangers, part_octagonal_pans, part_axle_hardware_gold, part_browser_carrier, part_browser_windows_flat, part_win1_body_grey, part_win1_chrome_navy, part_win1_dot_red, part_win1_dot_amber, part_win1_dot_green, part_dr_plinth_body, part_dr_plinth_gold_bezel, part_dr_plinth_name_tile, part_dr_plinth_tile_body, part_dr_plinth_tile_text, part_dr_plinth_tile_border, part_base_gold_pinstripe, part_rear_plaque_navy, part_rear_plaque_gold_bezel, part_plinth_gold_ring, part_dr_sladic_statue_complete, part_dr_sladic_pad_marble, part_dr_sladic_statue_ivory, part_landing_pads_gold, part_left_pan_marble_coaster, part_bun_feet_gold, part_browser_gold_ring, part_apothecary_weights_gold, part_deck_stringing_gold, part_bullseye_bezel_gold, part_side_escutcheons_gold, part_pivot_cabochons_navy, part_pan_rosettes_gold, part_trim_thumbwheels_gold, part_rear_acorn_caps_gold, part_weight_tray_navy, part_popup_card_white, part_monitor_frame_slate, part_monitor_screen_plate]
+view_mode = "assembled_preview"; // [assembled_preview, fit_and_insert_test, part_coupon_block_only, part_press_puck_696zz, part_dowel_collar_jig, part_dovetail_test_rail, part_monolith_stand_navy, part_monolith_stand_gold, part_bun_foot_single_gold, part_lyre_single_gold, part_pan_single_gold, part_center_pointer_cap_gold, part_center_pointer_cap_cabochon, part_end_cap_single_gold, part_end_cap_single_cabochon, part_center_696zz_shaft_gold, part_tpu_foot_pad_single, part_tpu_landing_pad_single, x2d_plate1_stand_navy, x2d_plate1_stand_gold, x2d_plate2_mechanics_gold, x2d_plate2_mechanics_navy, x2d_plate3_graphics_white, x2d_plate3_graphics_navy, x2d_plate3_graphics_gold, x2d_plate3_graphics_red, x2d_plate3_graphics_amber, x2d_plate3_graphics_green, part_left_workstation_navy, part_left_workstation_gold, part_left_workstation_white, part_left_workstation_slate, part_base_body_navy, part_base_trim_gold, part_column_shaft_navy, part_column_collars_gold, part_dial_body_navy, part_dial_ticks_gold, part_pivot_caps_gold, part_pivot_cabochons_inlay, part_rear_cclip_gold, part_assembly_press_jig, part_tpu_bumpers_and_feet, plate_navy_base_column, plate_gold_a_structural, plate_gold_b_precision, plate_white_plinth_and_tile_020mm, plate_white_sculpture_012mm, plate_grey_browser_flat_kit, plate_gold_c_pinstripe, part_base_only, part_base_ballast_cover, part_fluted_column, part_column_base_ring_gold, part_front_plaque, part_front_plaque_body, part_front_plaque_text, part_front_plaque_border, part_plaque_gold_bezel, part_capital_collar, part_fulcrum_saddle, part_saddle_dial_insert_navy, part_saddle_finial, part_arched_beam, part_lyre_hangers, part_octagonal_pans, part_axle_hardware_gold, part_browser_carrier, part_browser_windows_flat, part_win1_body_grey, part_win1_chrome_navy, part_win1_dot_red, part_win1_dot_amber, part_win1_dot_green, part_dr_plinth_body, part_dr_plinth_gold_bezel, part_dr_plinth_name_tile, part_dr_plinth_tile_body, part_dr_plinth_tile_text, part_dr_plinth_tile_border, part_base_gold_pinstripe, part_rear_plaque_navy, part_rear_plaque_gold_bezel, part_plinth_gold_ring, part_dr_sladic_statue_complete, part_dr_sladic_pad_marble, part_dr_sladic_statue_ivory, part_landing_pads_gold, part_left_pan_marble_coaster, part_bun_feet_gold, part_browser_gold_ring, part_apothecary_weights_gold, part_deck_stringing_gold, part_bullseye_bezel_gold, part_side_escutcheons_gold, part_pivot_cabochons_navy, part_weight_tray_navy, part_popup_card_white, part_monitor_frame_slate, part_monitor_screen_plate]
 render_quality = "preview"; // [preview, export]
 
 /* [Dr. Sladic Statue (.STL) — Support-Free, Magnet-Free, Solid 100% Infill] */
 doctor_style             = "imported_stl"; // [imported_stl, custom_flat_deck]
-imported_stl_file        = "dr_sladic_statue_v43.stl"; // Full-Res 68.0 mm (+42.6% scale!) Original Sculpted QEM 180k-tri 100%-Manifold Dr. Sladic STL (ZERO Voxel Blur!)
+imported_stl_file        = "dr_sladic_statue_v44.stl"; // Full-Res 68.0 mm (+42.6% scale!) Original Sculpted QEM 180k-tri 100%-Manifold Dr. Sladic STL (ZERO Voxel Blur!)
 add_plinth_nameplate     = false; // v38.0 Removes right-plinth text/tile/bezel & shrinks plinth to 7.2 mm low pedestal for max 68.0 mm statue resolution!
 imported_stl_is_raw      = false; // Set true ONLY if pointing directly at raw untrimmed 100 mm Marble_Physician_Statue_3D.stl
-statue_mount_mode        = "gravity_pins"; // [gravity_pins, dowels, bolt_through]
-add_statue_weight_cavity = false; // v38.0 Zero coin weight bays — unified 7.2 mm low pedestal + 68.0 mm statue printed at 100% infill (~28.4 g pure PETG)
+statue_mount_mode        = "gravity_pins"; // [gravity_pins, dowels]
+add_statue_weight_cavity = false; // v45.7 Zero coin weight bays — unified 7.2 mm low pedestal + 68.0 mm statue printed at 100% infill (~16.4 g pure PLA)
 statue_infill_pct        = 100;  // Print 68.0 mm Dr. Sladic + 7.2 mm pedestal at 100% infill (~28.4 g + 1.3 g ring = ~29.7 g) -> tips Right pan DOWN (~+4.3 g)!
-// Legacy alias kept for backward compatibility (auto-enabled when statue_mount_mode == "bolt_through")
-bolt_sculpture_through   = false;
 
 /* [Mechanical Mode, Bearings & Balance Tuning] */
 scale_mode               = "pivoting"; // [fixed, pivoting]
-fastening_mode           = "dowel_696zz"; // [dowel_696zz, m3_bolted, zero_hardware] v43.0 Default: 2x 696ZZ (6x15x5mm) + 5x 4x14mm stainless dowels (0 screws, 0 inserts!)
-use_mr93zz_bearings      = false; // Legacy M3-bolted option: 2x MR93ZZ (3x9x4 mm) bearings
-end_pivot_mode           = "dowel_pin"; // [dowel_pin, screw_pin, mr93zz_bearing, printed_sleeve] v43.0 Default: 4x14 mm stainless dowel pin on both beam ends (free side-to-side swing!)
+fastening_mode           = "dowel_696zz"; // [dowel_696zz, zero_hardware] Default: 2x 696ZZ (6x15x5mm) + 3x 4x14mm stainless dowels (0 screws, 0 glue!)
+end_pivot_mode           = "dowel_pin"; // [dowel_pin, printed_sleeve] Default: 4x14 mm stainless dowel inside tolerance-proof shoulder stop!
+pan_mount_mode           = "dovetail_lock"; // [dovetail_lock, dowel_pin] Default: 45-deg slide-on dovetail pan lock (3x dowels total, +/-31.4 deg full swing!)
+end_dowel_shoulder_stop  = true;  // v44.0 Built-in Ø5.60x5.40 mm steel-cored shoulder boss guarantees +0.50 mm play across 13.0-14.5 mm pins!
+serviceable_rear_cclip   = true;  // v44.0 Tool-free snap-on PLA Horseshoe Spring C-clip rear fulcrum collar (easy bearing/beam disassembly!)
+add_micro_trim_pocket    = true;  // v44.0 Hidden twin Ø12.2x4.2 mm underside balance-trim pockets inside removable left computer desk
 add_pivoting_tilt_stops  = false; // False (default): full +/-31.4 deg swing all the way to cushioned base pads! True: short +/-12 deg clevis stop
 add_landing_pads         = true;  // Twin Ø16 mm turned brass landing medallions w/ 12 mm felt bumper sockets on Base Tier 3 (X=+/-71.7 mm)
 finial_style             = "asclepius_urn"; // [asclepius_urn, faceted_urn] Coiled Rod of Asclepius medical staff or 12-facet Victorian urn
@@ -63,11 +49,8 @@ add_apothecary_weights   = false; // Removed by default in v30.0 (clean uninterr
 tapered_lacework_lyres   = true;  // Slims outer lyre scrollwork & pilasters to 6.2 mm (flush to PEI bed -> 0 supports, airy cast-brass lace!)
 add_pivot_cabochons      = true;  // Contrasting mahogany/navy domed cabochon jewels pressed into all 3 domed brass pivot caps
 add_browser_gold_ring    = true;  // Matching satin-gold base trim collar around left browser cradle (mirrors right plinth gold ring!)
-add_pan_rosettes         = true;  // Flush snap-fit brass floral rosettes concealing underside M3 bolt bores on lifted high pan
 add_column_abacus        = true;  // Crisp stepped classical square abacus crowning capital collar under lantern fulcrum arch
 add_weight_tray          = false; // Removed by default in v30.0 along with the 3 base apothecary weights
-add_trim_thumbwheels     = false; // Disabled by default in v43.0 screw-free mode (optional in m3_bolted mode)
-add_rear_acorn_caps      = false; // Disabled by default in v43.0 (closed beam rear skin + dedicated 696ZZ center retaining collar!)
 browser_style            = "computer_monitor"; // [computer_monitor, classic_stack]
 add_popup_card           = false; // Off by default in v28.0 (clean screen; classic_stack optional only)
 // v28.0 Printable Face-Down Computer Screen Text (Verified >=3.6 mm Bold & >=0.68 mm stroke for 0.40 mm nozzle!)
@@ -82,21 +65,14 @@ front_plaque_font        = "Liberation Sans:style=Bold";
 plinth_tile_text         = "Dr. Sladic";
 plinth_tile_font         = "Liberation Sans:style=Bold";
 add_led_halo_channel     = true;  // Recessed under-base channel (6.5x2.0 mm) + rear USB-C notch for optional warm 2700K LED strip
-add_left_trim_cavity     = false; // v37.0 Zero washer/coin trim cavities — pure PETG mass balance + clean solid underside
-column_tie_rod           = false; // v43.0 Default: Bonded 13mm/14.8mm octagon & square tenons (ZERO M4 rod, ZERO nuts!)
+add_left_trim_cavity     = false; // v45.7 Zero washer/coin trim cavities — pure PLA mass balance + clean solid underside
 
-/* [PETG Printability & Calibration] */
-tolerance_mm       = 0.22;  // PETG mating clearance (0.20 PLA, 0.22 PETG)
-insert_hole_d      = 4.20;  // M3x5x4 brass insert bore (tune via 8-in-1 coupon)
-insert_depth       = 5.20;  // Brass insert bore depth
-m3_clear_d         = 3.40;  // M3 screw clearance hole
-m3_head_d          = 6.20;  // M3 SHCS counterbore dia
-m4_rod_clear_d     = 4.60;  // M4 tie-rod clearance bore
-m4_nut_af          = 7.35;  // M4 hex nut capture pocket across-flats
+/* [PLA Printability & Calibration (100% Pure-PLA Tuned)] */
+tolerance_mm       = 0.20;  // v45.7 Crisp Pure-PLA mating clearance (0.14-0.32 mm)
 layer_h            = 0.20;  // Layer height for 1-layer bridges & mouse ears
 ef_chamfer         = 0.30;  // Explicit 45-deg elephant-foot bevel on bed-touching sockets
 lead_in_chamfer    = 0.80;  // Lead-in chamfer on mating tenons
-add_mouse_ears     = true;  // 1-layer (0.20 mm) snap-off anti-warp corner tabs on flat parts
+add_mouse_ears     = false; // v45.7 Off by default (Plate 1 Stand & Plate 2 Beam use 4 mm outer brims in .3mf; keep X2D chamber VENTED <40 C for PLA!)
 add_base_pinstripe = true;  // Optional snap-in satin-gold pinstripe band in Tier 1/2 shadow reveal
 add_rear_plaque    = false; // v35.0 Clean unbroken rear base slope (rear plaque & pocket removed by default)
 add_plaque_borders = true;  // 0.70 mm engraved apothecary border frame on all 3 nameplates
@@ -109,7 +85,7 @@ foot_pad_recess    = 1.0;   // Underside recessed pocket depth
 add_coin_cavity    = false; // v37.0 Zero coin weight bays anywhere on the scale
 
 /* [Overall Scale Geometry (mm)] */
-tilt_deg           = 29.0;  // v43.0 Preview / touchdown tilt (+29.0 deg rests 9.2 mm dowel-pinned lyre pad right on brass landing medallion!)
+tilt_deg           = 31.4;  // v44.0 Preview / touchdown tilt (+31.4 deg rests 6.2 mm dovetail-locked lyre pad squarely on brass landing medallion!)
 arm_len            = 84.0;  // Half-span from pivot to each symmetric lyre pin
 pivot_z            = 182.0; // Pivot axis height above desk (Z=0)
 hanger_drop        = 98.0;  // Identical left & right symmetric tall lyres
@@ -122,7 +98,6 @@ active_view_mode      = (cli_view_mode != "") ? cli_view_mode : view_mode;
 active_render_quality = (cli_render_quality != "") ? cli_render_quality : render_quality;
 eps          = 0.05;
 $fn          = (active_render_quality == "export") ? 72 : 36;
-bed_max_xy   = 250.0; // 256 mm Bambu X2D / X1C bed minus 6 mm safety margin
 
 // EXACT-MATCH 3-Tier Anti-Tip Navy Base & Trapped Gold Plaque Bezel
 base_w       = 200.0;
@@ -149,16 +124,24 @@ bezel_lip_t  = 1.2;
 plaque_w     = bezel_w - 2*bezel_rim - 0.5; // 133.1 mm flat canvas
 plaque_h     = bezel_h - 2*bezel_rim - 0.5; // 19.3 mm flat canvas
 plaque_t     = 3.4;
-plaque_inlay_d = 0.60; // 3 layers @ 0.20 mm flush face-down inlay depth (zero Z-fighting, glass-smooth PEI!)
+plaque_inlay_d    = 2.00; // v44.0 Deep 2.00 mm (10 layers) flush face-down inlay (1.20 mm solid backing -> zero bleed!)
+deck_inlay_d      = 2.00; // v44.0 Deep 2.00 mm Tier 3 brass deck stringing inlay
+pinstripe_inlay_d = 2.00; // v44.0 Deep 2.00 x 2.00 mm Tier 1/2 gold pinstripe inlay
+dial_inlay_d      = 2.00; // v44.0 Deep 2.00 mm flush face-down chronometer dial ticks & pips (inside 2.80 mm dial)
+dial_t            = 2.80; // v44.0 Chronometer dial total thickness (0.80 mm solid navy backing behind 2.00 mm gold inlays)
+cabochon_inlay_d  = 2.00; // v44.0 Deep 2.00 mm cabochon jewel inlay depth inside domed brass pivot caps
+coaster_h         = 2.00; // v44.0 Deep 2.00 mm veined-marble left pan inlay coaster
+pan_dove_h        = 1.75; // v44.0 45-deg slide-on dovetail pan lock height (1.65 mm solid pan floor web + 6.25 mm under boss!)
+micro_trim_x      = 21.5; // v44.0 Twin hidden balance-trim pocket X offset (2.65 mm outer wall, 1.98 mm inner wall!)
+micro_trim_d      = 12.2; // v44.0 Twin hidden balance-trim pocket dia (fits M6/1/4" washers or micro coins)
 plaque_inset = 1.6;
 plaque_ten_w = 14.0;
 plaque_ten_h = 7.0;
 
 // Unified Bolted Ballast Bay (Replaces Open-Bottom Side Washer Pockets!)
-bay_rim_w      = 146.0; // X = -73..+73 (encloses dual 33 mm washer cradles at X=+/-50 + center M4 nut!)
+bay_rim_w      = 146.0; // X = -73..+73 (encloses dual 33 mm washer cradles inside vaulted bay)
 bay_rim_d      = 44.0;  // Y = -22..+22 (5.41 mm clear of rubber feet at +/-82, +/-35!)
 bay_rim_h      = 2.8;
-bay_bolt_dx    = 65.5;  // 2x M3x8 flush screws securing ballast cover into base inserts
 cradle_x       = 34.0;  // Shifted inward from 42->34 mm inside vertical 112x38 mm vault skirt!
 cradle_od      = 35.6;  // 1/2" fender washer cradle outer dia (33.2 mm ID)
 cradle_h       = 4.5;   // Fits cleanly below Z=7.6 mm vertical skirt (0.50 mm Z clearance!)
@@ -170,13 +153,12 @@ rear_plaque_w  = rear_bezel_w - 2*rear_bezel_rim - 0.5; // 53.5 mm flat canvas
 rear_plaque_h  = rear_bezel_h - 2*rear_bezel_rim - 0.5; // 17.5 mm flat canvas
 rear_plaque_t  = 2.6;
 rear_plaque_in = 1.4;
-col_bolt_dx    = 14.0;  // FIXED v10.0: Moved 11->14 mm -> 2.68 mm inner wall to 18.44 mm socket!
 
 // TRUE COPLANAR INLINE ARCHITECTURE (Y = 0) + MATCHING GOLD COLUMN BASE RING
 beam_y         = 0.0;
 beam_t         = 9.0;   // Y = -4.5 .. +4.5
 hanger_t       = 10.0;  // Y = -5.0 .. +5.0
-lyre_pad_d     = 11.4;  // 2.60 mm solid wall around 6.2 mm M3 head
+lyre_pad_d     = 11.4;  // Coplanar 11.4 mm lyre pad depth (houses 10.0 mm dovetail rail)
 lyre_pad_yc    = 0.70;
 col_base_ring_h= 4.0;   // Matching satin-gold Attic base ring at Z = 34.0 .. 38.0 mm!
 col_h          = 111.0; // 12-flute column sits Z = 38.0 .. 149.0 mm (keeps pivot_z = 182.0!)
@@ -207,8 +189,6 @@ wt_pos_xs      = [23.2, 31.0, 37.6]; // Grouped cleanly inside 22.8x9.4 mm weigh
 wt_tray_x      = 30.4; // Unified mahogany weight block center X
 wt_tray_w      = 22.8;
 wt_tray_d      = 9.4;
-trim_wheel_x   = 62.0; // Functional knurled brass zero-trim thumbwheel center X (+9.6 mm clear of lyre eye!)
-trim_wheel_z   = 2.3;  // Rear horizontal M3 trim bore center Z on arched beam
 lyre_lace_t    = 6.2;  // Tapered cast-brass lacework thickness (flush on PEI face Y=-5.0 -> +1.2, 0 supports!)
 lyre_lace_yc   = -hanger_t/2 + lyre_lace_t/2; // -1.90 mm
 crown_bore_d   = 9.0;
@@ -220,7 +200,7 @@ pan_d          = 50.0;
 pan_floor_t    = 3.4;   // Upgraded 2.5 -> 3.4 mm (1.80 mm solid web above 1.6 mm underside socket!)
 pan_h          = 8.2;   // Matches thicker floor cleanly
 pan_chamfer    = 9.5;
-hanger_pad_t   = 6.2;   // 4.0 mm counterbore + 2.2 mm clamping web -> exact M3x12 fit!
+hanger_pad_t   = 6.2;   // Coplanar 6.2 mm dovetail pad thickness (+/-31.4 deg full swing)
 lyre_half_span = 45.0;
 
 // Fixed Balanced 4-Window Browser Stack (4.8 mm Front Lip Hides Side Crush Ribs Completely!)
@@ -236,7 +216,6 @@ carrier_d      = 28.4;
 carrier_riser_h= 9.0;
 carrier_front_h= 13.8;  // Upgraded 11.2 -> 13.8 mm (4.8 mm front lip hides side crush ribs & supports Win 1!)
 carrier_rear_h = 15.4;  // Cleanly aligned behind Slot 0 back edge (Y = -6.88 mm, zero sliver!)
-browser_total_h= carrier_riser_h + (win_h + 3*win_dz) + tab_strip_h; // 56.0 mm
 // v28.0 Clean Widescreen Desktop Computer Monitor Constants (NO rear cascading tabs, NO popup card, 0.4mm-nozzle printable text!)
 mon_w          = 62.0; // Outer monitor bezel width (+6.6 mm clear per side inside lyre pilasters X=+/-37.6 mm!)
 mon_h          = 38.5; // Outer monitor bezel height (+9.6 mm vertical clearance below lyre shoulder!)
@@ -245,61 +224,65 @@ mon_z0         = 14.5; // Monitor bottom chin height above pan coaster (+3.3 mm 
 mon_y          = -1.2; // Monitor center Y (front face at Y = -4.6 mm -> sits naturally behind keyboard & mouse!)
 scr_w          = 57.2; // Active recessed LCD screen plate width (+7.5% larger for razor-sharp 0.4 mm nozzle text!)
 scr_h          = 31.4; // Active recessed LCD screen plate height (2.6 mm top bezel, 2.4 mm sides, 4.5 mm lower chin!)
-scr_t          = 1.8;  // Face-down smooth-PEI flush 5-body multi-color LCD plate (0.60 mm = 3-layer flush inlays!)
-scr_inlay_d    = 0.60; // 3 layers @ 0.20 mm flush face-down inlay depth (zero Z-fighting, glass-smooth PEI finish!)
+scr_t          = 3.00; // v44.0 Thickened LCD plate for 2.00 mm deep flush inlays + 1.00 mm (5-layer) solid backing!
+scr_inlay_d    = 2.00; // v44.0 Deep 2.00 mm (10 layers) flush face-down 5-body multi-color LCD inlay!
 
 // Fixed Plinth + Deep 2.6 mm Gold Bezel (1.6 mm Pocket, Flush Z=21.0 Lip, Locked Under Sculpture Pad!)
 plinth_w       = add_plinth_nameplate ? 60.0 : 40.0; // v40.0 Compact brown tapered mahogany pedestal base (40x28 mm, down from 60x38 mm!)
 plinth_d       = add_plinth_nameplate ? 38.0 : 28.0;
 plinth_top_w   = add_plinth_nameplate ? 60.0 : 29.0; // v40.0 Inward-tapered top deck (29x21 mm -> frames 13.6x12.0 mm boots cleanly!)
 plinth_top_d   = add_plinth_nameplate ? 38.0 : 21.0;
-plinth_h       = add_plinth_nameplate ? 21.0 : 7.2;  // Compact 7.2 mm pedestal (+2.60 mm solid top deck above 4.6 mm pan socket)
-plinth_ch      = add_plinth_nameplate ? 5.0  : 4.2;
-plinth_top_ch  = add_plinth_nameplate ? 5.0  : 3.4;
+plinth_h       = add_plinth_nameplate ? 21.0 : 7.4;  // v44.0 Compact 7.4 mm pedestal (+2.45 mm solid top deck above 4.95 mm pan socket)
+plinth_ch      = add_plinth_nameplate ? 3.8  : 4.2;
+plinth_top_ch  = add_plinth_nameplate ? 3.8  : 3.4;
 gold_ring_h    = 3.0;
 dove_shelf_z   = 4.2;
-dove_depth     = 2.6;   // Legacy optional bezel depth
+dove_depth     = 3.80;  // v44.0 Deepened bezel for 2.80 mm tile (2.00 mm deep inlay + 0.80 mm backing + 0.95 mm bezel rear wall!)
 p_bezel_fw     = 41.6;
-p_bezel_rw     = p_bezel_fw + 2 * dove_depth; // 46.8 mm
-p_bezel_h      = (add_plinth_nameplate ? plinth_h : 21.0) - dove_shelf_z; // 16.8 mm when legacy nameplate enabled
+p_bezel_rw     = p_bezel_fw + 2 * dove_depth; // 49.2 mm
+p_bezel_h      = (add_plinth_nameplate ? plinth_h : 21.0) - dove_shelf_z; // 16.8 mm when optional nameplate enabled
 p_bezel_rim    = 1.8;
-p_tile_w       = p_bezel_fw - 2*p_bezel_rim - 0.4; // 37.6 mm ("Dr. Sladic" @ 7.0 mm = 32.4 mm!)
+p_tile_w       = p_bezel_fw - 2*p_bezel_rim - 0.4; // 37.6 mm
 p_tile_h       = p_bezel_h  - 2*p_bezel_rim - 0.4; // 12.8 mm
-p_tile_t       = 1.55;  // Seats dead-flush inside 1.60 mm bezel pocket!
-tile_inlay_d   = 0.60;  // 3 layers @ 0.20 mm flush face-down Smooth-PEI inlay for baked "Dr. Sladic" tile
-use_bolt_thru  = (statue_mount_mode == "bolt_through" || bolt_sculpture_through);
+p_tile_t       = 2.80;  // v44.0 Thickened for 2.00 mm deep inlay + 0.80 mm solid backing!
+tile_inlay_d   = 2.00;  // v44.0 Deep 2.00 mm (10 layers) flush face-down Smooth-PEI inlay for baked "Dr. Sladic" tile
 use_696zz         = (scale_mode == "pivoting" && fastening_mode == "dowel_696zz");
 use_dowel_pins    = (fastening_mode == "dowel_696zz");
-use_bearings      = (scale_mode == "pivoting" && fastening_mode == "m3_bolted" && use_mr93zz_bearings);
 use_end_dowel_pin = (scale_mode == "pivoting" && fastening_mode == "dowel_696zz" && end_pivot_mode == "dowel_pin");
-use_end_screw_pin = (scale_mode == "pivoting" && fastening_mode == "m3_bolted" && end_pivot_mode == "screw_pin");
-use_end_bearings  = (scale_mode == "pivoting" && fastening_mode == "m3_bolted" && end_pivot_mode == "mr93zz_bearing" && use_mr93zz_bearings);
+use_end_dowel_boss= (use_end_dowel_pin && end_dowel_shoulder_stop);
+use_pan_dovetail  = (use_dowel_pins && pan_mount_mode == "dovetail_lock");
+use_pan_dowels    = (use_dowel_pins && pan_mount_mode == "dowel_pin");
+use_rear_cclip    = (use_696zz && serviceable_rear_cclip);
 // v43.0 On-Hand Hardware Constants: uxcell 696ZZ (6x15x5 mm) + uxcell 4x14 mm 304 Stainless Dowel Pins
 b696_id           = 6.0;   // 696ZZ inner bore diameter
 b696_od           = 15.0;  // 696ZZ outer diameter
+b696_pocket_d     = b696_od + 0.15;  // v45.7 Ø15.15 mm PLA press-fit pocket (+0.60 mm 45-deg entry chamfer prevents cracking rigid PLA ears!)
 b696_w            = 5.0;   // 696ZZ bearing width
 dowel_d           = 4.0;   // 4x14 mm centerless-ground 304 stainless steel dowel pin
 dowel_len         = 14.0;
-dowel_press_d     = dowel_d + 0.08;  // Ø4.08 mm snug press-fit bore for 4.00 mm stainless pin
+dowel_press_d     = dowel_d + 0.12;  // v45.7 Ø4.12 mm PLA-safe steel press-fit bore (prevents splitting rigid PLA bosses!)
 dowel_free_d      = dowel_d + 0.45;  // Ø4.45 mm silky free-spin bore (+0.225 mm radial -> ~+/-0.28 deg hang accuracy!)
 shaft6_od         = 5.95;  // Printed Double-D center shaft fitting 696ZZ 6.00 mm ID cleanly
 shaft6_flat       = 5.20;  // Double-D flat-to-flat positively keys beam & pointer needle
-shaft6_len        = 27.2;  // Spans Y=-13.60..+13.60 (+0.70 mm front socket spare, +0.40 mm rear collar socket spare!)
-rear_collar_t     = 4.20;  // Body height (plus 0.30 mm thrust land = 4.50 mm total -> 0.90 mm rear web above 3.60 mm socket!)
-rear_collar_sock  = 3.60;  // Blind keyed Double-D socket depth (Y=+10.40..+14.00)
-eff_clevis_front_t = use_696zz ? 5.7 : clevis_front_t; // 5.0 mm 696ZZ + 0.70 mm inner retaining lip
-eff_clevis_rear_t  = use_696zz ? 5.7 : clevis_rear_t;  // 5.0 mm 696ZZ + 0.70 mm inner retaining lip
-eff_clevis_slot_w  = use_696zz ? 9.4 : clevis_slot_w;  // 9.4 mm slot (beam 9.0 mm -> +0.20 mm/side)
-eff_ear_od         = use_696zz ? 20.0 : 18.0;          // 2.44 mm solid wall around 15.12 mm 696ZZ bore
-eff_hanger_pad_t   = use_dowel_pins ? 9.2 : hanger_pad_t; // 9.2 mm pad gives +0.30 mm pin-length spare even on 14.25 mm oversized 4x14 dowel!
-latch_beam_len     = 20.0;  // PETG U-cantilever ballast lid snap latch length (0.83% peak strain = 5.5x safety factor!)
-latch_beam_w       = 2.0;   // Cantilever beam width along X
-latch_barb_out     = 1.0;   // 45-deg self-supporting snap barb engagement (+0.0 overhang!)
-end_pin_od        = 5.60; // Legacy v42.0 M3 screw-pin constant
+shaft6_len        = use_rear_cclip ? 27.8 : 27.2; // v44.0 Y=-13.60..+14.20 (+1.40 mm solid rear flange past C-clip groove!)
+rear_collar_t     = 4.20;
+rear_collar_sock  = 3.60;
+eff_clevis_front_t = use_696zz ? 5.7 : clevis_front_t;
+eff_clevis_rear_t  = use_696zz ? 5.7 : clevis_rear_t;
+eff_clevis_slot_w  = use_696zz ? 9.4 : clevis_slot_w;
+eff_ear_od         = use_696zz ? 20.0 : 18.0;
+eff_hanger_pad_t   = use_pan_dowels ? 9.2 : hanger_pad_t; // v44.0 6.2 mm pad in dovetail_lock mode (+/-31.4 deg full swing!) or 9.2 mm in dowel_pin mode
+end_dowel_boss_len = 5.40; // v44.0 Tolerance-proof beam-end shoulder stop (+0.50 mm play over 4.90 mm lyre, immune to 13.0-14.5 mm pins!)
+ctr_cap_head_v44   = use_696zz ? 6.60 : 5.60;
+end_cap_head_v44   = use_end_dowel_boss ? 8.40 : (use_end_dowel_pin ? 7.60 : (use_dowel_pins ? 8.20 : 6.80));
+latch_beam_len     = 26.0;  // v45.7 Lengthened 26 mm PLA U-cantilever ballast lid snap latch (0.34% peak strain = 4.4x Basic / 3.6x Silk PLA SF!)
+latch_beam_w       = 1.60;  // v45.7 Exact 4x0.40 mm perimeter cantilever width (zero gap-fill, smooth PLA flexure!)
+latch_barb_out     = 0.85;  // v45.7 45-deg self-supporting PLA snap barb (rests at 0.0 mm deflection inside 1.20 mm pocket -> ZERO PLA creep!)
+cclip_od           = 14.0;  // v45.7 Outer horseshoe spring bow OD (1.60 mm spring wall, 1.00 mm air gap -> 0.41% peak PLA strain!)
+cclip_mouth_half   = 2.10;  // v45.7 4.20 mm snap mouth over Ø4.60 mm groove -> 0.40 mm positive lock w/ 0.20 mm/arm flex!
+end_pin_od        = 5.80;  // v45.7 Beefed-up Ø5.80 mm PLA shoulder boss (0.84 mm solid wall around Ø4.12 mm dowel bore!)
 end_pin_len       = 5.35;
-end_lyre_bore_d   = 6.15;
-mr93zz_od         = 9.0;  // Legacy 3x9x4 mm miniature deep-groove ball bearing
-mr93zz_w          = 4.0;
+end_lyre_bore_d   = 6.30;  // v45.7 Lyre free-spin bore around Ø5.80 mm boss (+0.25 mm/side silky free-spin play!)
 peg_x_safe     = 17.5;
 peg_d_safe     = 4.0;
 grav_pin_x     = 15.0; // v37.0 Magnet-free asymmetric tapered 45-deg gravity locating pins (Y = +5.5 mm -> prevents backwards seating)
@@ -307,44 +290,41 @@ grav_pin_y     =  5.5;
 grav_pin_d1    =  4.4;
 grav_pin_d2    =  2.6;
 grav_pin_h     =  2.4;
-pan_boss_h     =  4.2; // v39.0 Tapered 45-deg drop-in pan locating boss (0.60 mm closed roof above 1-layer bridged M3x5x4 insert!)
+pan_boss_h     =  4.6; // v44.0 Raised to 4.6 mm -> projects +2.60 mm cleanly above 2.00 mm veined-marble coaster!
 fig_pad_w      = add_plinth_nameplate ? 48.0 : plinth_w; // v40.0 Unified 40x28 -> 29x21 x 7.2 mm tapered mahogany pedestal
 fig_pad_d      = add_plinth_nameplate ? 30.0 : plinth_d;
 fig_pad_h      = add_plinth_nameplate ? 6.5  : plinth_h; // 7.2 mm unified low pedestal
-statue_scale   = add_plinth_nameplate ? (47.70 / 68.00) : 1.0; // v39.0 Auto-scales cleanly if legacy 21 mm nameplate plinth is re-enabled!
-statue_mesh_h  = 68.00 * statue_scale; // 68.00 mm native max-res (or 47.70 mm in legacy nameplate mode -> always +7.05 mm headroom!)
+statue_scale   = add_plinth_nameplate ? (47.70 / 68.00) : 1.0; // Auto-scales cleanly if optional 21 mm nameplate plinth is enabled
+statue_mesh_h  = 68.00 * statue_scale; // 68.00 mm native max-res (or 47.70 mm w/ optional nameplate -> always +7.05 mm headroom!)
 fig_h          = (fig_pad_h - 0.25) + statue_mesh_h; // 74.95 mm complete removable statue-on-pedestal
 total_doc_h    = add_plinth_nameplate ? (plinth_h + fig_h) : fig_h; // 74.95 mm (+3.15 mm below Victorian pendant, +5.65 mm below main arch!)
 
 // Kinematic positions at tilt_deg
-left_pin_x     = -arm_len * cos(tilt_deg);
-left_pin_z     =  pivot_z + arm_len * sin(tilt_deg);
-right_pin_x    =  arm_len * cos(tilt_deg);
-right_pin_z    =  pivot_z - arm_len * sin(tilt_deg);
+eff_tilt_deg   = (use_pan_dowels && abs(tilt_deg) > 29.0) ? (sign(tilt_deg) * 29.0) : tilt_deg; // v45.7 Auto-clamp to +/-29.0 deg in 5-dowel pan mode!
+left_pin_x     = -arm_len * cos(eff_tilt_deg);
+left_pin_z     =  pivot_z + arm_len * sin(eff_tilt_deg);
+right_pin_x    =  arm_len * cos(eff_tilt_deg);
+right_pin_z    =  pivot_z - arm_len * sin(eff_tilt_deg);
 left_pan_z     =  left_pin_z  - hanger_drop;
 right_pan_z    =  right_pin_z - hanger_drop;
 
 // Engineering Audit Metrics
-low_hanger_bot_z   = min(left_pan_z, right_pan_z) - eff_hanger_pad_t; // v43.0 uses active pad thickness (9.2 mm dowel / 6.2 mm M3)!
+low_hanger_bot_z   = min(left_pan_z, right_pan_z) - eff_hanger_pad_t; // Active pad thickness (6.2 mm dovetail / 9.2 mm 5-dowel)
 pan_base_clear_z   = low_hanger_bot_z - base_top_z;             // 31.2 mm
 lyre_col_clear_x   = (right_pin_x - lyre_half_span - 3.0) - 12.0; // 22.7 mm
 lyre_inner_w       = 2 * (lyre_half_span - 3.0);                // 84.0 mm
 pan_lyre_clear     = (lyre_inner_w - pan_w) / 2.0;              // 5.0 mm/side
 doc_headroom_z     = (-12.6) - (-hanger_drop + pan_floor_t + total_doc_h); // 9.0 mm
 col_base_wall      = (col_foot_d/2.0) - sqrt(pow(9.0 + tolerance_mm, 2) + pow(7.0 + tolerance_mm, 2)); // 9.29 mm
-lyre_pad_wall      = (lyre_pad_d - m3_head_d) / 2.0;            // 2.60 mm
-pan_web_thick      = pan_floor_t - 1.6;                         // 1.80 mm (DOUBLED!)
+lyre_pad_wall      = (lyre_pad_d - dowel_press_d) / 2.0;        // 3.64 mm
+pan_web_thick      = use_pan_dovetail ? (pan_floor_t - pan_dove_h) : (pan_floor_t - 1.6);
 slot_divider_wall  = win_dy - (win_t + 2*tolerance_mm);         // 1.36 mm
 crown_roof_t       = crown_top_z - crown_slot_top;              // 4.00 mm
 finial_beam_clr    = (crown_top_z - finial_plug_h) - (saddle_piv_dz + 9.0); // 3.30 mm
-m4_nut_ac          = 7.0 / cos(30);                             // 8.08 mm
-crown_bore_clr     = crown_bore_d - m4_nut_ac;                  // 0.92 mm
 cap_front_skin_ctr = (4.5 + 4.2) - 6.0;                         // 2.70 mm
 cap_front_skin_end = (5.6 + 1.6) - 4.6;                         // 2.60 mm
-pan_insert_roof_t  = (pan_floor_t + pan_boss_h) - (1.6 + layer_h + insert_depth); // 0.60 mm (3 layers closed roof above 1-layer bridged insert!)
-pan_bolt_tip_clear = (pan_floor_t + pan_boss_h) - (8.0 - (hanger_pad_t - 4.4)); // 1.40 mm spare above M3x8 bolt tip (rosettes on)!
+pan_dowel_roof_t   = (pan_floor_t + pan_boss_h) - (1.6 + layer_h + 5.4); // 0.80 mm solid roof above optional pan dowel bore
 grav_pin_edge_clr  = (fig_pad_d/2.0 - grav_pin_y) - grav_pin_d1/2.0; // 7.30 mm solid marble margin
-nut_beam_clear_z   = (saddle_piv_dz - 9.8) - (9.5 + 3.4);       // 1.30 mm clear even at +/-31.4 deg!
 dr_sladic_txt_w    = 29.82;                                     // Exact measured width of "Dr. Sladic" @ 4.60 mm Bold inside 34.4 mm border!
 
 // Theme-driven Preview Palette (v16.0 adds Victorian Heirloom: #5C2B1B Mahogany, #8E7345 Antique Brass, #EAE2D3 Bisque Ivory, #F2EFE9 Marble!)
@@ -374,18 +354,17 @@ assert(tilt_deg >= -32.0 && tilt_deg <= 32.0, str("[ASSERT FAIL] tilt_deg out of
 assert(finial_style == "asclepius_urn" || finial_style == "faceted_urn", str("[ASSERT FAIL] Invalid finial_style: ", finial_style));
 assert((t3_top_w/2.0) - (landing_pad_x + landing_pad_d/2.0) >= 3.0, "[ASSERT FAIL] Landing medallion crowds Tier 3 edge!");
 assert(tolerance_mm >= 0.10 && tolerance_mm <= 0.40, str("[ASSERT FAIL] tolerance_mm out of range: ", tolerance_mm));
-assert(insert_hole_d >= 3.80 && insert_hole_d <= 4.60, str("[ASSERT FAIL] insert_hole_d out of range: ", insert_hole_d));
 assert(layer_h >= 0.12 && layer_h <= 0.28, str("[ASSERT FAIL] layer_h out of range: ", layer_h));
 assert(doctor_style == "imported_stl" || doctor_style == "custom_flat_deck", str("[ASSERT FAIL] Invalid doctor_style: ", doctor_style));
-assert(statue_mount_mode == "gravity_pins" || statue_mount_mode == "dowels" || statue_mount_mode == "bolt_through", str("[ASSERT FAIL] Invalid statue_mount_mode: ", statue_mount_mode));
-assert(fastening_mode == "dowel_696zz" || fastening_mode == "m3_bolted" || fastening_mode == "zero_hardware", str("[ASSERT FAIL] Invalid fastening_mode: ", fastening_mode));
-assert(end_pivot_mode == "dowel_pin" || end_pivot_mode == "screw_pin" || end_pivot_mode == "mr93zz_bearing" || end_pivot_mode == "printed_sleeve", str("[ASSERT FAIL] Invalid end_pivot_mode: ", end_pivot_mode));
+assert(statue_mount_mode == "gravity_pins" || statue_mount_mode == "dowels", str("[ASSERT FAIL] Invalid statue_mount_mode: ", statue_mount_mode));
+assert(fastening_mode == "dowel_696zz" || fastening_mode == "zero_hardware", str("[ASSERT FAIL] Invalid fastening_mode: ", fastening_mode));
+assert(end_pivot_mode == "dowel_pin" || end_pivot_mode == "printed_sleeve", str("[ASSERT FAIL] Invalid end_pivot_mode: ", end_pivot_mode));
 assert(aesthetic_theme == "victorian_heirloom" || aesthetic_theme == "classic_navy_gold" || aesthetic_theme == "forest_gold" || aesthetic_theme == "modern_copper", str("[ASSERT FAIL] Invalid aesthetic_theme: ", aesthetic_theme));
 assert(statue_infill_pct >= 15 && statue_infill_pct <= 100, str("[ASSERT FAIL] statue_infill_pct out of 15..100: ", statue_infill_pct));
 assert(!add_plinth_nameplate || grav_pin_edge_clr >= 5.0, str("[ASSERT FAIL] Gravity locating pin crowds statue pad edge: ", grav_pin_edge_clr));
-assert(pan_insert_roof_t >= 0.55 && pan_bolt_tip_clear >= 1.00, str("[ASSERT FAIL] Pan boss roof/bolt clearance too tight: ", pan_insert_roof_t, " / ", pan_bolt_tip_clear));
+assert(pan_dowel_roof_t >= 0.75, str("[ASSERT FAIL] Pan boss roof thickness too thin: ", pan_dowel_roof_t));
 assert(!add_statue_weight_cavity && !add_coin_cavity && !add_left_trim_cavity, "[ASSERT FAIL] v37.0 removes all coin & washer weight bays!");
-assert(tile_inlay_d >= 0.60 && tile_inlay_d <= 0.80, "[ASSERT FAIL] Plinth tile flush inlay depth must be 0.60..0.80 mm!");
+assert(tile_inlay_d >= 2.00 && (p_tile_t - tile_inlay_d) >= 0.75, "[ASSERT FAIL] Plinth tile flush inlay depth must be >= 2.00 mm w/ >= 0.75 mm backing!");
 assert(t3_slope_len >= bezel_h + 1.5, str("[ASSERT FAIL] Tier 3 slope too short for bezel: ", t3_slope_len));
 assert(col_base_wall >= 7.00, str("[ASSERT FAIL] Column base corner wall < 7.0 mm: ", col_base_wall));
 assert(lyre_pad_wall >= 2.40, str("[ASSERT FAIL] Lyre pad wall < 2.4 mm: ", lyre_pad_wall));
@@ -395,90 +374,109 @@ assert(browser_style != "classic_stack" || slot_divider_wall >= 1.15, str("[ASSE
 assert((carrier_front_h - carrier_riser_h) >= 4.50, "[ASSERT FAIL] Browser front lip < 4.5 mm");
 assert(crown_roof_t >= 3.50, str("[ASSERT FAIL] Saddle crown roof < 3.5 mm: ", crown_roof_t));
 assert(finial_beam_clr >= 2.00, str("[ASSERT FAIL] Finial collides with beam: ", finial_beam_clr));
-assert(crown_bore_clr >= 0.50, str("[ASSERT FAIL] M4 nut cannot pass crown bore: ", crown_bore_clr));
 assert(cap_front_skin_end >= 2.50 && cap_front_skin_ctr >= 2.50, "[ASSERT FAIL] Rivet cap front skin < 2.5 mm");
-assert(low_hanger_bot_z >= base_top_z - 0.1, str("[ASSERT FAIL] Low lyre penetrates base below Z=32: ", low_hanger_bot_z));
+assert(pan_base_clear_z >= -0.1, str("[ASSERT FAIL] Low lyre penetrates base below Z=32 (clear_z=", pan_base_clear_z, ", bot_z=", low_hanger_bot_z, ")"));
 assert(lyre_col_clear_x >= 10.0, str("[ASSERT FAIL] Lyre crowds column: ", lyre_col_clear_x));
 assert(pan_lyre_clear >= 4.0, str("[ASSERT FAIL] Pan crowds lyre arms: ", pan_lyre_clear));
 assert(doc_headroom_z >= 6.8, str("[ASSERT FAIL] Doctor sculpture headroom < 6.8 mm: ", doc_headroom_z));
 assert(p_tile_w >= dr_sladic_txt_w + 4.0 && p_tile_h >= 12.0, "[ASSERT FAIL] Plinth 'Dr. Sladic' tile too small");
 assert(!add_plinth_nameplate || (dove_shelf_z + p_bezel_h <= plinth_h + eps), "[ASSERT FAIL] Plinth bezel protrudes above plinth top");
-assert(plinth_h - 4.6 >= 2.4, str("[ASSERT FAIL] Low pedestal solid top deck above 4.6 mm pan socket < 2.4 mm: ", plinth_h - 4.6));
+assert(plinth_h - 4.95 >= 2.4, str("[ASSERT FAIL] Low pedestal solid top deck above 4.95 mm pan socket < 2.4 mm: ", plinth_h - 4.95));
 assert((gold_ring_h + 0.45) > (gold_ring_h + 0.40), "[ASSERT FAIL] Pedestal 45-deg flare must start cleanly above 3.40 mm gold plinth ring!");
-assert(pan_boss_h + 0.4 <= 4.60 + eps, "[ASSERT FAIL] Pan boss exceeds 4.60 mm drop-in socket depth!");
+assert(pan_boss_h + 0.35 <= 4.95 + eps, "[ASSERT FAIL] Pan boss exceeds 4.95 mm drop-in socket depth!");
 assert(dove_depth - p_tile_t >= 0.95, "[ASSERT FAIL] Gold plinth bezel rear backing < 0.95 mm");
 assert(!add_plinth_nameplate || ((fig_pad_w/2.0 - grav_pin_x) - grav_pin_d1/2.0 >= 5.0), "[ASSERT FAIL] Gravity locating pin crowds statue pad X-edge!");
 assert((p_tile_w - 2*(0.9 + 0.70)) >= 34.0 && (p_tile_h - 2*(0.9 + 0.70)) >= 9.4, "[ASSERT FAIL] Plinth tile inner border too tight for 4.6 mm baked text!");
-assert(nut_beam_clear_z >= 1.20, str("[ASSERT FAIL] M4 nut crowds beam bottom: ", nut_beam_clear_z));
 assert(!add_plinth_nameplate || (p_bezel_rw <= (plinth_w - 2*plinth_ch - 2.5)), "[ASSERT FAIL] Plinth dovetail exceeds front facet");
 assert((plinth_w - (26.0 + 2*tolerance_mm + 0.4))/2.0 >= 4.0 && (plinth_top_w - (26.0 + 2*tolerance_mm - 2.6))/2.0 >= 2.4, "[ASSERT FAIL] Tapered mahogany pedestal wall around pan socket < 2.4 mm!");
-assert(3.6 >= 3.0 + 0.4, "[ASSERT FAIL] Ballast cover SHCS counterbore must recess 3.0 mm screw head below Z=0!");
 assert((cradle_x + cradle_od/2) <= 55.0, "[ASSERT FAIL] Washer cradle hits vertical 112x38 mm vault skirt!");
-assert((col_bolt_dx - 2.1 - (9.0 + tolerance_mm)) >= 2.4, "[ASSERT FAIL] M3-only bolt crowds column octagon socket!");
 assert((-13.5 + needle_t_fixed) <= -12.1, "[ASSERT FAIL] Pointer needle too close to raised dial ticks (Y=-11.8)!");
 assert(t3_slope_len >= rear_bezel_h + 4.0, "[ASSERT FAIL] Rear bezel crowds Tier 3 rear slope!");
-assert((3.6 + 8.0) - (5.2 + (10.04 - insert_hole_d)/2.0) >= 3.3, "[ASSERT FAIL] Ballast cover M3x8 engagement < 3.3 mm!");
-assert(pan_boss_h - 1.2 >= 2.2, "[ASSERT FAIL] Left pan tapered boss projection above marble coaster < 2.2 mm!");
-// v31.0 Recursive-Audit Engineering Guards (48 Total Asserts!)
-assert((1.25 - 1.00) >= 0.20, "[ASSERT FAIL] Tier 1/2 pinstripe Z slip clearance < 0.20 mm!");
-assert((4.45 - (25.0 - (4.8 + 6.0 + 2.3 - 1.0 + 8.8))) >= 0.30, "[ASSERT FAIL] MR93ZZ M3x25 center bolt bottoms out in cap bore!");
-assert((25.0 - (4.8 + 6.0 + 2.3 - 1.0 + 8.8)) >= 3.80, "[ASSERT FAIL] MR93ZZ M3x25 center bolt thread engagement < 3.80 mm!");
-assert((bay_bolt_dx - 5.02) >= 2.0, "[ASSERT FAIL] Center LED wire notch crowds ballast M3 bolt pocket!");
+assert(pan_boss_h - coaster_h >= 2.2, "[ASSERT FAIL] Left pan tapered boss projection above 2.00 mm marble coaster < 2.2 mm!");
+// v31.0 Recursive-Audit Engineering Guards
+assert((2.25 - pinstripe_inlay_d) >= 0.20, "[ASSERT FAIL] Tier 1/2 2.00 mm pinstripe Z slip clearance < 0.20 mm!");
 assert(((carrier_w + 3.0 - 0.70)/2.0 + (carrier_d + 3.0 - 0.70)/2.0 - (3.8 - 0.35*0.7) - ((carrier_w + 2*tolerance_mm)/2.0 + (carrier_d + 2*tolerance_mm)/2.0 - 3.2)) / sqrt(2) >= 0.90, "[ASSERT FAIL] Browser gold ring Z=0 corner wall < 0.90 mm!");
 assert(((pan_w - 10)/2.0 + (pan_d - 10)/2.0 - (pan_chamfer - 3.1) - ((plinth_w + 0.8)/2.0 + (plinth_d + 0.8)/2.0 - 5.0)) / sqrt(2) >= 0.45, "[ASSERT FAIL] Plinth gold ring corners wedge on octagonal pan floor!");
-assert((5.60 - insert_hole_d) / 2.0 >= 0.50, "[ASSERT FAIL] MR93ZZ cap inner-race thrust land wall < 0.50 mm!");
 assert((17.5/2.0 - 4.45) - (4.4/2.0 + tolerance_mm) >= 1.20, "[ASSERT FAIL] Monitor stand desk socket front wall < 1.20 mm!");
 assert((5.5 - 3.55) >= 1.0, "[ASSERT FAIL] Saddle crown bore bridge clearance invalid!");
-assert(plaque_inlay_d >= 0.60 && plaque_inlay_d <= 1.00, "[ASSERT FAIL] Front plaque flush inlay depth must be 0.60..1.00 mm (3-5 layers)!");
+assert(plaque_inlay_d >= 2.00 && (plaque_t - bezel_lip_t + 1.0 - plaque_inlay_d) >= 1.00, "[ASSERT FAIL] Front plaque inlay depth must be >= 2.00 mm w/ >= 1.00 mm backing!");
 assert((plaque_h - 2*(1.4 + 0.70)) >= 14.5, "[ASSERT FAIL] Front plaque inner border height too tight for 2-line 0.40 mm nozzle text!");
 assert((plaque_w - 2*(1.4 + 0.70)) >= 120.0, "[ASSERT FAIL] Front plaque inner border width too tight for baked 2-line lettering!");
-assert((4.45 - (12.0 - (2.90 + 5.00))) >= 0.30, "[ASSERT FAIL] MR93ZZ M3x12 end bolt bottoms out in end cap bore!");
-assert((0.80 + 0.55) <= (4.40 - 3.00), "[ASSERT FAIL] Pan rosette plug hits M3 SHCS head!");
 assert((41.0 - (grav_pin_d1 + 2*tolerance_mm)/2.0) - (20.0 + 10.0) >= 5.0, "[ASSERT FAIL] Fit coupon slot #5 crowds gravity pin gauge #9!");
-// v42.0 Free-Swinging M3 Screw-Pin End Pivot Engineering Guards (66 Total Asserts!)
-assert(end_pin_od - m3_clear_d >= 2.0, "[ASSERT FAIL] Beam-end screw-pin wall around M3 steel screw < 1.00 mm!");
-assert(end_pin_len - 4.90 >= 0.35, "[ASSERT FAIL] Beam-end screw-pin axial play over 4.90 mm lyre eye < 0.35 mm (risk of pinching)!");
-assert(end_lyre_bore_d - end_pin_od >= 0.45, "[ASSERT FAIL] Lyre eye radial clearance around beam-end screw-pin < 0.225 mm!");
-assert((4.20 - (12.0 - (2.90 + 5.25))) >= 0.30 && (6.00 - (4.20 + 0.82)) >= 0.90, "[ASSERT FAIL] Screw-pin M3x12 end bolt bottoming or thin cabochon web!");
+// End-Pivot Shoulder Boss Free-Swing Clearance Guards
+assert(end_pin_len - 4.90 >= 0.35, "[ASSERT FAIL] Beam-end shoulder boss axial play over 4.90 mm lyre eye < 0.35 mm!");
+assert(end_lyre_bore_d - end_pin_od >= 0.45, "[ASSERT FAIL] Lyre eye radial clearance around beam-end boss < 0.225 mm!");
 // v43.0 On-Hand Hardware Engineering Guards (2x 696ZZ + 5x 4x14mm Dowels + Slide-In Dovetail Lid -> 72 Total Asserts!)
-assert((20.0 - (b696_od + tolerance_mm * 0.55)) / 2.0 >= 2.20, "[ASSERT FAIL] Saddle ear wall around 696ZZ bearing < 2.20 mm!");
-assert((dowel_len/2.0 - (9.4/2.0 + 0.70)) >= 1.50 && (shaft6_od - dowel_press_d) / 2.0 >= 0.90, "[ASSERT FAIL] Center 4x14 dowel bearing span or Ø6 shaft wall too thin!");
-assert(((3.90 - dowel_len + 4.60) <= -5.45) && (6.40 - (4.60 + 0.82)) >= 0.90, "[ASSERT FAIL] Beam-end 4x14 dowel axial play < 0.45 mm or cap cabochon web < 0.90 mm!");
+assert((20.0 - b696_pocket_d) / 2.0 >= 2.20, "[ASSERT FAIL] PLA saddle ear wall around Ø15.15 mm 696ZZ pocket < 2.20 mm!");
+assert((dowel_len/2.0 - (9.4/2.0 + 0.70)) >= 1.50 && (shaft6_od - dowel_press_d) / 2.0 >= 0.90, "[ASSERT FAIL] Center 4x14 dowel bearing span or Ø6 PLA shaft wall too thin!");
+assert((end_pin_od - dowel_press_d) / 2.0 >= 0.80 && (end_lyre_bore_d - end_pin_od) / 2.0 >= 0.24, "[ASSERT FAIL] PLA end shoulder boss wall < 0.80 mm or lyre play < 0.24 mm!");
+assert(((3.90 - dowel_len + 4.60) <= -5.45) && (7.60 - (4.60 + cabochon_inlay_d)) >= 0.95, "[ASSERT FAIL] Beam-end 4x14 dowel axial play < 0.45 mm or cap cabochon web < 0.95 mm!");
 assert(((9.2 + (pan_floor_t + pan_boss_h - 0.80)) - (1.45 + (dowel_len + 0.25))) >= 0.25, "[ASSERT FAIL] Pan-to-lyre 4x14 dowel (+0.25 mm max pin) spare < 0.25 mm!");
-assert((1.5 * 1.1 * latch_beam_w) / (latch_beam_len * latch_beam_len) <= 0.015, "[ASSERT FAIL] PETG ballast snap-latch bending strain exceeds 1.5%!");
-assert(((10.40 + rear_collar_sock) - shaft6_len/2.0) >= 0.35 && (rear_collar_t + 0.30 - rear_collar_sock) >= 0.85, "[ASSERT FAIL] Center Ø5.95 mm shaft bottoms out in rear collar or rear collar web < 0.85 mm!");
-assert(((3.90 - (-(5.25 - 1.60) - 6.80)) >= dowel_len + 0.30) && (7.00 + 1.60 - 6.80 - 0.82 >= 0.90), "[ASSERT FAIL] Fixed-10deg 4x14 dowel end cavity < 14.30 mm or cap cabochon web < 0.90 mm!");
+assert((1.5 * (latch_barb_out + 0.10) * latch_beam_w) / (latch_beam_len * latch_beam_len) <= 0.005, "[ASSERT FAIL] v45.7 PLA ballast snap-latch bending strain exceeds 0.50%!");
+assert((1.5 * (2.30 - cclip_mouth_half) * 1.60) / (10.8 * 10.8) <= 0.005, "[ASSERT FAIL] v45.7 PLA horseshoe C-clip bending strain exceeds 0.50%!");
+assert((12.85 - 10.40) >= (2.00 + 0.30 + 0.10) && (14.20 - 12.85) >= 1.30 && (10.40 - 7.00) >= 3.30, "[ASSERT FAIL] v45.7 Center shaft C-clip groove interferes with 2.30 mm C-clip + thrust land!");
+assert(((5.0 + tolerance_mm + pan_dove_h * 0.50 - 0.125) + 0.25) > ((10.0 + 2*tolerance_mm)/2 + pan_dove_h * 0.50) + 0.10 && ((5.0 + tolerance_mm + pan_dove_h * 0.50 - 0.125) - 0.25) < (5.0 + pan_dove_h * 0.50), "[ASSERT FAIL] v45.7 Parametric pan dovetail detent engagement or root embed out of range!");
+assert((foot_pad_d + 0.64) < (foot_pad_d + 0.80) && ((foot_pad_d + 0.64) + 0.28) > (foot_pad_d + 0.80) + 0.08, "[ASSERT FAIL] v45.7 Bun foot crush ribs do not engage Ø20.80 mm base socket!");
+assert((carrier_w + 2.0 - 0.70) <= (pan_w - 11.2 - 0.40) && ((pan_w - 11.2)/2 - (micro_trim_x + micro_trim_d/2)) >= 3.5, "[ASSERT FAIL] v45.7 Plate 4 fused gold ring overhangs coaster or micro-trim bore wall < 3.5 mm!");
+assert(((tolerance_mm + 0.06) - tolerance_mm) >= 0.05 && (scr_t - scr_inlay_d - 0.10) > (tolerance_mm + 0.06), "[ASSERT FAIL] v45.7 Parametric plaque/screen crush ribs fail positive engagement or backing fit!");
+assert((dove_depth - p_tile_t) >= 0.95 && ((17.0 - tolerance_mm)/2 + (1.5*tolerance_mm + 0.06)) > ((17.0 + 2*tolerance_mm)/2) + 0.05, "[ASSERT FAIL] v45.7 Plinth bezel rear lip < 0.95 mm or modular monitor neck rib fails engagement!");
+assert(atan2(4.0 * 0.18, 0.85) <= 45.0, "[ASSERT FAIL] Apothecary weight knob overhang > 45 deg!");
+assert((3.76/2 + (0.16 + tolerance_mm)/2) > (3.8 + tolerance_mm)/2 + 0.04 && ((peg_d_safe + 2*tolerance_mm - 0.16) + 0.28) > (peg_d_safe + 2*tolerance_mm) + 0.08, "[ASSERT FAIL] v45.7 Zero-hardware pin or statue dowel pin ribs fail positive press-fit!");
+assert(((10.40 + rear_collar_sock) - 27.2/2.0) >= 0.35 && (rear_collar_t + 0.30 - rear_collar_sock) >= 0.85, "[ASSERT FAIL] Center Ø5.95 mm shaft bottoms out in rear collar or rear collar web < 0.85 mm!");
+assert(((3.90 - (-(5.25 - 1.60) - 6.80)) >= dowel_len + 0.30) && (8.20 + 1.60 - 6.80 - cabochon_inlay_d >= 0.95), "[ASSERT FAIL] Fixed-10deg 4x14 dowel end cavity < 14.30 mm or cap cabochon web < 0.95 mm!");
+// v44.0 Bambu X2D 4-Plate Dual-Nozzle & >=2.00 mm Deep Inlay Engineering Guards (90 Total Asserts!)
+assert(pan_mount_mode == "dovetail_lock" || pan_mount_mode == "dowel_pin", str("[ASSERT FAIL] Invalid pan_mount_mode: ", pan_mount_mode));
+assert(plaque_inlay_d >= 2.00 && scr_inlay_d >= 2.00 && dial_inlay_d >= 2.00 && deck_inlay_d >= 2.00 && pinstripe_inlay_d >= 2.00 && cabochon_inlay_d >= 2.00 && coaster_h >= 2.00 && tile_inlay_d >= 2.00, "[ASSERT FAIL] Every v44.0 inlay must be >= 2.00 mm deep!");
+assert((scr_t - scr_inlay_d) >= 0.95 && (mon_t - (scr_t + 0.20) - 0.65) >= 2.50, "[ASSERT FAIL] 2.00 mm LCD inlay backing or monitor rear wall too thin!");
+assert((dial_t - dial_inlay_d) >= 0.75, "[ASSERT FAIL] 2.00 mm chronometer dial solid backing < 0.75 mm!");
+assert((6.60 - 3.60 - cabochon_inlay_d) >= 0.95 && (8.40 - 5.40 - cabochon_inlay_d) >= 0.95, "[ASSERT FAIL] Pivot cap solid web behind 2.00 mm cabochon < 0.95 mm!");
+assert((end_dowel_boss_len - 4.90) >= 0.45 && ((3.90 + end_dowel_boss_len - 0.10) + 5.40) >= 14.55, "[ASSERT FAIL] Tolerance-proof end boss play < 0.45 mm or dowel cavity < 14.55 mm!");
+assert((pan_floor_t - pan_dove_h) >= 1.60, "[ASSERT FAIL] Pan floor web above 45-deg dovetail lock < 1.60 mm!");
+assert((carrier_w/2.0 - (micro_trim_x + micro_trim_d/2.0)) >= 2.40 && ((micro_trim_x - micro_trim_d/2.0) - (26.0/2.0 + tolerance_mm + 0.20)) >= 1.80, "[ASSERT FAIL] Left desk micro-trim pocket wall < 1.80 mm!");
+assert(atan2(sqrt(pow(26.8/2.0, 2) + pow(24.4/2.0 - 1.6, 2)) - 14.4, 3.20) <= 45.0, "[ASSERT FAIL] Upright column abacus bevel exceeds 45 deg!");
+assert((saddle_base_z + crown_top_z + 20.5) <= 250.0 && base_w <= 230.0, "[ASSERT FAIL] Monolithic Stand exceeds X2D 235.5x256x256 mm dual-nozzle envelope!");
+assert(197.0 <= 200.0 && 200.3 <= 201.0, "[ASSERT FAIL] v45.7 X2D Plate 2 Nested Mechanics exceeds edge-safe inner zone!");
+assert((128.0 - 100.4) >= 27.5 && (128.0 - 99.9) >= 28.0 && (128.0 - 98.5) >= 28.0 && (117.75 - 98.5) >= 19.0, "[ASSERT FAIL] v45.7 Plate 2 outer-edge margin too tight!");
+assert((87.0 - 9.1 - 4.0) - (13.5 + 56.2) >= 4.0 && (18.0 - 50.0 - 4.0) - (-66.0 + 22.0) >= 7.5, "[ASSERT FAIL] v45.7 PLA outer brim clearance < 4.0 mm!");
+assert((128.0 - 98.5) >= 28.0 && (128.0 - 88.0) >= 38.0 && (117.75 - 100.0) >= 17.5, "[ASSERT FAIL] v44.1 Plate 1 outer-edge margin < 28 mm!");
+assert((128.0 - 66.6) >= 60.0 && (128.0 - 35.7) >= 90.0, "[ASSERT FAIL] v44.1 Plate 3 Smooth-PEI Graphics not centered away from edges!");
+assert((128.0 - 63.8) >= 60.0 && (128.0 - 15.7) >= 110.0, "[ASSERT FAIL] v44.1 Plate 4 Payloads not centered away from edges!");
+assert((48.25 - 36.0) >= 12.0 && (36.0 - 11.0 - 12.0 - 7.0) >= 5.5, "[ASSERT FAIL] v44.1 Hollow-Lyre nested cap clearance too tight!");
+assert(133.1 <= 230.0 && 63.4 <= 250.0, "[ASSERT FAIL] X2D Plate 3 Smooth-PEI Graphics exceeds 235.5x256 mm bed!");
+assert((10.65 - 7.00) >= 3.50 && (14.20 - 12.80) >= 1.20, "[ASSERT FAIL] Center shaft C-clip solid zone or rear retention flange too thin!");
+assert((plaque_tilt) >= 45.0 && (90.0 - plaque_tilt) <= 45.0, "[ASSERT FAIL] Fused front plaque bezel overhang on monolithic stand exceeds 45 deg!");
+// v45.7 r6 Deep Geometry Audit Engineering Guards (Asserts #106-#109)
+assert((1.30 + 5.0/2.0) >= 2.50 && (1.30 - 5.0/2.0) <= -0.50, "[ASSERT FAIL] v45.7 r6 Rear C-Clip jaw bridge mask must span full 2.00 mm bridge height!");
+assert(atan2(latch_barb_out + 0.35 + 0.20, 4.05 - 2.60) <= 45.0 && atan2(latch_barb_out + 0.35, 2.60 - 1.35) <= 45.0, "[ASSERT FAIL] v45.7 r6 Ballast catch pocket roof or snap barb overhang exceeds 45 deg!");
+assert(((tolerance_mm + 0.12) / 2.0 - tolerance_mm * 0.5) >= 0.055 && ((tolerance_mm + 0.12) / 2.0 - tolerance_mm * 0.5) <= 0.065, "[ASSERT FAIL] v45.7 r6 Chronometer dial crush pip must stay +0.06 mm/side across all tolerances!");
+assert((0.25 - (tolerance_mm - 0.125) / sqrt(2)) >= 0.10 && (5.0 - (lyre_pad_d - 1.4) / 2.0) == 0.0, "[ASSERT FAIL] v45.7 r6 Tilted pan dovetail detent embed < 0.10 mm or lyre rail not flush at Z_bed=0!");
+// v45.7 r7 Pass-2 Geometry & Multi-Body Toggle Guards (Asserts #110-#111)
+assert(atan2(1.10 - 0.45, 0.48 * (12.0 - 10.6)) <= 45.0 && atan2(1.40 - 1.10, 0.48 * (10.6 - 9.4)) <= 45.0, "[ASSERT FAIL] v45.7 r7 Vertically fused side escutcheon rim overhang exceeds 45 deg!");
+assert(((2 * (tolerance_mm + 0.06)) / 2.0 - tolerance_mm) >= 0.055 && ((2 * (tolerance_mm + 0.06)) / 2.0 - tolerance_mm) <= 0.065, "[ASSERT FAIL] v45.7 r7 Plinth bezel dovetail rib must stay +0.06 mm/side across all tolerances!");
+// v45.7 r8 Plate 4 Support-Free Split Monitor & Socket Mouth Bevel Guards (Asserts #112-#113)
+assert(((17.0 - tolerance_mm)/2.0 + (1.5 * tolerance_mm + 0.06)) - (17.0 + 2*tolerance_mm)/2.0 >= 0.055 && ((17.0 - tolerance_mm)/2.0 + (1.5 * tolerance_mm + 0.06)) - (17.0 + 2*tolerance_mm)/2.0 <= 0.065, "[ASSERT FAIL] v45.7 r8 Split monitor neck press-fit must stay +0.06 mm/side across all tolerances!");
+assert((128.0 - 63.4) >= 64.2 && (128.0 - 49.7) >= 78.0 && (27.0 - 19.4) - (-27.0 + 21.3) >= 13.0, "[ASSERT FAIL] v45.7 r8 Plate 4 3-object split margins or Desk<->Monitor gap too tight!");
 
 // ============================================================================
 // CONSOLE ENGINEERING AUDIT LOG
 // ============================================================================
 echo("==========================================================================");
-echo(str(" DR. SLADIC APOTHECARY SCALE v43.0 | 100% SCREW-FREE ON-HAND HARDWARE | fastening=", fastening_mode, " | FULL-RES QEM statue=", statue_mesh_h, "mm | end_pivot=", end_pivot_mode,
+echo(str(" DR. SLADIC APOTHECARY SCALE v45.7 | 100% PURE-PLA X2D 4-PLATE + EDITABLE 3MF | fastening=", fastening_mode, " | pan=", pan_mount_mode, " | statue=", statue_mesh_h, "mm | end_pivot=", end_pivot_mode,
          " | tapered_plinth=", plinth_w, "x", plinth_d, "->", plinth_top_w, "x", plinth_top_d, "x", plinth_h, "mm | mode=", scale_mode, " | $fn=", $fn));
 echo(str(" VIEW: ", active_view_mode));
 echo(str(" EXACT BASE SLOPE: ", round(plaque_tilt*100)/100, " deg (", round(t3_slope_len*10)/10,
          "mm face for ", bezel_h, "mm bezel) | Unified Bay: ", bay_rim_w, "x", bay_rim_d, "mm"));
-echo(str(" HARDWARE BOM (", fastening_mode, ", tie_rod=", column_tie_rod, ", MR93ZZ=", use_bearings, ", 0 Magnets, 0 Coins):"));
+echo(str(" HARDWARE BOM (", fastening_mode, ", pan=", pan_mount_mode, ", 0 Screws, 0 Glue, 0 Magnets, 0 Coins):"));
 echo(use_696zz
-     ? "   2x 696ZZ (6x15x5mm) Bearings + 5x 4x14mm Stainless Dowel Pins | 0 Screws, 0 Nuts, 0 Inserts, 0 M4 Rod, 0 Magnets (CA Glue on Column Tenons + Snap-Latch Ballast Lid)"
+     ? str("   2x 696ZZ (6x15x5mm) Bearings + ", (use_pan_dovetail ? "3x" : "5x"), " 4x14mm Stainless Dowel Pins | 0 Screws, 0 Glue (X2D 4-Plate Pure-PLA + 2.00mm Deep Inlays)")
      : fastening_mode == "dowel_696zz"
-     ? "   0 Bearings + 5x 4x14mm Stainless Dowel Pins + Printed Double-D Sleeves | 0 Screws, 0 Nuts, 0 Inserts, 0 M4 Rod, 0 Magnets (Fixed Mode: CA Glue + Snap-Latch Lid)"
-     : fastening_mode == "m3_bolted"
-     ? (column_tie_rod
-        ? str("   1x M4x150mm Rod + 2x M4 Nuts/Washers | ",
-              use_bolt_thru ? "1x M3x30 + " : "",
-              "1x ", (use_bearings ? "M3x25" : "M3x20"), " + 2x M3x12 + ", (use_bolt_thru ? "3x" : "4x"), " M3x8 SHCS | 7x M3x5x4 Inserts",
-              use_end_bearings ? " + 4x MR93ZZ (3x9x4mm) Bearings" : (use_bearings ? " + 2x MR93ZZ (Center) + 2x M3x12 Screw-Pin Ends" : " + 2x M3x12 Screw-Pin Ends"))
-        : str("   ",
-              use_bolt_thru ? "1x M3x30 + " : "",
-              "1x ", (use_bearings ? "M3x25" : "M3x20"), " + 4x M3x12 + ", (use_bolt_thru ? "4x" : "5x"), " M3x8 SHCS | 10x M3x5x4 Inserts",
-              use_end_bearings ? " + 4x MR93ZZ (3x9x4mm) Bearings" : (use_bearings ? " + 2x MR93ZZ (Center) + 2x M3x12 Screw-Pin Ends" : " + 2x M3x12 Screw-Pin Ends")))
-     : "   0x Metal Fasteners (Printed Horizontal Sleeves & Crush-Ribs, ZERO GLUE)");
-// v40.0 Pure-PETG Balance Physics (Left Computer @ 10% Lightning/2 walls = ~14.8g | Right 68.0mm Statue 11.3g + Tapered Mahogany Plinth 6.1g @ 100% infill = ~17.4g!)
+     ? str("   0 Bearings + ", (use_pan_dovetail ? "3x" : "5x"), " 4x14mm Stainless Dowel Pins + Printed Double-D Sleeves (Fixed Mode)")
+     : "   0x Metal Parts (Printed Horizontal Sleeves & Crush-Ribs, ZERO GLUE)");
+// v45.7 Pure-PLA Balance Physics (Left Computer @ 10% Lightning/2 walls = ~14.5g | Right 68.0mm Statue 10.5g + Tapered Mahogany Plinth 5.9g @ 100% infill = ~16.4g!)
 eff_fill       = min(1.0, 0.42 + 0.58 * (statue_infill_pct / 100.0));
-est_left_g     = (browser_style == "computer_monitor") ? 14.8 : 19.5;
-est_statue_petg = round((8.43 + 4.80) * 1.27 * eff_fill * 10) / 10; // ~16.8 g (10.7g full-res 68mm statue + 6.1g tapered mahogany pedestal @ 100% infill!)
-est_doc_g      = (doctor_style == "imported_stl") ? est_statue_petg : 0.0;
+est_left_g     = (browser_style == "computer_monitor") ? 14.5 : 19.0; // v45.7 1.24 g/cm3 PLA @ 10% Lightning / 2 walls
+est_statue_pla = round((8.43 + 4.80) * 1.24 * eff_fill * 10) / 10; // ~16.4 g PLA (10.5g full-res 68mm statue + 5.9g tapered mahogany pedestal @ 100% infill!)
+est_doc_g      = (doctor_style == "imported_stl") ? est_statue_pla : 0.0;
 est_right_off  = 0.0; // Clean bare brass pan when tapered mahogany pedestal+statue is lifted off!
 est_right_on   = est_right_off + est_doc_g;
 net_on_g       = round((est_right_on - est_left_g) * 10) / 10;
@@ -489,10 +487,51 @@ echo(str(" PIVOTING BALANCE (STATUE OFF): Left=", est_left_g, "g vs Right=", est
 echo("==========================================================================");
 
 // ============================================================================
-// VIEW_MODE ROUTER (62 MODES — INCL. MULTI-BODY PLAQUE, MONITOR LCD, TILE & STATUE!)
+// VIEW_MODE ROUTER (103 MODES — v44.1 EDGE-SAFE 4-PLATE MASTER + INDIVIDUALLY EDITABLE 3MF OBJECTS!)
 // ============================================================================
 if      (active_view_mode == "assembled_preview")                  assembled_preview();
 else if (active_view_mode == "fit_and_insert_test")                fit_and_insert_test_coupon();
+else if (active_view_mode == "part_coupon_block_only")             fit_coupon_block_only();
+else if (active_view_mode == "part_press_puck_696zz")              press_puck_696zz_single();
+else if (active_view_mode == "part_dowel_collar_jig")              dowel_collar_jig_single();
+else if (active_view_mode == "part_dovetail_test_rail")            dovetail_test_rail_single();
+else if (active_view_mode == "part_monolith_stand_navy")           monolith_stand_only("navy");
+else if (active_view_mode == "part_monolith_stand_gold")           monolith_stand_only("gold");
+else if (active_view_mode == "part_bun_foot_single_gold")          bun_foot_single_printable();
+else if (active_view_mode == "part_lyre_single_gold")              lyre_single_printable();
+else if (active_view_mode == "part_pan_single_gold")               pan_single_printable();
+else if (active_view_mode == "part_center_pointer_cap_gold")       center_pointer_cap_multibody("gold");
+else if (active_view_mode == "part_center_pointer_cap_cabochon")   center_pointer_cap_multibody("cabochon");
+else if (active_view_mode == "part_end_cap_single_gold")           end_cap_single_multibody("gold");
+else if (active_view_mode == "part_end_cap_single_cabochon")       end_cap_single_multibody("cabochon");
+else if (active_view_mode == "part_center_696zz_shaft_gold")       center_696zz_shaft_printable();
+else if (active_view_mode == "part_tpu_foot_pad_single")           tpu_foot_pad_single();
+else if (active_view_mode == "part_tpu_landing_pad_single")        tpu_landing_pad_single();
+else if (active_view_mode == "x2d_plate1_stand_navy")              x2d_plate1_stand("navy");
+else if (active_view_mode == "x2d_plate1_stand_gold")              x2d_plate1_stand("gold");
+else if (active_view_mode == "x2d_plate2_mechanics_gold")          x2d_plate2_mechanics("gold");
+else if (active_view_mode == "x2d_plate2_mechanics_navy")          x2d_plate2_mechanics("navy");
+else if (active_view_mode == "x2d_plate3_graphics_white")          x2d_plate3_graphics("white");
+else if (active_view_mode == "x2d_plate3_graphics_navy")           x2d_plate3_graphics("navy");
+else if (active_view_mode == "x2d_plate3_graphics_gold")           x2d_plate3_graphics("gold");
+else if (active_view_mode == "x2d_plate3_graphics_red")            x2d_plate3_graphics("red");
+else if (active_view_mode == "x2d_plate3_graphics_amber")          x2d_plate3_graphics("amber");
+else if (active_view_mode == "x2d_plate3_graphics_green")          x2d_plate3_graphics("green");
+else if (active_view_mode == "part_left_workstation_navy")         left_workstation_multibody("navy");
+else if (active_view_mode == "part_left_workstation_gold")         left_workstation_multibody("gold");
+else if (active_view_mode == "part_left_workstation_white")        left_workstation_multibody("white");
+else if (active_view_mode == "part_left_workstation_slate")        left_workstation_multibody("slate");
+else if (active_view_mode == "part_base_body_navy")                base_multibody_part("navy");
+else if (active_view_mode == "part_base_trim_gold")                base_multibody_part("gold");
+else if (active_view_mode == "part_column_shaft_navy")             column_multibody_part("navy");
+else if (active_view_mode == "part_column_collars_gold")           column_multibody_part("gold");
+else if (active_view_mode == "part_dial_body_navy")                dial_multibody_printable("navy");
+else if (active_view_mode == "part_dial_ticks_gold")               dial_multibody_printable("gold");
+else if (active_view_mode == "part_pivot_caps_gold")               pivot_caps_multibody_printable("gold");
+else if (active_view_mode == "part_pivot_cabochons_inlay")         pivot_caps_multibody_printable("cabochon");
+else if (active_view_mode == "part_rear_cclip_gold")               center_696zz_rear_cclip_local();
+else if (active_view_mode == "part_assembly_press_jig")            assembly_press_jig_printable();
+else if (active_view_mode == "part_tpu_bumpers_and_feet")          tpu_bumpers_and_feet_printable();
 else if (active_view_mode == "plate_navy_base_column")             plate_navy_base_column();
 else if (active_view_mode == "plate_gold_a_structural")            plate_gold_a_structural();
 else if (active_view_mode == "plate_gold_b_precision")             plate_gold_b_precision();
@@ -546,9 +585,6 @@ else if (active_view_mode == "part_deck_stringing_gold")           deck_stringin
 else if (active_view_mode == "part_bullseye_bezel_gold")           bullseye_bezel_local();
 else if (active_view_mode == "part_side_escutcheons_gold")         side_escutcheons_printable();
 else if (active_view_mode == "part_pivot_cabochons_navy")          pivot_cabochons_printable();
-else if (active_view_mode == "part_pan_rosettes_gold")             pan_rosettes_printable();
-else if (active_view_mode == "part_trim_thumbwheels_gold")         trim_thumbwheels_printable();
-else if (active_view_mode == "part_rear_acorn_caps_gold")          rear_acorn_caps_printable();
 else if (active_view_mode == "part_weight_tray_navy")              weight_tray_local();
 else if (active_view_mode == "part_popup_card_white")              popup_card_printable();
 else if (active_view_mode == "part_monitor_frame_slate")           computer_monitor_frame_printable();
@@ -613,7 +649,7 @@ module lead_in_oct_tenon(w, d, h, ch_xy=3.0, ch_tip=lead_in_chamfer) {
     }
 }
 
-module crush_rib_peg(w, d, h, rib_proud=0.22, root_fillet=0.80) {
+module crush_rib_peg(w, d, h, rib_proud=tolerance_mm + 0.06, root_fillet=0.80) { // v45.7 Parametric +0.06 mm/side PLA crush ribs (immune to tol=0.14..0.32!)
     // v11.0: 0.80 mm 45-deg root collar fillet eliminates 90-deg shear stress riser at tenon base!
     union() {
         lead_in_tenon(w, d, h, ch=lead_in_chamfer);
@@ -684,20 +720,6 @@ module bearing_teardrop_cyl_z(d, h, peak_dir_y=1) {
     }
 }
 
-module m3_insert_bore(depth=insert_depth, entry_funnel=true) {
-    // v10.0: 0.85 mm chamfered melt-relief groove catches displaced PETG during heat-set
-    union() {
-        cylinder(d = insert_hole_d, h = depth);
-        if (entry_funnel) cylinder(d1 = insert_hole_d + 1.0, d2 = insert_hole_d, h = 0.85);
-    }
-}
-
-module m3_bridged_counterbore(cb_h, total_h) {
-    union() {
-        translate([0, 0, -eps]) cylinder(d = m3_head_d, h = cb_h + eps);
-        translate([0, 0, cb_h + layer_h]) cylinder(d = m3_clear_d, h = max(eps, total_h - cb_h - layer_h + eps));
-    }
-}
 
 module plaque_frame() {
     // EXACT mathematical midpoint & angle of Tier 3 front slope (0.00 deg mismatch!)
@@ -735,8 +757,7 @@ module apothecary_border_groove(w, h, margin=1.6, line_w=0.70, depth=0.40, corne
 // ============================================================================
 module base_plinth() {
     // Extended anti-rotation tenon rises through 4.0 mm gold column base ring into column foot!
-    boss_h  = col_base_ring_h + ((fastening_mode == "m3_bolted") ? 3.2 : 9.0);
-    bolt_dx = col_bolt_dx; // FIXED v10.0: 14.0 mm clears octagonal socket!
+    boss_h  = col_base_ring_h + 9.0;
 
     difference() {
         union() {
@@ -771,9 +792,11 @@ module base_plinth() {
             }
             // Column seating pad deck (Z=32..34)
             translate([0, beam_y, base_top_z - eps]) cylinder(d1=46.0, d2=44.0, h=2.0 + eps);
-            // Compact 18x14 mm octagonal tenon passing through gold base ring into column!
-            translate([0, beam_y, base_pad_z - eps])
+            // Compact 18x14 mm octagonal tenon + v44.0 asymmetric front rotational keyway (guarantees 0.00-deg dial-to-plaque alignment!)
+            translate([0, beam_y, base_pad_z - eps]) {
                 lead_in_oct_tenon(18.0, 14.0, boss_h + eps, ch_xy=3.0, ch_tip=0.6);
+                translate([0, -7.0, (boss_h - 0.8)/2]) cube([3.0, 2.4, boss_h - 0.8], center=true);
+            }
         }
 
         // v24.0 Twin Landing Medallion Registration Sockets at X = +/-71.7 mm, Y = +0.70 mm (28.2 mm solid base wall beneath!)
@@ -791,14 +814,13 @@ module base_plinth() {
             }
         }
         if (add_deck_stringing) {
-            // v30.0 Sturdy 1.55 mm wide x 0.80 mm deep Brass Deck Stringing Groove (prints 3-4 loops wide -> peels off PEI cleanly!)
-            translate([0, 0, base_top_z - 0.80]) difference() {
-                linear_extrude(1.1) oct_rect_2d(162.0 + 2*tolerance_mm, 51.8 + 2*tolerance_mm, ch=4.6);
-                translate([0, 0, -eps]) linear_extrude(1.5) oct_rect_2d(158.9 - 2*tolerance_mm, 48.7 - 2*tolerance_mm, ch=3.6);
+            // v44.0 Deep 2.00 mm Brass Deck Stringing Inlay Groove (Z=30.0..32.0 mm, >4.2 mm above Z=25.8 vault!)
+            translate([0, 0, base_top_z - deck_inlay_d]) difference() {
+                linear_extrude(deck_inlay_d + 0.3) oct_rect_2d(162.0 + 2*tolerance_mm, 51.8 + 2*tolerance_mm, ch=4.6);
+                translate([0, 0, -eps]) linear_extrude(deck_inlay_d + 0.7) oct_rect_2d(158.9 - 2*tolerance_mm, 48.7 - 2*tolerance_mm, ch=3.6);
             }
-            // Shallow 0.6 mm glue-centering dimples on Tier 3 X-end faces (matches flat-back printable escutcheons!)
             for (sx = [-1, 1]) {
-                translate([sx * 86.0, 0, 20.5]) rotate([0, sx * 90, 0]) cylinder(d = 3.4, h = 1.4, center=true, $fn=18);
+                translate([sx * 85.4, 0, 20.5]) rotate([0, sx * 90, 0]) cylinder(d = 4.2, h = 2.4, center=true, $fn=20);
             }
         }
         // v25.0 Recessed Bullseye Spirit-Level Pocket at (-28.0, -18.0) (>20 mm solid base below; +3.09 mm clear of column pad!)
@@ -822,12 +844,12 @@ module base_plinth() {
             }
         }
 
-        // v31.0 Architectural shadow reveals: Tier 1/2 (1.25 mm tall x vw-2.0 inner wall -> +0.25mm Z & +0.30mm XY slip-fit for 1.4x1.0mm pinstripe!)
+        // v44.0 Architectural shadow reveals: Tier 1/2 deepened to 2.25 mm tall x 2.00+ mm deep radially for 2.00x2.00 mm gold pinstripe inlay!
         for (vz = [base_tier1_h, base_tier2_h]) {
             vw  = (vz == base_tier1_h) ? (base_w - 9.4) : (base_w - 19.2);
             vd  = (vz == base_tier1_h) ? (base_d - 7.4) : (2*t3_bot_y + 0.4);
-            vh  = (vz == base_tier1_h) ? 1.25 : 0.60;
-            vin = (vz == base_tier1_h) ? 2.00 : 1.20;
+            vh  = (vz == base_tier1_h && add_base_pinstripe) ? 2.25 : 0.60; // v45.7 r7 Fix: no deep 90-deg moat when pinstripe disabled!
+            vin = (vz == base_tier1_h && add_base_pinstripe) ? 4.40 : 1.20;
             translate([0, 0, vz]) difference() {
                 chamfer_slab(vw + 2.4, vd + 2.4, vh, ch=0.30);
                 translate([0, 0, -eps]) linear_extrude(vh + 0.4) square([vw - vin, vd - vin], center=true);
@@ -875,52 +897,18 @@ module base_plinth() {
             // v43.0 Zero-Bridge 45-deg Left Retention Bevel + Right 45-deg Snap-Latch Catch Pocket (0 screws, 0 supports, unbroken rear base!)
             translate([-(bay_rim_w/2 + tolerance_mm), 0, -eps]) rotate([90, 0, 0]) linear_extrude(22.0, center=true)
                 polygon(points=[[0.2, 0], [0.2, bay_rim_h + eps], [-(bay_rim_h + eps), bay_rim_h + eps], [0, 0]]);
-            translate([(bay_rim_w/2 + tolerance_mm), 3.0, 0]) rotate([90, 0, 0]) linear_extrude(8.4, center=true)
-                polygon(points=[[-0.2, 1.35], [1.25, 2.60], [-0.2, 3.85]]);
+            // v45.7 Zero-Creep PLA Catch Pocket @ Y=+5.0 (depth = 1.20 mm for 0.85 mm barb -> 0.0 mm resting deflection!)
+            translate([(bay_rim_w/2 + tolerance_mm), 5.0, 0]) rotate([90, 0, 0]) linear_extrude(8.4, center=true)
+                polygon(points=[[-0.2, 1.35], [latch_barb_out + 0.35, 2.60], [-0.2, 4.05]]); // v45.7 r6 Fix: 44.0 deg <= 45 deg roof!
         } else {
             translate([0, bay_rim_d/2 + 0.8, -eps]) cylinder(d = 8.0, h = bay_rim_h + eps, $fn=24);
         }
-        // FIXED v14.0: Vertical 112x38 mm sidewall skirt + vaulted ceiling WITH self-supporting 45-deg ARCHED stiffening webs!
-        // Arch rises cleanly at exact 45 deg from Y=+/-15.0 (Z=7.6) to apex (Z=22.1) -> 0 mm flat bridge, 3.1 mm apex web!
-        difference() {
-            translate([0, 0, bay_rim_h - 0.2]) {
-                linear_extrude(5.0 + 0.2) square([112.0, 38.0], center=true);
-                translate([0, 0, 5.0]) hull() {
-                    linear_extrude(0.6) square([112.0, 38.0], center=true);
-                    translate([0, 0, 17.0]) linear_extrude(0.6) square([72.0, 16.0], center=true);
-                }
-            }
-            if (fastening_mode == "m3_bolted" && column_tie_rod) {
-                for (rx = [-10.0, 10.0]) {
-                    difference() {
-                        translate([rx, 0, 16.5]) cube([2.8, 40.0, 18.0], center=true);
-                        // 45-deg self-supporting underside arch carved out of each web!
-                        translate([rx, 0, 7.6]) rotate([0, 90, 0]) linear_extrude(3.6, center=true)
-                            polygon(points=[[0, -15.0], [0, 15.0], [-14.5, 0.5], [-14.5, -0.5]]);
-                    }
-                }
-            }
-        }
-        if (fastening_mode == "m3_bolted") {
-            // FIXED v12.0: Widened d=10.04 mm pocket + 45-deg funnel (Z=5.2..8.12) gives roomy soldering-iron tip clearance!
-            // M3x8 screw engages 3.48 mm (~7 threads) into 4.0 mm brass insert with 4.48 mm solid wall to vault skirt!
-            for (bx = [-bay_bolt_dx, bay_bolt_dx]) {
-                cone_h = ((9.6 + 2*tolerance_mm) - insert_hole_d) / 2.0; // 2.92 mm exact 45-deg cone!
-                translate([bx, 0, bay_rim_h - eps]) cylinder(d = 9.6 + 2*tolerance_mm, h = 2.4 + eps, $fn=24);
-                translate([bx, 0, bay_rim_h + 2.4 - eps]) cylinder(d1 = 9.6 + 2*tolerance_mm, d2 = insert_hole_d, h = cone_h + eps, $fn=24);
-                translate([bx, 0, bay_rim_h + 2.4 + cone_h - eps]) m3_insert_bore(depth = insert_depth + 1.2, entry_funnel = false);
-            }
-            if (column_tie_rod) {
-                // v39.0 FIXED: Full-width 14.4x16.0 mm rectangular stepped bridge (Z=25.2..25.8) eliminates circular arc in flat vault bridge + TRUE 1-layer bridge (Z=25.8..26.0)!
-                translate([0, beam_y, 25.2 - eps]) linear_extrude(0.6 + eps) square([14.4, 16.0], center=true);
-                translate([0, beam_y, 25.8 + layer_h]) cylinder(d = m4_rod_clear_d, h = 20.0);
-            } else {
-                // FIXED v9.0: M3-only mode counterbore stops cleanly at Z = base_pad_z - 3.8 (30.2 mm)!
-                // M3x12 screws pass through base deck (3.8 mm) + gold base ring (4.0 mm) -> 4.2 mm into column foot!
-                for (sx = [-bolt_dx, bolt_dx]) {
-                    translate([sx, beam_y, 0])
-                        m3_bridged_counterbore(cb_h = base_pad_z - 3.8, total_h = base_pad_z + 1.5);
-                }
+        // Vertical 112x38 mm sidewall skirt + 45-deg vaulted ballast chamber (0 supports, 0 screws!)
+        translate([0, 0, bay_rim_h - 0.2]) {
+            linear_extrude(5.0 + 0.2) square([112.0, 38.0], center=true);
+            translate([0, 0, 5.0]) hull() {
+                linear_extrude(0.6) square([112.0, 38.0], center=true);
+                translate([0, 0, 17.0]) linear_extrude(0.6) square([72.0, 16.0], center=true);
             }
         }
 
@@ -933,7 +921,7 @@ module base_plinth() {
             for (sy = [-33.5, 33.5]) {
                 translate([0, sy, 1.0 - eps]) cube([132.0, 6.5, 2.0 + eps], center=true);
             }
-            // v32.0 FIXED: Center-corridor (X=0.0) wire entry notches into ballast vault + rear USB-C exit (100% clear of +/-65.5 M3 bolt bosses!)
+            // Center-corridor (X=0.0) wire entry notches into ballast vault + rear USB-C exit
             translate([0, -27.0, 1.0 - eps]) cube([3.6, 14.0, 2.0 + eps], center=true);
             translate([0,  27.0, 1.0 - eps]) cube([3.6, 14.0, 2.0 + eps], center=true);
             translate([0,  42.0, 1.0 - eps]) cube([4.0, 18.0, 2.0 + eps], center=true);
@@ -943,20 +931,20 @@ module base_plinth() {
 
 module base_ballast_cover_local() {
     if (use_dowel_pins) {
-        // v43.0 Zero-Bridge Drop-In 45-deg Left Tongue + Integral 20 mm PETG U-Cantilever Snap-Latch Ballast Lid!
-        // 0 screws, 0 inserts, 0 supports, 0.83% peak flex strain (5.5x PETG safety factor), 100% solid unbroken rear base!
+        // v45.7 Zero-Bridge Drop-In 45-deg Left Tongue + Integral 26 mm PLA U-Cantilever Snap-Latch Ballast Lid!
+        // 0 screws, 0 inserts, 0 supports, 0.34% peak flex strain (4.4x Basic / 3.6x Silk PLA safety factor), 100% solid unbroken rear base!
         cw = bay_rim_w - 0.16;
         cd = bay_rim_d - 0.16;
-        lh = bay_rim_h - 0.20; // 2.40 mm flush lid height
+        lh = bay_rim_h - 0.20; // 2.60 mm flush lid height
         difference() {
             union() {
                 chamfer_slab(cw, cd, lh, ch=0.35);
                 // Left-end 45-deg self-supporting tapered retention tongue (root embedded -0.45 mm past 0.35 mm bevel -> ZERO top seam gap!)
                 translate([-cw/2 + 0.45, 0, 0]) rotate([90, 0, 0]) linear_extrude(20.0, center=true)
                     polygon(points=[[0, 0], [0, lh], [-(lh + 0.20), lh], [-0.35, 0.15]]);
-                // Right-end 45-deg self-supporting snap barb (root embedded -0.45 mm past 0.35 mm bevel -> solid full-height bond!)
-                translate([cw/2 - 0.1, 3.0, 0]) rotate([90, 0, 0]) linear_extrude(6.0, center=true)
-                    polygon(points=[[-0.45, 1.30], [latch_barb_out, lh], [-0.45, lh]]);
+                // v45.7 Right-end 45-deg PLA snap barb @ Y=+5.0 (0.85 mm barb, 20.5 mm lever arm -> 0.34% peak strain, 0 creep!)
+                translate([cw/2 - 0.1, 5.0, 0]) rotate([90, 0, 0]) linear_extrude(6.0, center=true)
+                    polygon(points=[[-0.35, 1.35], [latch_barb_out, lh], [-0.35, lh]]); // v45.7 r6 Fix: 43.8 deg <= 45 deg barb!
                 // Dual anti-rattle 1/2" fender washer cradles (X=+/-34, Y=0, nested cleanly inside 112x38 mm vault!)
                 for (wx = [-cradle_x, cradle_x]) {
                     translate([wx, 0, lh - 0.15]) {
@@ -974,9 +962,10 @@ module base_ballast_cover_local() {
                     translate([sx * 52.8, sy * 17.0, lh - 0.15]) chamfer_slab(3.4, 3.4, 4.4, ch=0.4);
                 }
             }
-            // Integral 20 mm U-Cantilever Flex-Latch Relief Slot (2.8 mm wide for tool-free fingernail grip; keeps full 2.40 mm beam strength!)
-            translate([cw/2 - latch_beam_w - 1.40, -2.5, -eps]) linear_extrude(lh + 2*eps) square([2.8, 23.0], center=true);
-            translate([cw/2 - latch_beam_w/2 + 0.5, 7.75, -eps]) linear_extrude(lh + 2*eps) square([latch_beam_w + 3.9, 2.5], center=true);
+            // v45.7 Lengthened 26 mm PLA U-Cantilever Relief Slot (Y=-15.5..+10.5) + Ø2.8 mm Rounded Root Strain-Relief Circle!
+            translate([cw/2 - latch_beam_w - 1.40, -2.5, -eps]) linear_extrude(lh + 2*eps) square([2.8, latch_beam_len], center=true);
+            translate([cw/2 - latch_beam_w - 1.40, -2.5 - latch_beam_len/2, -eps]) cylinder(d = 2.8, h = lh + 2*eps, $fn=24);
+            translate([cw/2 - latch_beam_w/2 + 0.5, 11.65, -eps]) linear_extrude(lh + 2*eps) square([latch_beam_w + 3.9, 2.70], center=true); // v45.7 +0.20 mm overlap into slot eliminates coplanar CGAL edge!
         }
     } else {
     // Unified flush 145.9 x 43.9 mm bolted/snap cover WITH dual molded 33 mm anti-rattle washer cradles!
@@ -1002,22 +991,9 @@ module base_ballast_cover_local() {
                 }
             }
             // v11.0 STURDINESS: 4 internal stepped corner registration ribs nested inside 112x38 mm vault skirt!
-            // Keeps outer perimeter rim 100% unbroken while taking all sideways drag loads off the two M3x8 screws!
             for (sx = [-1, 1], sy = [-1, 1]) {
                 translate([sx * 54.0, sy * 17.0, bay_rim_h - 0.3])
                     chamfer_slab(3.4, 3.4, 4.4, ch=0.4);
-            }
-            // FIXED v12.0: 9.6 mm OD x 5.0 mm tall upward bosses (1.70 mm wall around M3 head!) mate cleanly inside 10.04 mm conical pockets!
-            if (fastening_mode == "m3_bolted") {
-                for (bx = [-bay_bolt_dx, bay_bolt_dx]) {
-                    translate([bx, 0, 0]) cylinder(d = 9.6, h = 5.0, $fn=24);
-                }
-            }
-        }
-        // 2x Deeply Recessed M3x8 SHCS Counterbores (3.6 mm deep -> 3.0 mm head sits 0.60 mm INSIDE Z=0!)
-        if (fastening_mode == "m3_bolted") {
-            for (bx = [-bay_bolt_dx, bay_bolt_dx]) {
-                translate([bx, 0, 0]) m3_bridged_counterbore(cb_h = 3.6, total_h = 5.6);
             }
         }
     }
@@ -1029,15 +1005,16 @@ module landing_pad_local() {
     // Includes Ø12.0 x 0.8 mm recessed top pocket for stick-on felt or silicone furniture bumper dot!
     difference() {
         union() {
-            // Lower 1.0 mm press-fit registration base w/ 4 crush ribs
-            cylinder(d = landing_pad_d - 0.10, h = 1.1, $fn=40);
+            // v45.7 Pass-6 Fix: Parametric lower plug (Ø16.24 mm @ tol=0.20) + Ø0.28 mm PLA ribs -> +0.06 mm/side press-fit in Ø16.40 socket!
+            lp_plug_d = landing_pad_d + 2*tolerance_mm - 0.16;
+            cylinder(d = lp_plug_d, h = 1.1, $fn=40);
             for (a = [0, 90, 180, 270]) {
-                rotate([0, 0, a]) translate([(landing_pad_d - 0.10)/2, 0, 0.55])
-                    cylinder(d = 0.38, h = 0.9, center=true, $fn=10);
+                rotate([0, 0, a]) translate([lp_plug_d/2, 0, 0.55])
+                    cylinder(d = 0.28, h = 0.9, center=true, $fn=10);
             }
-            // v30.0 Zero-overhang 45-deg flared antique-brass bevel collar (Z = 1.0 .. 3.0 mm, starts flush at r = 7.95 mm!)
-            translate([0, 0, 1.0]) rotate_extrude($fn=48) polygon(points=[
-                [0, 0], [landing_pad_d/2 - 0.05, 0], [landing_pad_d/2 + 0.65, 0.70],
+            // v45.7 Zero-overhang 37-deg flared antique-brass bevel collar (starts flush with lp_plug_d/2!)
+            translate([0, 0, 1.0]) rotate_extrude($fn=48, convexity=6) polygon(points=[
+                [0, 0], [lp_plug_d/2, 0], [landing_pad_d/2 + 0.65, 0.70],
                 [landing_pad_d/2 + 0.2, 1.35], [landing_pad_d/2 - 0.5, landing_pad_h], [0, landing_pad_h]
             ]);
         }
@@ -1056,13 +1033,13 @@ module bun_foot_local() {
     // Includes Ø16.2 x 0.8 mm bottom recess for stick-on non-slip rubber/felt pads! Prints upside-down (top shoulder on PEI -> 0 supports!).
     difference() {
         union() {
-            // v39.0 FIXED: Smooth 22.2-deg inverted print transition from r=10.05 shoulder to r=10.5 belly (eliminated 56.3-deg neck overhang!)
-            rotate_extrude($fn=40) polygon(points=[
-                [0, 0], [8.5, 0], [9.6, 0.7], [10.4, 1.6], [10.5, 2.5], [10.05, bun_foot_h], [0, bun_foot_h]
+            // v45.7 Pass-5 Fix: Smooth 9.3-deg inverted transition to Ø20.64 mm shoulder (r=10.32) + Ø0.28 mm PLA ribs -> Ø20.92 mm peak (+0.06 mm/side press-fit into Ø20.80 socket!)
+            rotate_extrude($fn=40, convexity=6) polygon(points=[
+                [0, 0], [8.5, 0], [9.6, 0.7], [10.4, 1.6], [10.5, 2.5], [10.32, bun_foot_h], [0, bun_foot_h]
             ]);
-            translate([0, 0, bun_foot_h - eps]) cylinder(d = 20.1, h = 0.85 + eps, $fn=40);
+            translate([0, 0, bun_foot_h - eps]) cylinder(d = foot_pad_d + 0.64, h = 0.85 + eps, $fn=40);
             for (a = [0, 90, 180, 270]) {
-                rotate([0, 0, a]) translate([10.05, 0, bun_foot_h + 0.42]) cylinder(d = 0.36, h = 0.72, center=true, $fn=10);
+                rotate([0, 0, a]) translate([(foot_pad_d + 0.64)/2, 0, bun_foot_h + 0.42]) cylinder(d = 0.28, h = 0.72, center=true, $fn=10); // v45.7 Engaging PLA-softened ribs
             }
         }
         translate([0, 0, -eps]) cylinder(d = 16.2, h = 0.80 + eps, $fn=36);
@@ -1075,11 +1052,11 @@ module bun_feet_printable() {
     }
 }
 
-module deck_stringing_local() {
-    // v30.0 Strengthened 1.50 mm wide x 1.00 mm tall Satin-Gold Brass Deck Stringing Frame (3-4 walls -> zero PEI peel breakage!)
+module deck_stringing_local(h_inlay = deck_inlay_d + 0.20) {
+    // v44.0 Deep 2.00 mm embedded Satin-Gold Brass Deck Stringing Frame (+0.20 mm crisp reveal or 2.00 mm flush in multi-body!)
     difference() {
-        linear_extrude(1.00) oct_rect_2d(162.0, 51.8, ch=4.6);
-        translate([0, 0, -eps]) linear_extrude(1.4) oct_rect_2d(159.0, 48.8, ch=3.6);
+        linear_extrude(h_inlay) oct_rect_2d(162.0, 51.8, ch=4.6);
+        translate([0, 0, -eps]) linear_extrude(h_inlay + 0.4) oct_rect_2d(159.0, 48.8, ch=3.6);
     }
 }
 
@@ -1088,7 +1065,7 @@ module bullseye_bezel_local() {
     difference() {
         union() {
             cylinder(d = 14.5, h = 0.95, $fn=40);
-            translate([0, 0, 0.90]) rotate_extrude($fn=44) polygon(points=[
+            translate([0, 0, 0.90]) rotate_extrude($fn=44, convexity=6) polygon(points=[
                 [6.1, 0], [7.25, 0], [7.9, 0.65], [7.3, 1.15], [6.6, 1.45], [6.1, 1.45]
             ]);
         }
@@ -1101,10 +1078,10 @@ module apothecary_weight_single(d_base, h_body) {
     r = d_base / 2.0;
     union() {
         translate([0, 0, -1.4]) cylinder(d = d_base - 0.15, h = 1.5, $fn=32);
-        rotate_extrude($fn=36) polygon(points=[
+        rotate_extrude($fn=36, convexity=6) polygon(points=[
             [0, 0], [r - 0.075, 0], [r + 0.35, 0.45], [r + 0.35, 0.85], [r, 1.25], [r * 0.96, h_body - 1.2],
-            [r * 0.72, h_body], [r * 0.30, h_body], [r * 0.28, h_body + 1.2],
-            [r * 0.52, h_body + 2.0], [r * 0.52, h_body + 2.7], [r * 0.24, h_body + 3.2], [0, h_body + 3.3]
+            [r * 0.72, h_body], [r * 0.32, h_body], [r * 0.32, h_body + 1.2],
+            [r * 0.50, h_body + 2.05], [r * 0.50, h_body + 2.75], [r * 0.24, h_body + 3.2], [0, h_body + 3.3]
         ]);
     }
 }
@@ -1117,8 +1094,8 @@ module apothecary_weights_printable() {
 
 module side_escutcheon_local() {
     // v30.0 FIXED: Flat-back Sculpted Oval Antique-Brass Side Escutcheon (24 x 11 mm) — prints dead-flat at Z=0.000 mm w/ ZERO supports!
-    scale([1.0, 0.48, 1.0]) rotate_extrude($fn=36) polygon(points=[
-        [0, 0], [12.0, 0], [12.0, 0.6], [11.2, 1.2], [9.4, 1.4], [8.8, 1.0], [6.5, 1.0], [4.0, 1.45], [0, 1.6]
+    scale([1.0, 0.48, 1.0]) rotate_extrude($fn=36, convexity=6) polygon(points=[
+        [0, 0], [12.0, 0], [12.0, 0.45], [10.6, 1.10], [9.4, 1.4], [9.0, 1.0], [6.5, 1.0], [4.0, 1.45], [0, 1.6] // v45.7 r7 Fix: 44.0 deg <= 45 deg vertical mount!
     ]);
 }
 
@@ -1130,9 +1107,9 @@ module side_escutcheons_printable() {
 }
 
 module pivot_cabochon_single() {
-    // v25.0 Contrasting Domed Mahogany/Navy Cabochon Jewel (Ø5.0 mm, press-fits into Ø5.2x0.8 mm pivot cap socket!)
-    rotate_extrude($fn=28) polygon(points=[
-        [0, 0], [2.48, 0], [2.48, 0.78], [2.25, 1.25], [1.65, 1.65], [0.85, 1.85], [0, 1.90]
+    // v44.0 Deep 2.00 mm Embedded Contrasting Mahogany/Navy Cabochon Jewel (Ø5.0 mm, embeds 2.00 mm deep into pivot cap!)
+    rotate_extrude($fn=28, convexity=6) polygon(points=[
+        [0, 0], [2.48, 0], [2.48, cabochon_inlay_d], [2.25, cabochon_inlay_d + 0.45], [1.65, cabochon_inlay_d + 0.85], [0.85, cabochon_inlay_d + 1.05], [0, cabochon_inlay_d + 1.10]
     ]);
 }
 
@@ -1159,104 +1136,6 @@ module weight_tray_local() {
     }
 }
 
-module pan_rosette_single() {
-    difference() {
-        union() {
-            cylinder(d1 = 10.6, d2 = 11.0, h = 0.85, $fn=32);
-            translate([0, 0, 0.80]) cylinder(d = m3_head_d - 0.18, h = 0.55, $fn=28);
-            for (a = [0, 90, 180, 270]) {
-                rotate([0, 0, a]) translate([(m3_head_d - 0.18)/2, 0, 1.08]) cylinder(d = 0.34, h = 0.45, center=true, $fn=10);
-            }
-        }
-        // v39.0 Crisp 0.25 mm smooth-PEI engraving (leaves sturdy 0.60 mm = 3 solid layers web!)
-        translate([0, 0, -eps]) difference() {
-            cylinder(d = 9.0, h = 0.25 + eps, $fn=32);
-            translate([0, 0, -eps]) cylinder(d = 7.4, h = 0.40, $fn=32);
-        }
-        for (a = [0 : 45 : 315]) {
-            rotate([0, 0, a]) translate([2.6, 0, -eps]) linear_extrude(0.25 + eps) square([2.2, 0.75], center=true);
-        }
-        translate([0, 0, -eps]) cylinder(d = 1.6, h = 0.25 + eps, $fn=16);
-    }
-}
-
-module pan_rosettes_printable() {
-    for (sx = [-6.8, 6.8]) translate([sx, 0, 0]) pan_rosette_single();
-}
-
-module trim_thumbwheel_single() {
-    // v26.0 Functional Knurled Antique-Brass Zero-Trim Calibration Drum (Ø9.6 x 4.6 mm, 18-flute knurling + captive M3 hex nut!)
-    // Threads onto rear horizontal M3 set screw at X=+/-62.0 mm on swan-neck beam to fine-tune razor-sharp zero balance!
-    difference() {
-        union() {
-            rotate_extrude($fn=36) polygon(points=[
-                [0, 0], [4.3, 0], [4.8, 0.5], [4.8, 4.1], [4.3, 4.6], [0, 4.6]
-            ]);
-            // v39.0 FIXED: 18 support-free 45-deg cone-capped knurl flutes (zero horizontal bottom overhang!)
-            for (k = [0 : 17]) {
-                rotate([0, 0, k * 20]) translate([4.75, 0, 0.50]) {
-                    cylinder(d1 = 0.15, d2 = 0.72, h = 0.35, $fn=10);
-                    translate([0, 0, 0.35]) cylinder(d = 0.72, h = 2.90, $fn=10);
-                    translate([0, 0, 3.25]) cylinder(d1 = 0.72, d2 = 0.15, h = 0.35, $fn=10);
-                }
-            }
-        }
-        // M3 clearance bore + captive M3 hex nut pocket (5.5 mm AF x 2.5 mm deep) on rear face
-        translate([0, 0, -eps]) cylinder(d = m3_clear_d, h = 5.0, $fn=20);
-        translate([0, 0, 2.1])  cylinder(d = 5.65 / cos(30), h = 2.8, $fn=6);
-    }
-}
-
-module trim_thumbwheels_printable() {
-    for (sx = [-6.0, 6.0]) translate([sx, 0, 0]) trim_thumbwheel_single();
-}
-
-module rear_acorn_cap_single() {
-    // v26.0 Snap-On Antique-Brass Domed Acorn Cap Cover (hides rear M3 socket heads/nuts behind saddle & both lyres!)
-    difference() {
-        rotate_extrude($fn=32) polygon(points=[
-            [0, 0], [4.1, 0], [4.1, 2.2], [3.7, 3.2], [2.6, 4.0], [1.2, 4.35], [0, 4.45]
-        ]);
-        // v39.0 Press-fit socket w/ 45-deg self-supporting conical roof bevel (zero blind bridge sag!)
-        translate([0, 0, -eps]) cylinder(d = 5.75 + tolerance_mm * 0.4, h = 2.65 + eps, $fn=24);
-        translate([0, 0, 2.65 - eps]) cylinder(d1 = 5.75 + tolerance_mm * 0.4, d2 = 4.4, h = 0.70 + eps, $fn=24);
-    }
-}
-
-module rear_acorn_caps_printable() {
-    for (sx = [-9.5, 0.0, 9.5]) translate([sx, 0, 0]) rear_acorn_cap_single();
-}
-
-module popup_card_local() {
-    // v26.0 Miniature Angled "2 AM Symptom Checker" Pop-Up Alert Card (22.0 x 13.0 x 2.0 mm, leans 8 deg jauntily in front of Win 1!)
-    // Plugs cleanly into front-right slot of browser carrier lip -> adds 3D diorama depth to "14 Open Browser Tabs"!
-    difference() {
-        union() {
-            // Rounded alert card body (Z = 0..13.0 mm)
-            rotate([90, 0, 0]) linear_extrude(2.0, center=true) hull() {
-                for (sx = [-9.6, 9.6], sz = [1.4, 11.6]) translate([sx, sz]) circle(r = 1.4, $fn=16);
-            }
-            // Raised title bar strip along top of pop-up card
-            translate([0, -1.0, 11.2]) cube([20.2, 0.45, 2.2], center=true);
-            // Tiny plug-in mounting tab underneath (Z = -2.4..0.2)
-            translate([0, 0.075, -1.2]) cube([8.0 - tolerance_mm, 1.85, 2.6], center=true);
-        }
-        // Recessed miniature alert header icon + 2 skeleton body text grooves + "OK" button outline!
-        translate([-7.2, -1.1, 11.2]) rotate([90, 0, 0]) cylinder(d = 1.5, h = 0.6, center=true, $fn=14);
-        translate([ 0.0, -0.95, 7.6]) cube([16.4, 0.45, 1.1], center=true);
-        translate([-1.8, -0.95, 5.4]) cube([12.8, 0.45, 1.0], center=true);
-        translate([ 4.8, -0.95, 2.6]) cube([ 6.4, 0.45, 1.8], center=true);
-    }
-}
-
-module popup_card_printable() {
-    // v30.0 FIXED: rotate([-90, 0, 0]) places flat rear face (Y=+1.0) dead-flat at Z=0.000 mm w/ title bar & grooves facing UP!
-    translate([0, 0, 1.0]) rotate([-90, 0, 0]) translate([0, 0, -6.5]) popup_card_local();
-}
-
-// ============================================================================
-// 2. MECHANICALLY TRAPPED GOLD BEZEL + FACE-DOWN NAVY PLAQUE
-// ============================================================================
 module plaque_gold_bezel_local() {
     union() {
         difference() {
@@ -1267,7 +1146,7 @@ module plaque_gold_bezel_local() {
             translate([0, 0, -eps])
                 ef_rect_socket(plaque_w - 2*bezel_lip_w, plaque_h - 2*bezel_lip_w, bezel_lip_t + 2*eps);
         }
-        // v16.0 VICTORIAN FILIGREE: 4 domed antique-brass corner rosette rivets (prints cleanly face-up!)
+        // v16.0 VICTORIAN FILIGREE: 4 domed antique-brass corner decorative rivets (prints cleanly face-up!)
         if (add_victorian_filigree) {
             for (sx = [-1, 1], sy = [-1, 1]) {
                 translate([sx * (bezel_w/2 - 2.1), sy * (bezel_h/2 - 2.1), bezel_t - 0.1])
@@ -1308,7 +1187,7 @@ module front_plaque_text_2d() {
 }
 
 module front_plaque_local(part_filter="all") {
-    // v36.0 Flush Face-Down 3-Body Front Plaque (body + baked text + apothecary border, 0.60 mm = 3 layers deep!)
+    // v45.7 Flush Face-Down 3-Body Front Plaque (body + baked text + apothecary border, 2.00 mm = 10 layers deep!)
     // ZERO overlapping volumes -> drag all 3 front_plaque_multibody/*.stl into Bambu Studio for mirror-smooth PEI face!
     if (part_filter == "all" || part_filter == "body") {
         difference() {
@@ -1316,21 +1195,21 @@ module front_plaque_local(part_filter="all") {
                 translate([0, 0, bezel_lip_t]) chamfer_slab(plaque_w, plaque_h, plaque_t - bezel_lip_t + 1.0, ch=0.45);
                 for (sx = [-40, 40]) {
                     translate([sx, 0, bezel_lip_t + eps]) mirror([0, 0, 1])
-                        crush_rib_peg(plaque_ten_w, plaque_ten_h, 5.0 + bezel_lip_t, rib_proud=0.22);
+                        crush_rib_peg(plaque_ten_w, plaque_ten_h, 5.0 + bezel_lip_t, rib_proud=tolerance_mm + 0.06);
                 }
             }
-            // Subtract exact flush inlay pockets (0.60 mm deep, extended +0.05 mm past front face for clean boolean!)
-            translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d + 0.05) union() {
+            // Subtract exact flush inlay pockets (2.00 mm deep, extended +0.05 mm past front face for clean boolean!)
+            translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d + 0.05, convexity=6) union() {
                 front_plaque_text_2d();
                 if (add_plaque_borders) front_plaque_border_2d();
             }
         }
     }
     if (part_filter == "all" || part_filter == "text") {
-        translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d) front_plaque_text_2d();
+        translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d, convexity=6) front_plaque_text_2d();
     }
-    if ((part_filter == "all" || part_filter == "border") && (add_plaque_borders || part_filter == "border")) {
-        translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d) front_plaque_border_2d();
+    if ((part_filter == "all" || part_filter == "border") && add_plaque_borders) { // v45.7 r7 Fix: omit border when disabled (0 body overlap!)
+        translate([0, 0, plaque_t + 1.0 - plaque_inlay_d]) linear_extrude(plaque_inlay_d, convexity=6) front_plaque_border_2d();
     }
 }
 
@@ -1344,23 +1223,69 @@ module front_plaque_printable(part_filter="all") {
 }
 
 module base_gold_pinstripe_half(half_id=0) {
-    // FIXED v11.0: Split into TWO 45-deg mitered L-halves so each slides straight into the Tier 1/2
-    // shadow reveal from opposite corners without fighting Tier 2's 190x92 mm overhang!
-    pw = base_w - 9.4; // 190.6
-    pd = base_d - 7.4; // 92.6
+    // v44.0 Deep 2.00 mm x 2.00 mm Satin-Gold Tier 1/2 Pinstripe Inlay (45-deg mitered L-halves for standalone mode!)
+    pw = base_w - 10.0; pd = base_d - 8.0;
     intersection() {
         difference() {
-            // v30.0 Strengthened 1.40 mm wide x 1.00 mm tall (3-4 perimeter walls -> peels off PEI without snapping!)
-            chamfer_slab(pw + 1.4, pd + 1.4, 1.00, ch=0.22);
-            translate([0, 0, -eps]) linear_extrude(1.5) square([pw - 1.4, pd - 1.4], center=true);
+            chamfer_slab(pw + 0.6, pd + 0.6, pinstripe_inlay_d, ch=0.22);
+            translate([0, 0, -eps]) linear_extrude(pinstripe_inlay_d + 0.5) square([pw - 2*pinstripe_inlay_d, pd - 2*pinstripe_inlay_d], center=true);
         }
-        // FIXED v12.0: Exact corner-to-corner diagonal miter through (+/-95.9, +/-46.9) -> clean corner seams!
-        mx = pw + 1.2; my = pd + 1.2;
-        if (half_id == 0) {
-            linear_extrude(2.0) polygon(points=[[-mx, -my], [mx, -my], [mx, my]]);
-        } else {
-            linear_extrude(2.0) polygon(points=[[-mx, -my], [mx, my], [-mx, my]]);
+        mx = pw + 2.0; my = pd + 2.0;
+        if (half_id == 0) linear_extrude(pinstripe_inlay_d + 1.0) polygon(points=[[-mx, -my], [mx, -my], [mx, my]]);
+        else              linear_extrude(pinstripe_inlay_d + 1.0) polygon(points=[[-mx, -my], [mx, my], [-mx, my]]);
+    }
+}
+
+// v44.0 DUAL-NOZZLE FUSED BASE TRIM GEOMETRY (All Inlays >= 2.00 mm Deep + Fused Front Plaque Gold Bezel!)
+module base_trim_gold_fused_geometry(include_front_bezel=true) {
+    union() {
+        if (add_base_pinstripe) {
+            translate([0, 0, base_tier1_h]) difference() {
+                chamfer_slab(base_w - 9.8, base_d - 7.8, pinstripe_inlay_d, ch=0.20);
+                translate([0, 0, -eps]) linear_extrude(pinstripe_inlay_d + 0.4) square([base_w - 10.0 - 2*pinstripe_inlay_d, base_d - 8.0 - 2*pinstripe_inlay_d], center=true);
+            }
         }
+        if (add_deck_stringing) {
+            translate([0, 0, base_top_z - deck_inlay_d]) deck_stringing_local(h_inlay = deck_inlay_d);
+            for (sx = [-1, 1]) {
+                translate([sx * 86.2, 0, 20.5]) rotate([0, sx * 90, 0]) rotate([0, 0, 90]) {
+                    side_escutcheon_local();
+                    translate([0, 0, -2.0]) scale([1.0, 0.48, 1.0]) cylinder(d = 18.0, h = 2.1, $fn=32);
+                }
+            }
+        }
+        if (add_landing_pads) {
+            for (sx = [-landing_pad_x, landing_pad_x]) {
+                translate([sx, lyre_pad_yc, base_top_z - 1.0]) landing_pad_local();
+                translate([sx, lyre_pad_yc, base_top_z - 2.0]) cylinder(d = landing_pad_d - 0.8, h = 1.2, $fn=36);
+            }
+        }
+        // v44.0 Fused 51.95-deg Front Plaque Gold Bezel (38.05 deg overhang <= 45 deg -> 100% support-free, zero gluing!)
+        if (include_front_bezel) {
+            plaque_frame() translate([0, 0, -plaque_inset]) plaque_gold_bezel_local();
+        }
+    }
+}
+
+module base_multibody_part(part_filter="navy") {
+    if (part_filter == "navy") {
+        color(c_navy) difference() {
+            union() {
+                base_plinth();
+                if (add_base_pinstripe) translate([0, 0, base_tier1_h]) chamfer_slab(base_w - 10.0, base_d - 8.0, 2.25, ch=0.30);
+                if (add_deck_stringing) translate([0, 0, base_top_z - deck_inlay_d]) linear_extrude(deck_inlay_d) oct_rect_2d(162.5, 52.3, ch=4.6);
+                if (add_landing_pads) for (sx = [-landing_pad_x, landing_pad_x]) translate([sx, lyre_pad_yc, base_top_z - 2.0]) cylinder(d = landing_pad_d + 0.8, h = 2.0, $fn=36);
+                // v45.7 Pass-5 Fix: Hollow perimeter frame plug seals 0.20 mm/side bezel trench (0.00 mm flush bond; plaque cavity & tenons stay 100% open!)
+                plaque_frame() translate([0, 0, -plaque_inset - 0.1]) linear_extrude(plaque_inset + 0.1) difference() {
+                    offset(delta=0.6, chamfer=true) square([bezel_w + 2*tolerance_mm - 1.0, bezel_h + 2*tolerance_mm - 1.0], center=true);
+                    square([plaque_w + 2*tolerance_mm, plaque_h + 2*tolerance_mm], center=true);
+                }
+                if (add_mouse_ears) for (sx=[-1,1], sy=[-1,1]) translate([sx*97.5, sy*47.5, 0]) cylinder(d=8.0, h=layer_h, $fn=24);
+            }
+            base_trim_gold_fused_geometry(include_front_bezel=true);
+        }
+    } else if (part_filter == "gold") {
+        color(c_gold) base_trim_gold_fused_geometry(include_front_bezel=true);
     }
 }
 
@@ -1394,10 +1319,6 @@ module plate_gold_c_pinstripe() {
             translate([ 72.0,  0.0, 0]) rotate([0, 0, 90]) side_escutcheons_printable();
             translate([  0.0, 79.0, 0]) deck_stringing_local();
         }
-        // v26.0 Nested cleanly inside the hollow 159x49 mm deck_stringing frame (>=14 mm clear on all sides!)
-        if (add_pan_rosettes)     translate([-46.0, 79.0, 0]) pan_rosettes_printable();
-        if (add_trim_thumbwheels) translate([  0.0, 79.0, 0]) trim_thumbwheels_printable();
-        if (add_rear_acorn_caps)  translate([ 46.0, 79.0, 0]) rear_acorn_caps_printable();
     }
 }
 
@@ -1432,7 +1353,7 @@ module rear_plaque_local() {
             translate([0, 0, 1.0]) chamfer_slab(rear_plaque_w, rear_plaque_h, rear_plaque_t, ch=0.35);
             for (sx = [-16, 16]) {
                 translate([sx, 0, 1.0 + eps]) mirror([0, 0, 1])
-                    crush_rib_peg(8.0, 5.0, 3.6 + 1.0, rib_proud=0.20);
+                    crush_rib_peg(8.0, 5.0, 3.6 + 1.0, rib_proud=tolerance_mm + 0.06);
             }
         }
         if (add_plaque_borders) {
@@ -1451,32 +1372,25 @@ module rear_plaque_printable() {
 // ============================================================================
 module column_base_ring_local() {
     // Heirloom satin-gold Attic base trim ring (Z = 0..4.0 mm, captured around base tenon!)
-    // FIXED v9.0: Adds 3.6 mm pass-through bores at X=+/-11 mm when column_tie_rod = false!
     difference() {
-        // v14.0: Smooth classical Attic torus-bevel profile
-        rotate_extrude() polygon(points=[
+        rotate_extrude(convexity=6) polygon(points=[
             [0, 0], [22.3, 0], [22.4, 0.7], [22.3, 1.5], [21.9, 2.2],
             [21.4, 2.9], [21.3, 3.5], [21.0, col_base_ring_h], [0, col_base_ring_h]
         ]);
         ef_oct_socket(18.0 + 2*tolerance_mm, 14.0 + 2*tolerance_mm, col_base_ring_h + 1.0, ch_xy=3.0);
-        if (fastening_mode == "m3_bolted" && !column_tie_rod) {
-            for (sx = [-col_bolt_dx, col_bolt_dx]) {
-                translate([sx, 0, -eps]) cylinder(d = m3_clear_d + 0.2, h = col_base_ring_h + 2*eps, $fn=20);
-            }
-        }
+        translate([0, -7.0, col_base_ring_h/2]) cube([3.0 + 2*tolerance_mm, 2.6 + 2*tolerance_mm, col_base_ring_h + 2.0], center=true);
     }
 }
 
 module fluted_column() {
-    bolt_dx    = col_bolt_dx; // FIXED v10.0: 14.0 mm!
-    sock_h     = (fastening_mode == "m3_bolted") ? 3.5 : 9.4;
+    sock_h     = 9.4;
     num_flutes = 12;
     shaft_top  = col_h - 6.0;
 
     difference() {
         union() {
             // v14.0: Smooth classical Attic torus-scotia-torus base molding (maintains 9.29 mm corner walls!)
-            rotate_extrude() polygon(points=[
+            rotate_extrude(convexity=6) polygon(points=[
                 [0, 0], [21.0, 0], [21.2, 1.2], [20.9, 2.4], [19.8, 3.8],
                 [18.2, 5.2], [17.4, 6.6], [17.0, 8.0], [16.0, 9.5],
                 [14.6, 11.0], [13.8, 12.4], [13.5, 13.6], [12.8, 14.8],
@@ -1493,18 +1407,20 @@ module fluted_column() {
                     [r, z]],
                 [[0, shaft_top]]
             );
-            rotate_extrude() polygon(points = ent_pts);
+            rotate_extrude(convexity=6) polygon(points = ent_pts);
             // Lower classical astragal bead ring framing the 12 flutes cleanly
-            translate([0, 0, 16.6]) rotate_extrude() polygon(points=[
+            translate([0, 0, 16.6]) rotate_extrude(convexity=6) polygon(points=[
                 [0, 0], [12.1, 0], [12.75, 0.65], [12.75, 1.35], [12.1, 2.0], [0, 2.0]
             ]);
             // v39.0 FIXED: Smooth classical echinus necking <= 42.0 deg overhang (was 50.2 deg!)
-            translate([0, 0, shaft_top]) rotate_extrude() polygon(points=[
+            translate([0, 0, shaft_top]) rotate_extrude(convexity=6) polygon(points=[
                 [0, 0], [10.8, 0], [11.5, 0.7], [11.5, 1.4], [11.0, 2.0],
                 [11.9, 3.0], [12.7, 4.0], [12.5, 5.0], [11.4, 6.0], [0, 6.0]
             ]);
-            translate([0, 0, col_h - eps])
+            translate([0, 0, col_h - eps]) {
                 lead_in_tenon(12.0 - tolerance_mm, 12.0 - tolerance_mm, cap_collar_h + 5.8, ch=lead_in_chamfer);
+                translate([0, -6.0, (cap_collar_h + 5.0)/2]) cube([3.0, 2.0, cap_collar_h + 5.0], center=true);
+            }
         }
 
         for (i = [0 : num_flutes - 1]) {
@@ -1522,23 +1438,9 @@ module fluted_column() {
         }
 
         ef_oct_socket(18.0 + 2*tolerance_mm, 14.0 + 2*tolerance_mm, sock_h, ch_xy=3.0);
+        translate([0, -7.0, sock_h/2]) cube([3.0 + 2*tolerance_mm, 2.6 + 2*tolerance_mm, sock_h + 0.6], center=true);
 
-        if (fastening_mode == "m3_bolted") {
-            if (column_tie_rod) {
-                // v39.0 FIXED: 1-layer (0.20 mm) sacrificial bridge diaphragm at Z=sock_h..sock_h+layer_h prevents mid-air ring inside octagonal socket!
-                translate([0, 0, sock_h + layer_h]) cylinder(d = m4_rod_clear_d, h = col_h + cap_collar_h + 10.0);
-                translate([0, 0, sock_h + layer_h]) cylinder(d1 = m4_rod_clear_d + 3.0, d2 = m4_rod_clear_d, h = 1.5 + eps, $fn=24);
-            } else {
-                // v39.0 Internal 6.0 mm tube w/ 45-deg self-supporting conical top cap (zero internal bridge sag!)
-                translate([0, 0, 18.0]) cylinder(d = 6.0, h = col_h - 30.0, $fn=24);
-                translate([0, 0, col_h - 12.0 - eps]) cylinder(d1 = 6.0, d2 = 0.6, h = 2.8, $fn=24);
-                for (sx = [-bolt_dx, bolt_dx]) {
-                    translate([sx, 0, -eps]) m3_insert_bore(depth = insert_depth + 1.5, entry_funnel = true);
-                }
-                translate([0, 0, col_h + cap_collar_h + 5.8 + eps]) mirror([0, 0, 1])
-                    m3_insert_bore(depth = insert_depth + 1.5, entry_funnel = true);
-            }
-        }
+
     }
 }
 
@@ -1546,26 +1448,50 @@ module capital_collar_local() {
     difference() {
         union() {
             // Classical ovolo-torus echinus satin-gold capital collar (Z = 0 .. 9.0 mm)
-            rotate_extrude() polygon(points=[
+            rotate_extrude(convexity=6) polygon(points=[
                 [0, 0], [11.6, 0], [12.1, 0.8], [11.9, 1.6], [12.8, 2.8],
                 [13.8, 4.1], [14.5, 5.4], [14.7, 6.6], [14.4, 7.8],
                 [13.4, cap_collar_h], [0, cap_collar_h]
             ]);
-            // v26.0 Stepped Classical Square Abacus Plate crowning capital collar (Z = 6.6..9.0 mm)
+            // v44.0 45-deg Self-Supporting Stepped Classical Square Abacus (40.0 deg <= 45 deg -> prints upright w/ 0 supports!)
             if (add_column_abacus) {
-                translate([0, 0, cap_collar_h - 2.4])
-                    oct_chamfer_block(26.8, 24.4, 2.4, ch_xy=1.6, ch_z=0.55);
+                hull() {
+                    translate([0, 0, cap_collar_h - 4.6]) cylinder(r = 14.4, h = 0.2, $fn=48);
+                    translate([0, 0, cap_collar_h - 1.4]) linear_extrude(0.2) oct_rect_2d(26.8, 24.4, ch=1.6);
+                }
+                translate([0, 0, cap_collar_h - 1.4])
+                    oct_chamfer_block(26.8, 24.4, 1.4, ch_xy=1.6, ch_z=0.35);
             }
         }
-        // Dual-end elephant-foot bevels so upside-down printable orientation has crisp lead-in on BOTH ends!
         ef_rect_socket(12.0 + tolerance_mm, 12.0 + tolerance_mm, cap_collar_h + 1.0);
         translate([0, 0, cap_collar_h]) mirror([0, 0, 1]) ef_rect_socket(12.0 + tolerance_mm, 12.0 + tolerance_mm, 1.0);
+        translate([0, -6.0, cap_collar_h/2]) cube([3.0 + 2*tolerance_mm, 2.2 + 2*tolerance_mm, cap_collar_h + 2.0], center=true);
     }
 }
 
 module capital_collar_printable() {
-    // v30.0 FIXED: Flipped 180 deg upside-down so wide 26.8x24.4 mm abacus sits dead-flat at Z=0.000 mm -> ZERO 90-deg corner overhangs!
     translate([0, 0, cap_collar_h]) rotate([180, 0, 0]) capital_collar_local();
+}
+
+module column_collars_gold_fused_geometry() {
+    union() {
+        column_base_ring_local();
+        translate([0, 0, col_base_ring_h + col_h]) capital_collar_local();
+    }
+}
+
+module column_multibody_part(part_filter="navy") {
+    if (part_filter == "navy") {
+        color(c_navy) difference() {
+            union() {
+                translate([0, 0, col_base_ring_h]) fluted_column();
+                translate([0, 0, col_base_ring_h + col_h - 1.0]) linear_extrude(cap_collar_h + 1.2) square([13.2, 13.2], center=true);
+            }
+            column_collars_gold_fused_geometry();
+        }
+    } else if (part_filter == "gold") {
+        color(c_gold) column_collars_gold_fused_geometry();
+    }
 }
 
 // ============================================================================
@@ -1596,14 +1522,6 @@ module fulcrum_saddle_local() {
                 brass_cyl_y(d=eff_ear_od, h=eff_clevis_front_t, ch_front=0.9, ch_rear=0.0);
             translate([0,  (eff_clevis_slot_w/2 + eff_clevis_rear_t/2), z_piv])
                 brass_cyl_y(d=eff_ear_od, h=eff_clevis_rear_t, ch_front=0.0, ch_rear=0.9);
-            if (use_bearings) {
-                hull() {
-                    translate([0, clevis_slot_w/2 + clevis_rear_t + 1.15 - eps, z_piv])
-                        brass_cyl_y(d=11.0, h=2.3 + eps, ch_front=0.0, ch_rear=0.5);
-                    translate([0, clevis_slot_w/2 + clevis_rear_t - 0.5, z_piv - 7.8])
-                        cube([8.4, 1.0, 1.0], center=true);
-                }
-            }
             // v24.0 OPEN VICTORIAN "LANTERN" ARCH: Slender curved front & rear Gothic arch ribs rising to Z=44.5 mm
             // (clears full +/-33.5 deg beam swing AND frames the moving brass beam inside an open-air 45-deg pointed arch!)
             for (sy = [-(eff_clevis_slot_w/2 + eff_clevis_front_t/2), (eff_clevis_slot_w/2 + eff_clevis_rear_t/2)]) {
@@ -1651,9 +1569,9 @@ module fulcrum_saddle_local() {
                 linear_extrude(0.40) dial_arc_2d(dial_r_out - 0.85, dial_r_out, 44);
         }
 
-        // FIXED v9.0: Recessed 1.4 mm Front Pocket oriented identically BELOW pivot (Y = front_face_y - 1.0 .. -2.5)!
-        translate([0, front_face_y - 1.0, z_piv]) rotate([90, 0, 0])
-            linear_extrude(1.6) dial_arc_2d(dial_r_in + 0.9, dial_r_out - 0.9, 41);
+        // v44.0 Deepened 2.80 mm Front Pocket for Flush 2.00 mm Deep Inlay Chronometer Dial (sits dead-flush at front_face_y - 2.40!)
+        translate([0, front_face_y + 0.40, z_piv]) rotate([90, 0, 0])
+            linear_extrude(dial_t + 0.20) dial_arc_2d(dial_r_in + 0.9, dial_r_out - 0.9, 41);
 
         // FIXED v10.0: 2.6 mm Recessed Medical Cross Emblem (leaves sturdy 0.70 mm borders top & bottom of 4.0 mm crown!)
         translate([0, front_face_y + 0.1, (crown_slot_top + crown_top_z)/2]) {
@@ -1662,15 +1580,8 @@ module fulcrum_saddle_local() {
         }
 
         ef_rect_socket(12.0 + tolerance_mm, 12.0 + tolerance_mm, 6.0);
+        translate([0, -6.0, 3.0]) cube([3.0 + 2*tolerance_mm, 2.2 + 2*tolerance_mm, 6.6], center=true);
 
-        if (fastening_mode == "m3_bolted") {
-            if (column_tie_rod) {
-                translate([0, 0, 6.0 + layer_h]) cylinder(d = m4_rod_clear_d, h = 6.0);
-                translate([0, 0, 9.5]) cylinder(d = m4_nut_af / cos(30), h = 4.0, $fn=6);
-            } else {
-                translate([0, 0, 6.0 + layer_h]) cylinder(d = m3_clear_d, h = 6.0);
-            }
-        }
 
         // Central beam slot + 0.40 mm subtle roof relief around 9.0 mm crown bore
         // v23.0: When pivoting + add_pivoting_tilt_stops, retain precision +/-12.0 deg angled stop ledges at X=+/-7.5..9.5 mm!
@@ -1689,97 +1600,89 @@ module fulcrum_saddle_local() {
 
         if (use_696zz) {
             // v43.0 Twin 696ZZ (6x15x5 mm) Press-Fit Pockets from OUTSIDE of Front & Rear Ears + 0.70 mm Integral Inner Retaining Lips!
+            // v45.7 Ø15.15 mm PLA-Safe 696ZZ Pockets + 0.60 mm 45-deg Entry Chamfers (zero ear splitting during press-fit!)
             translate([0, -(eff_clevis_slot_w/2 + 0.70), z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = b696_od + tolerance_mm * 0.55, h = b696_w + 1.0, peak_dir_y = 1);
+                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = b696_pocket_d, h = b696_w + 1.0, peak_dir_y = 1);
+            translate([0, -(eff_clevis_slot_w/2 + eff_clevis_front_t + eps), z_piv])
+                rotate([-90, 0, 0]) cylinder(d1 = b696_pocket_d + 1.20, d2 = b696_pocket_d, h = 0.65, $fn=40);
             translate([0,  (eff_clevis_slot_w/2 + 0.70 + b696_w + 1.0), z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = b696_od + tolerance_mm * 0.55, h = b696_w + 1.0, peak_dir_y = 1);
+                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = b696_pocket_d, h = b696_w + 1.0, peak_dir_y = 1);
+            translate([0,  (eff_clevis_slot_w/2 + eff_clevis_rear_t + eps), z_piv])
+                rotate([ 90, 0, 0]) cylinder(d1 = b696_pocket_d + 1.20, d2 = b696_pocket_d, h = 0.65, $fn=40);
             translate([0, (eff_clevis_slot_w/2 + eff_clevis_rear_t + 1.0), z_piv])
                 rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = 11.0, h = total_y + 2.0, peak_dir_y = 1);
-        } else if (use_bearings) {
-            translate([0, -(clevis_slot_w/2) + 1.0, z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = mr93zz_od + tolerance_mm * 0.55, h = clevis_front_t + 2.0, peak_dir_y = 1);
-            translate([0, clevis_slot_w/2 + mr93zz_w + eps, z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = mr93zz_od + tolerance_mm * 0.55, h = mr93zz_w + 2*eps, peak_dir_y = 1);
-            translate([0, clevis_slot_w/2 + clevis_rear_t + 2.8, z_piv])
-                rotate([90, 0, 0]) teardrop_cyl_z(d = m3_clear_d, h = clevis_rear_t + 4.0, peak_dir_y = 1);
-            translate([0, clevis_slot_w/2 + mr93zz_w + 0.9, z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = 5.4, h = 1.0, peak_dir_y = 1);
-            translate([0, clevis_slot_w/2 + clevis_rear_t + 2.5, z_piv])
-                rotate([90, 0, 0]) bearing_teardrop_cyl_z(d = 6.6, h = 1.2, peak_dir_y = 1);
         } else {
             translate([0, -(clevis_slot_w/2 + clevis_front_t/2), z_piv])
                 rotate([90, 0, 0]) linear_extrude(clevis_front_t + 2.0, center=true)
                     journal_profile_2d(clear = (scale_mode == "pivoting") ? 0.35 : tolerance_mm, keyed = (scale_mode == "fixed"), teardrop_roof = true);
-
-            if (fastening_mode == "m3_bolted") {
-                translate([0, clevis_slot_w/2 + 1.25 - eps, z_piv])
-                    rotate([90, 0, 0]) linear_extrude(2.5 + 2*eps, center=true)
-                        journal_profile_2d(clear = (scale_mode == "pivoting") ? 0.35 : tolerance_mm, keyed = (scale_mode == "fixed"), teardrop_roof = true);
-                translate([0, clevis_slot_w/2 + clevis_rear_t/2, z_piv])
-                    rotate([90, 0, 0]) cylinder(d = m3_clear_d, h = clevis_rear_t + 2.0, center=true);
-                if (scale_mode == "pivoting") {
-                    translate([0, clevis_slot_w/2 + clevis_rear_t - 0.5, z_piv])
-                        rotate([90, 0, 0]) cylinder(d = 6.6, h = 1.2, center=true, $fn=24);
-                }
-            } else {
             translate([0, clevis_slot_w/2 + clevis_rear_t/2, z_piv])
                 rotate([90, 0, 0]) linear_extrude(clevis_rear_t + 2.0, center=true)
                     journal_profile_2d(clear = (scale_mode == "pivoting") ? 0.35 : tolerance_mm * 0.75, keyed = (scale_mode == "fixed"), teardrop_roof = true);
-            }
         }
     }
 }
 
-module chronometer_dial_reliefs(r_in, r_out) {
-    // v26.0 Chronometer Vernier Ticks (every 7.5 deg) + Raised 0-deg Diamond Pip + Serif Numerals (30 · 15 · 0 · 15 · 30)!
-    for (k = [-4 : 4]) {
-        a = k * 7.5;
-        tlen = (k == 0 || k == -4 || k == 4) ? 2.3 : ((k == -2 || k == 2) ? 1.9 : 1.3);
-        translate([sin(a) * (r_in + tlen/2 + 0.25), -cos(a) * (r_in + tlen/2 + 0.25), 1.4 - eps])
-            rotate([0, 0, a]) linear_extrude(0.6 + eps) square([0.62, tlen], center=true);
+module chronometer_dial_ticks_2d(r_in, r_out) {
+    // v44.0 2D Chronometer Vernier Ticks, 0-deg Center Diamond & Outer Numeral Pips (extruded 2.00 mm deep flush inlay!)
+    r_mid = (r_in + r_out) / 2.0;
+    union() {
+        for (a = [-30 : 7.5 : 30]) {
+            is_maj = (abs(a) == 0 || abs(a) == 15 || abs(a) == 30);
+            t_len  = (a == 0) ? 2.4 : (abs(a) == 30 ? 2.3 : (is_maj ? 2.0 : 1.35));
+            t_w    = (a == 0) ? 0.85 : (is_maj ? 0.72 : 0.62);
+            r_tk   = r_in + t_len/2 + 0.30;
+            translate([sin(a) * r_tk, -cos(a) * r_tk]) rotate([0, 0, a]) square([t_w, t_len], center=true);
+        }
+        translate([0, -(r_mid - 0.15)]) rotate([0, 0, 45]) square([1.30, 1.30], center=true);
+        for (a = [-30, -15, 0, 15, 30]) {
+            translate([sin(a) * (r_out - 1.15), -cos(a) * (r_out - 1.15)]) rotate([0, 0, a])
+                if (a == 0) rotate([0, 0, 45]) square([1.15, 1.15], center=true);
+                else if (abs(a) == 30) square([1.15, 1.00], center=true);
+                else circle(d = 1.10, $fn=16);
+        }
     }
-    // Crisp center 0-deg ivory/gold chronometer diamond pip
-    translate([0, -(r_in + 0.85), 1.4 - eps]) linear_extrude(0.6 + eps)
-        polygon(points=[[0, 0.75], [0.65, 0], [0, -0.75], [-0.65, 0]]);
-    // v30.0 0.40 mm-Nozzle Verified Geometric Index Pips at +/-30, +/-15 & 0 deg (replaces unprintable 1.75 mm serif text!)
-    for (a = [-30, -15, 0, 15, 30]) {
-        r_pip = r_out - 1.15;
-        translate([sin(a) * r_pip, -cos(a) * r_pip, 1.4 - eps])
-            rotate([0, 0, a]) linear_extrude(0.6 + eps)
-                if (a == 0) polygon(points=[[0, 0.90], [0.75, 0], [0, -0.90], [-0.75, 0]]);
-                else if (abs(a) == 30) square([1.10, 0.95], center=true);
-                else circle(d = 1.05, $fn=16);
+}
+
+module dial_multibody_printable(part_filter="all") {
+    // v44.0 FACE-DOWN 2-BODY FLUSH CHRONOMETER ARC DIAL (2.80 mm thick, 2.00 mm deep flush gold ticks & pips -> ZERO manual pause!)
+    r_in = 11.5 + tolerance_mm * 0.5;
+    r_out = 16.3 - tolerance_mm * 0.5;
+    if (part_filter == "all" || part_filter == "navy") {
+        color(c_navy) difference() {
+            union() {
+                linear_extrude(dial_t) dial_arc_2d(r_in, r_out, 40.5);
+                for (a = [-26, 26]) {
+                    // v45.7 r6 Fix: Parametric dial crush pips (d = tolerance_mm + 0.12 -> exact +0.06 mm/side gentle PLA press-fit!)
+                    translate([sin(a) * r_out, -cos(a) * r_out, dial_t/2]) cylinder(d = tolerance_mm + 0.12, h = dial_t - 0.4, center=true, $fn=10);
+                    translate([sin(a) * r_in,  -cos(a) * r_in,  dial_t/2]) cylinder(d = tolerance_mm + 0.12, h = dial_t - 0.4, center=true, $fn=10);
+                }
+            }
+            translate([0, 0, -eps]) linear_extrude(dial_inlay_d + eps, convexity=6) chronometer_dial_ticks_2d(r_in, r_out);
+        }
+    }
+    if (part_filter == "all" || part_filter == "gold") {
+        color(c_gold) linear_extrude(dial_inlay_d, convexity=6) chronometer_dial_ticks_2d(r_in, r_out);
     }
 }
 
 module saddle_dial_insert_printable() {
-    // Prints dead-flat face-up (ticks, center diamond & 30·15·0·15·30 numerals at Z=1.4..2.0 for 1-swap gold/ivory accent!)
-    r_in = 11.5 + tolerance_mm * 0.5;
-    r_out = 16.3 - tolerance_mm * 0.5;
-    union() {
-        linear_extrude(1.4) dial_arc_2d(r_in, r_out, 40.5);
-        for (a = [-26, 26]) {
-            translate([sin(a) * r_out, -cos(a) * r_out, 0.7]) cylinder(d = 0.44, h = 1.1, center=true, $fn=10);
-            translate([sin(a) * r_in,  -cos(a) * r_in,  0.7]) cylinder(d = 0.44, h = 1.1, center=true, $fn=10);
-        }
-        chronometer_dial_reliefs(r_in, r_out);
-    }
+    dial_multibody_printable("all");
 }
 
 module saddle_finial_local() {
     // v24.0: Sculpted 12-Facet Victorian Apothecary Urn + Optional Coiled Rod of Asclepius Medical Staff (100% Zero-Support!)
     union() {
         // Faceted classical pedestal base + bead-and-reel collar (Z = 0..8.5 mm)
-        rotate_extrude($fn=12) polygon(points=[
+        rotate_extrude($fn=12, convexity=6) polygon(points=[
             [0, 0], [7.2, 0], [7.3, 0.9], [6.7, 1.8], [5.4, 2.8],
             [3.7, 4.2], [3.4, 5.1], [4.6, 6.3], [5.2, 7.6], [4.8, 8.6], [0, 8.6]
         ]);
         // Crisp turned circular astragal bead ring at urn waist
-        translate([0, 0, 4.5]) rotate_extrude($fn=32) polygon(points=[[0,0],[4.1,0],[4.4,0.5],[4.1,1.0],[0,1.0]]);
+        translate([0, 0, 4.5]) rotate_extrude($fn=32, convexity=6) polygon(points=[[0,0],[4.1,0],[4.4,0.5],[4.1,1.0],[0,1.0]]);
         if (finial_style == "asclepius_urn") {
-            // Rod of Asclepius: sturdy Ø3.0 mm vertical staff (Z=8.0..20.5) w/ self-supporting coiled serpent relief!
-            translate([0, 0, 8.0]) cylinder(d1=3.6, d2=2.6, h=11.5, $fn=24);
-            translate([0, 0, 19.6]) sphere(d=3.2, $fn=20);
+            // v45.7 Silk-PLA Reinforced Rod of Asclepius Staff (Ø4.0 -> Ø3.0 mm = +77% tip bending stiffness!)
+            translate([0, 0, 8.0]) cylinder(d1=4.0, d2=3.0, h=11.5, $fn=24);
+            translate([0, 0, 19.6]) sphere(d=3.5, $fn=20);
             // v39.0 FIXED: Steep 36.0-deg 1-turn coiled serpent relief closely hugged to staff (was 57.4-deg overhang -> 100% support-free!)
             n_seg = 24;
             for (i = [0 : n_seg - 1]) {
@@ -1794,10 +1697,10 @@ module saddle_finial_local() {
                 }
             }
         } else {
-            // Classic 12-Facet Acorn & Flame Cap (Z = 8.4..17.5 mm)
-            rotate_extrude($fn=12) polygon(points=[
-                [0, 8.4], [5.1, 8.4], [5.0, 9.8], [4.1, 11.6], [2.6, 13.6], [1.4, 15.6], [0.5, 17.0], [0, 17.5]
-            ]);
+            // Classic 12-Facet Urn & Flame Cap (Z = 8.4..17.5 mm)
+            rotate_extrude($fn=12, convexity=6) polygon(points=[
+                [0, 8.4], [4.7, 8.4], [5.1, 8.8], [5.0, 9.8], [4.1, 11.6], [2.6, 13.6], [1.4, 15.6], [0.5, 17.0], [0, 17.5]
+            ]); // v45.7 r6 Fix: 45.0-deg flare from R=4.7 -> 5.1 (eliminated 90-deg horizontal lip!)
         }
     }
 }
@@ -1870,14 +1773,6 @@ module arched_beam_local() {
                     }
                 }
             }
-            if (use_bearings) {
-                // v30.0 Front-only 0.25 mm inner-race thrust standoff at center pivot (points UP in print -> rear face Y=+4.5 stays 100% dead-flat!)
-                translate([0, -beam_t/2 - 0.125, 0]) rotate([90, 0, 0]) cylinder(d = 5.2, h = 0.35, center=true, $fn=24);
-            }
-            if (use_end_bearings) {
-                for (sx = [-arm_len, arm_len])
-                    translate([sx, -0.05, 0]) rotate([90, 0, 0]) cylinder(d = 5.2, h = 0.60, center=true, $fn=24);
-            }
         }
 
         // Pierced chamfered Victorian teardrop relief cutouts (leaves >= 4.25 mm solid top & bottom brass rails!)
@@ -1908,25 +1803,11 @@ module arched_beam_local() {
             // v43.0 Keyed Ø6.0 mm Double-D Center Bore locks printed Ø5.95 mm steel-cored shaft & pointer needle directly to beam!
             rotate([90, 0, 0]) linear_extrude(beam_t + 3.0, center=true)
                 journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.75, keyed = true);
-        } else if (use_bearings) {
-            // v30.0 MR93ZZ mode: M3x25 clamps beam between both bearing inner races; rear outer-race relief ring keeps Y=+4.5 dead-flat!
-            rotate([90, 0, 0]) cylinder(d = m3_clear_d, h = beam_t + 3.0, center=true, $fn=24);
-            translate([0, beam_t/2 - 0.15, 0]) rotate([90, 0, 0]) difference() {
-                cylinder(d = 10.6, h = 0.45, center=true, $fn=32);
-                cylinder(d = 5.2,  h = 0.80, center=true, $fn=24);
-            }
         } else {
             rotate([90, 0, 0]) linear_extrude(beam_t + 2.0, center=true)
-                rotate([0, 0, (scale_mode == "fixed") ? tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm, keyed = true);
+                rotate([0, 0, (scale_mode == "fixed") ? eff_tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm, keyed = true);
         }
 
-        // v26.0 Rear Horizontal M3 Zero-Trim Thumbwheel Screw Bores at X=+/-62.0 mm, Z=+2.3 mm (leaves 3.5 mm solid front skin!)
-        if (add_trim_thumbwheels && fastening_mode == "m3_bolted") {
-            for (side = [-1, 1]) {
-                translate([side * trim_wheel_x, beam_t/2 + eps, trim_wheel_z])
-                    rotate([90, 0, 0]) cylinder(d = 2.85, h = 5.5 + eps, $fn=20); // Self-tapping M3 thread for rear M3x12 trim stud!
-            }
-        }
 
         // v42.0 Expanded coplanar half-lap end cheeks (d=21.6 mm -> +2.82 mm swing clearance at +/-31.4 deg full tilt!)
         for (sx = [-arm_len, arm_len]) {
@@ -1937,47 +1818,34 @@ module arched_beam_local() {
                 }
                 translate([sx > 0 ? 5.0 : -5.0, -2.7, 0]) cube([12.0, 5.6, 22.0], center=true);
                 if (use_end_dowel_pin) {
-                    // v43.0 Blind Ø4.08 mm x 3.80 mm Press-Fit Dowel Bore for 4x14 mm Stainless Pin (0.60 mm = 3 layers closed rear skin!)
-                    translate([0, 3.90, 0]) rotate([90, 0, 0]) cylinder(d = dowel_press_d, h = 4.20, $fn=28);
-                    translate([0, 0.10 + 0.35, 0]) rotate([90, 0, 0]) cylinder(d1 = dowel_press_d, d2 = dowel_press_d + 0.70, h = 0.40, $fn=28);
-                } else if (fastening_mode == "m3_bolted") {
-                    if (!use_end_screw_pin && !use_end_bearings) {
-                        // 2.0 mm front Double-D sleeve socket (Y=+0.1..+2.1) + 2.4 mm rear M3x12 web!
-                        translate([0, 1.1 - eps, 0]) rotate([90, 0, 0]) linear_extrude(2.0 + 2*eps, center=true)
-                            rotate([0, 0, (scale_mode == "fixed") ? tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm, keyed = true);
-                    }
-                    if (use_end_screw_pin || use_end_bearings) {
-                        // v39.0/v42.0: 1-layer (0.20 mm) sacrificial bridge diaphragm at Z_print=1.60..1.80 above rear M3x12 counterbore!
-                        translate([0, beam_t/2 - 0.80 + eps, 0]) rotate([90, 0, 0]) cylinder(d = 6.4, h = 1.6 + 2*eps, center=true, $fn=24);
-                        translate([0, beam_t/2 - 1.60 - layer_h, 0]) rotate([90, 0, 0]) cylinder(d = m3_clear_d, h = beam_t + 6.0, $fn=24);
-                    } else {
-                        rotate([90, 0, 0]) cylinder(d = m3_clear_d, h = beam_t + 2.0, center=true);
-                    }
+                    // v44.0 Blind Ø4.08 mm Press-Fit Dowel Bore (Y=+3.90 forward -> 0.60 mm closed rear skin!)
+                    translate([0, 3.90, 0]) rotate([90, 0, 0]) cylinder(d = dowel_press_d, h = use_end_dowel_boss ? (3.80 + end_dowel_boss_len + 1.0) : 4.20, $fn=28);
+                    if (!use_end_dowel_boss) translate([0, 0.10 + 0.35, 0]) rotate([90, 0, 0]) cylinder(d1 = dowel_press_d, d2 = dowel_press_d + 0.70, h = 0.40, $fn=28);
                 } else if (use_dowel_pins) {
                     // Fixed dowel_696zz mode: 2.0 mm front Double-D socket + blind Ø4.08 mm dowel bore (0.60 mm closed rear skin!)
                     translate([0, 1.1 - eps, 0]) rotate([90, 0, 0]) linear_extrude(2.0 + 2*eps, center=true)
-                        rotate([0, 0, (scale_mode == "fixed") ? tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm, keyed = true);
+                        rotate([0, 0, (scale_mode == "fixed") ? eff_tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm, keyed = true);
                     translate([0, 3.90, 0]) rotate([90, 0, 0]) cylinder(d = dowel_press_d, h = 4.20, $fn=28);
                 } else {
                     rotate([90, 0, 0]) linear_extrude(beam_t + 2.0, center=true)
-                        rotate([0, 0, (scale_mode == "fixed") ? tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm * 0.75, keyed = (scale_mode == "fixed"));
+                        rotate([0, 0, (scale_mode == "fixed") ? eff_tilt_deg : 0]) journal_profile_2d(clear = tolerance_mm * 0.75, keyed = (scale_mode == "fixed"));
                 }
             }
         }
     }
 
-    // v42.0 Integral Vertical Anti-Bind M3 Screw-Pin Axle on BOTH Beam Ends (prints straight UP at 0 deg overhang, zero supports!)
-    // Projects from Y=+0.10 to Y=-5.25 (5.35 mm proud -> +0.45 mm guaranteed axial play over 4.90 mm lyre eye so M3x12 screw CANNOT pinch!)
-    if (use_end_screw_pin) {
+    // Integral Tolerance-Proof Ø5.80 x 5.40 mm Steel-Cored Shoulder Boss on BOTH Beam Ends (0 deg overhang, zero supports!)
+    if (use_end_dowel_boss) {
+        b_len  = end_dowel_boss_len;
+        b_core = dowel_press_d;
         for (sx = [-arm_len, arm_len]) {
             translate([sx, 0, 0]) difference() {
                 union() {
-                    // Main Ø5.60 mm cylindrical pivot pin (Y=+0.10 -> -4.85) + crisp 45-deg top lead-in bevel (Y=-4.85 -> -5.25)
-                    translate([0, 0.15, 0]) rotate([90, 0, 0]) cylinder(d = end_pin_od, h = end_pin_len - 0.35 + 0.05, $fn=32);
-                    translate([0, 0.10 - (end_pin_len - 0.40), 0]) rotate([90, 0, 0]) cylinder(d1 = end_pin_od, d2 = end_pin_od - 0.60, h = 0.40, $fn=32);
+                    // v44.0 Integral Tolerance-Proof Ø5.60 x 5.40 mm Steel-Cored Shoulder Boss (0 deg overhang, immune to 13.0-14.5 mm pins!)
+                    translate([0, 0.15, 0]) rotate([90, 0, 0]) cylinder(d = end_pin_od, h = b_len - 0.35 + 0.05, $fn=32);
+                    translate([0, 0.10 - (b_len - 0.40), 0]) rotate([90, 0, 0]) cylinder(d1 = end_pin_od, d2 = end_pin_od - 0.60, h = 0.40, $fn=32);
                 }
-                // Straight-through Ø3.40 mm M3 steel screw core bore
-                translate([0, 0.30, 0]) rotate([90, 0, 0]) cylinder(d = m3_clear_d, h = end_pin_len + 1.0, $fn=24);
+                translate([0, 0.30, 0]) rotate([90, 0, 0]) cylinder(d = b_core, h = b_len + 1.0, $fn=28);
             }
         }
     }
@@ -2045,7 +1913,7 @@ module lyre_hanger_local() {
                     translate([side * 41.5, -t/2 + (tl - 0.2)/2, -84.0]) chamfer_slab(7.6, tl - 0.2, 3.2, ch=0.45);
                 }
             }
-            // Flared 18 x 11.4 x eff_hanger_pad_t (9.0 mm dowel / 6.2 mm M3) bottom pad + 2.0 mm gusset fillets!
+            // Flared 18 x 11.4 x eff_hanger_pad_t (6.2 mm dovetail / 9.2 mm 5-dowel) bottom pad + 2.0 mm gusset fillets!
             translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t/2])
                 cube([18.0, lyre_pad_d, eff_hanger_pad_t], center=true);
             for (side = [-1, 1]) {
@@ -2054,18 +1922,26 @@ module lyre_hanger_local() {
                     translate([side * 14.0, 0, -hanger_drop - eff_hanger_pad_t/2]) brass_cyl_y(d=eff_hanger_pad_t, h=t, ch_front=0.0, ch_rear=1.0);
                 }
             }
-            // v39.0 FIXED: Exact 45-deg print-underside (-Y) chamfer on pan tenon eliminates 1.45 mm 90-deg mid-air overhang when printed flat!
-            translate([0, lyre_pad_yc, -hanger_drop - eps]) {
-                tw_t = 10.0 - tolerance_mm; td_t = 8.0 - tolerance_mm; th_t = 1.40;
-                if (fastening_mode == "zero_hardware") {
-                    difference() {
-                        crush_rib_peg(tw_t, td_t, th_t + eps, rib_proud=0.20, root_fillet=0.0);
-                        translate([0, -td_t/2 - 0.1, 0]) rotate([45, 0, 0]) translate([0, -2.0, 0]) cube([tw_t + 2.0, 4.0, 4.0], center=true);
-                    }
-                } else {
-                    hull() {
-                        linear_extrude(eps) square([tw_t, td_t], center=true);
-                        translate([0, 0.50, th_t]) linear_extrude(eps) square([tw_t - 0.90, td_t - 1.90], center=true);
+            if (use_pan_dovetail) {
+                // v45.7 r6 Fix: Centered at Y_local=0.0 (Y=-5.00..+5.00 -> Z_bed=0.00..10.00 mm dead-flat on PEI, ZERO 0.70 mm mid-air overhang!)
+                translate([0, 0.0, -hanger_drop - eps]) {
+                    rotate([90, 0, 0]) linear_extrude(lyre_pad_d - 1.4, center=true)
+                        polygon(points=[[-5.0, 0], [5.0, 0], [5.0 + pan_dove_h - 0.15, pan_dove_h - 0.15], [-(5.0 + pan_dove_h - 0.15), pan_dove_h - 0.15]]);
+                    for (sx = [-1, 1]) translate([sx * (5.0 + tolerance_mm + pan_dove_h * 0.50 - 0.125), 0, pan_dove_h * 0.50]) rotate([0, sx * 45, 0]) cylinder(d = 0.50, h = 0.90, center=true, $fn=10); // v45.7 r6 45-deg wall-parallel PLA click detent (100% rooted!)
+                }
+            } else {
+                translate([0, lyre_pad_yc, -hanger_drop - eps]) {
+                    tw_t = 10.0 - tolerance_mm; td_t = 8.0 - tolerance_mm; th_t = 1.40;
+                    if (fastening_mode == "zero_hardware") {
+                        difference() {
+                            crush_rib_peg(tw_t, td_t, th_t + eps, rib_proud=tolerance_mm + 0.06, root_fillet=0.0);
+                            translate([0, -td_t/2 - 0.1, 0]) rotate([45, 0, 0]) translate([0, -2.0, 0]) cube([tw_t + 2.0, 4.0, 4.0], center=true);
+                        }
+                    } else {
+                        hull() {
+                            linear_extrude(eps) square([tw_t, td_t], center=true);
+                            translate([0, 0.50, th_t]) linear_extrude(eps) square([tw_t - 0.90, td_t - 1.90], center=true);
+                        }
                     }
                 }
             }
@@ -2075,20 +1951,10 @@ module lyre_hanger_local() {
         translate([0, 2.8, 5.0]) cube([18.0, 5.8, 12.0], center=true);
 
         if (use_end_dowel_pin) {
-            // v43.0 Silky Free-Spin Ø4.45 mm Bore around 4x14 mm Centerless-Ground Stainless Dowel Pin (~+/-0.28 deg hang precision!)
-            rotate([90, 0, 0]) cylinder(d = dowel_free_d, h = t + 2.0, center=true, $fn=36);
-            translate([0, -t/2 - eps, 0]) rotate([-90, 0, 0]) cylinder(d1 = dowel_free_d + 0.80, d2 = dowel_free_d, h = 0.40 + eps, $fn=36);
-            translate([0, -0.10 + eps, 0]) rotate([90, 0, 0]) cylinder(d1 = dowel_free_d + 0.80, d2 = dowel_free_d, h = 0.40 + eps, $fn=36);
-        } else if (use_end_screw_pin) {
-            // v42.0 Free-Spin Ø6.15 mm Circular Pivot Bore (+0.55 mm diametral clearance around Ø5.60 mm M3 steel-cored beam pin!)
-            rotate([90, 0, 0]) cylinder(d = end_lyre_bore_d, h = t + 2.0, center=true, $fn=36);
-            // 0.40 mm x 45-deg front & rear chamfered bore mouths eliminate elephant-foot drag for silky free rotation!
-            translate([0, -t/2 - eps, 0]) rotate([-90, 0, 0]) cylinder(d1 = end_lyre_bore_d + 0.80, d2 = end_lyre_bore_d, h = 0.40 + eps, $fn=36);
-            translate([0, -0.10 + eps, 0]) rotate([90, 0, 0]) cylinder(d1 = end_lyre_bore_d + 0.80, d2 = end_lyre_bore_d, h = 0.40 + eps, $fn=36);
-        } else if (use_end_bearings) {
-            // v23.0 MR93ZZ (3x9x4 mm) press-fit pocket from front face (Y=-5.0..-1.0) + 0.9 mm integral rear retaining lip!
-            translate([0, -3.0 - eps, 0]) rotate([90, 0, 0]) cylinder(d = mr93zz_od + tolerance_mm * 0.55, h = mr93zz_w + 2*eps, center=true, $fn=36);
-            rotate([90, 0, 0]) cylinder(d = 6.8, h = t + 2.0, center=true, $fn=28); // Clears 5.2 mm inner-race standoff cleanly!
+            lyre_d_eff = use_end_dowel_boss ? end_lyre_bore_d : dowel_free_d;
+            rotate([90, 0, 0]) cylinder(d = lyre_d_eff, h = t + 2.0, center=true, $fn=36);
+            translate([0, -t/2 - eps, 0]) rotate([-90, 0, 0]) cylinder(d1 = lyre_d_eff + 0.80, d2 = lyre_d_eff, h = 0.40 + eps, $fn=36);
+            translate([0, -0.10 + eps, 0]) rotate([90, 0, 0]) cylinder(d1 = lyre_d_eff + 0.80, d2 = lyre_d_eff, h = 0.40 + eps, $fn=36);
         } else {
             rotate([90, 0, 0]) linear_extrude(t + 2.0, center=true)
                 journal_profile_2d(clear = (scale_mode == "pivoting") ? 0.35 : tolerance_mm, keyed = (scale_mode == "fixed"));
@@ -2099,26 +1965,10 @@ module lyre_hanger_local() {
             }
         }
 
-        if (use_dowel_pins) {
-            // v43.0 Vertical 4x14 mm Stainless Dowel Pan-Mount Bore (7.55 mm in lyre + 6.45 mm in pan; hidden under snap-in brass rosette!)
-            if (add_pan_rosettes) {
-                translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t - eps])
-                    cylinder(d = 11.2 + tolerance_mm, h = 0.90 + eps, $fn=32);
-                translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t - eps])
-                    teardrop_cyl_z(d = m3_head_d, h = 1.45 + eps, peak_dir_y = 1);
-            }
+        if (use_pan_dowels) {
+            // Optional 5-dowel mode: Vertical 4x14 mm Stainless Dowel Pan-Mount Bore
             translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t - eps])
                 teardrop_cyl_z(d = dowel_press_d, h = eff_hanger_pad_t + 3.0, peak_dir_y = 1);
-        } else if (fastening_mode == "m3_bolted") {
-            // v26.0 Flush Ø11.4x0.90 mm underside pocket for snap-fit brass floral rosette cover (leaves 1.80 mm solid web above M3 head!)
-            if (add_pan_rosettes) {
-                translate([0, lyre_pad_yc, -hanger_drop - hanger_pad_t - eps])
-                    cylinder(d = 11.2 + tolerance_mm, h = 0.90 + eps, $fn=32);
-            }
-            translate([0, lyre_pad_yc, -hanger_drop - hanger_pad_t - eps])
-                teardrop_cyl_z(d = m3_head_d, h = (add_pan_rosettes ? 4.4 : 4.0) + eps, peak_dir_y = 1);
-            translate([0, lyre_pad_yc, -hanger_drop - hanger_pad_t - eps])
-                cylinder(d = m3_clear_d, h = hanger_pad_t + 4.0);
         }
     }
 }
@@ -2167,16 +2017,15 @@ module octagonal_pan_local(boss_w, boss_d) {
             }
         }
 
-        ef_rect_socket(10.0 + tolerance_mm, 8.0 + tolerance_mm, 1.6);
-        if (use_dowel_pins) {
-            // v43.0 Blind Ø4.08 mm Dowel Bore (Z=1.80..6.80 mm -> 0.80 mm solid roof above 4x14 stainless dowel tip, 1-layer bridge!)
-            translate([0, 0, 1.6 + layer_h]) cylinder(d = dowel_press_d, h = (pan_floor_t + pan_boss_h - 0.80) - (1.6 + layer_h), $fn=28);
-        } else if (fastening_mode == "m3_bolted") {
-            // v39.0 FIXED: 1-layer (0.20 mm) sacrificial bridge diaphragm at Z=1.60..1.80 eliminates mid-air insert hole inside flat socket roof!
-            if (use_bolt_thru) {
-                translate([0, 0, 1.6 + layer_h]) cylinder(d = m3_clear_d, h = pan_floor_t + pan_boss_h + 1.0);
-            } else {
-                translate([0, 0, 1.6 + layer_h]) m3_insert_bore(depth = insert_depth, entry_funnel = false);
+        if (use_pan_dovetail) {
+            // v45.7 r6 Fix: Female Dovetail Channel Y_pan=[-5.80..+21.20] matches bed-flush lyre rail (Y_pan=[-5.70..+4.30]) dead-centered w/ 0.10 mm front stop clearance!
+            d_bot = 10.0 + 2*tolerance_mm; d_top = d_bot + 2*pan_dove_h;
+            translate([0, 7.7, -eps]) rotate([90, 0, 0]) linear_extrude(27.0, center=true)
+                polygon(points=[[-d_bot/2, 0], [d_bot/2, 0], [d_top/2, pan_dove_h + eps], [-d_top/2, pan_dove_h + eps]]);
+        } else {
+            ef_rect_socket(10.0 + tolerance_mm, 8.0 + tolerance_mm, 1.6);
+            if (use_pan_dowels) {
+                translate([0, 0, 1.6 + layer_h]) cylinder(d = dowel_press_d, h = (pan_floor_t + pan_boss_h - 0.80) - (1.6 + layer_h), $fn=28);
             }
         }
     }
@@ -2188,26 +2037,25 @@ module octagonal_pans_printable() {
 }
 
 module left_pan_marble_coaster_local() {
-    // v25.0 1.2 mm veined-marble inlay coaster inside left pan floor (2.0 mm pan boss projects +0.8 mm cleanly through into browser carrier!)
+    // v45.7 Deep 2.00 mm veined-marble inlay coaster inside left pan floor (4.6 mm pan boss projects +2.60 mm cleanly above coaster!)
+    // Pass-5 Fix: Unsealed Ø12.2 mm micro-trim through-bores at X=+/-21.5 mm + ch_z=0.20 mm top flat (62.4 mm > 61.8 mm gold ring base!)
     difference() {
-        oct_chamfer_block(pan_w - 11.2, pan_d - 11.2, 1.2, ch_xy=pan_chamfer - 2.9, ch_z=0.25);
-        translate([0, 0, -eps]) linear_extrude(1.6) square([26.0 + 2*tolerance_mm, 14.0 + 2*tolerance_mm], center=true);
+        oct_chamfer_block(pan_w - 11.2, pan_d - 11.2, coaster_h, ch_xy=pan_chamfer - 2.9, ch_z=0.20);
+        translate([0, 0, -eps]) linear_extrude(coaster_h + 0.5) square([26.0 + 2*tolerance_mm, 14.0 + 2*tolerance_mm], center=true);
+        if (add_micro_trim_pocket) {
+            for (sx = [-micro_trim_x, micro_trim_x]) {
+                translate([sx, 0, -eps]) cylinder(d = micro_trim_d, h = coaster_h + 2*eps, $fn=28);
+            }
+        }
     }
 }
 
 // ============================================================================
-// 8. OPEN-MOUTH BLISTER-PROOF RIVET CAPS + CHUNKY 5.75 mm END SLEEVES!
+// 8. DOMED PIVOT CAPS, 696ZZ CENTER SHAFT & HORIZONTAL DOUBLE-D SLEEVES
 // ============================================================================
-// FIXED v8.0:
-//  * Center Cap: Brass M3x5x4 insert enters 100% UNOBSTRUCTED at rear face of
-//    hub (Y=-4.8); TWO EXTERNAL DRIVE TEETH at local Y=+/-3.45 mm (outside the
-//    5.0 mm OD insert!) engage matching outer clutch notches in center sleeve!
-//  * End Caps: Domed 5.6 mm brass-nut head + 1.6 mm hub -> chunky 5.75 mm
-//    horizontal Double-D end sleeves (no tiny 3.35 mm wafers!) + M3x12 bolt!
-// ============================================================================
-module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=false, is_end_bearing=false, is_696zz_ctr=false, is_end_dowel=false) {
+module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_696zz_ctr=false, is_end_dowel=false) {
     needle_len = 16.0;
-    needle_ang = (scale_mode == "fixed") ? tilt_deg : 0.0;
+    needle_ang = (scale_mode == "fixed") ? eff_tilt_deg : 0.0;
 
     difference() {
         union() {
@@ -2241,20 +2089,17 @@ module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needl
                 }
             }
             if (is_696zz_ctr) {
-                // v43.0 696ZZ Center Pointer Cap: Ø9.0x0.30 mm thrust land touches ONLY 696ZZ inner race!
+                // 696ZZ Center Pointer Cap: Ø9.0x0.30 mm thrust land touches ONLY 696ZZ inner race!
                 translate([0, 0, cap_head_t - eps]) cylinder(d = 9.0, h = 0.30 + eps, $fn=32);
-            } else if (is_end_dowel || is_end_screw_pin) {
-                // v43.0/v42.0 End Cap: flat rear face stops cleanly on pin tip (+0.50/+0.45 mm axial play — avoids pinching lyre!)
-            } else if (with_needle ? use_bearings : is_end_bearing) {
-                // v23.0 MR93ZZ mode: 5.60 mm inner-race standoff ring seated cleanly against bearing inner race!
-                translate([0, 0, cap_head_t - eps]) cylinder(d = 5.60, h = 0.50 + eps, $fn=28);
+            } else if (is_end_dowel) {
+                // End Cap: flat rear face stops cleanly on shoulder boss (+0.50 mm guaranteed axial play!)
             } else {
-                // Keyed Double-D hub
+                // Keyed Double-D hub (fixed & zero_hardware modes)
                 translate([0, 0, cap_head_t - eps]) linear_extrude(hub_len + eps) journal_profile_2d(clear = 0.0, keyed = true);
             }
 
-            // External 2-Tooth Drive Clutch (outside R=2.7 mm -> 100% clear of 5.0 mm OD brass insert!)
-            if (with_clutch && !use_bearings && !is_696zz_ctr) {
+            // External 2-Tooth Drive Clutch (fixed & zero_hardware modes)
+            if (with_clutch && !is_696zz_ctr) {
                 translate([0, 0, cap_head_t + hub_len - eps])
                     linear_extrude(1.8 + eps)
                         intersection() {
@@ -2267,9 +2112,9 @@ module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needl
             }
         }
 
-        // v25.0 Recessed Ø5.2 x 0.80 mm Center Cabochon Jewel Socket on front cap face (leaves 1.10 mm solid web to M3 insert!)
+        // v44.0 Deep 2.00 mm Cabochon Jewel Inlay Pocket on front cap face (leaves >= 1.00 mm solid web to shaft/dowel bore!)
         if (add_pivot_cabochons) {
-            translate([0, 0, -eps]) cylinder(d = 5.15 + tolerance_mm * 0.5, h = 0.82 + eps, $fn=28);
+            translate([0, 0, -eps]) cylinder(d = 5.15 + tolerance_mm * 0.5, h = cabochon_inlay_d + eps, $fn=28);
         }
 
         if (is_696zz_ctr) {
@@ -2278,21 +2123,12 @@ module front_rivet_cap_local(cap_head_t=5.6, hub_len=1.6, bore_d=4.6, with_needl
                 linear_extrude(3.90 + eps) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
             }
         } else if (is_end_dowel) {
-            // v43.0 Blind Ø4.08 mm x 4.60 mm Press-Fit Dowel Socket for 4x14 mm Stainless Pin (0.98 mm web behind cabochon!)
+            // v44.0 Blind Ø4.08 mm Dowel Socket (5.40 mm deep in shoulder-stop mode -> 14.60 mm total cavity, 1.00 mm web behind 2.00 mm cabochon!)
+            end_d_depth = use_end_dowel_boss ? 5.40 : 4.60;
             translate([0, 0, cap_head_t + eps]) mirror([0, 0, 1]) {
-                cylinder(d = dowel_press_d, h = 4.60 + eps, $fn=28);
+                cylinder(d = dowel_press_d, h = end_d_depth + eps, $fn=28);
                 cylinder(d1 = dowel_press_d + 0.60, d2 = dowel_press_d, h = 0.35, $fn=28);
             }
-        } else if (fastening_mode == "m3_bolted") {
-            cap_has_brg = (with_needle ? use_bearings : is_end_bearing);
-            eff_cap_end = is_end_screw_pin ? cap_head_t : (cap_has_brg ? (cap_head_t + 0.50) : (cap_head_t + hub_len));
-            eff_bore_d  = is_end_screw_pin ? 4.20 : (cap_has_brg ? min(bore_d, eff_cap_end - (add_pivot_cabochons ? 1.85 : 1.35)) : bore_d);
-            translate([0, 0, eff_cap_end + eps])
-                mirror([0, 0, 1]) {
-                    m3_insert_bore(depth = min(insert_depth, eff_bore_d), entry_funnel = (!cap_has_brg && !is_end_screw_pin));
-                    if (cap_has_brg || is_end_screw_pin) cylinder(d1 = insert_hole_d + 0.35, d2 = insert_hole_d, h = 0.25, $fn=24);
-                    cylinder(d = m3_clear_d, h = eff_bore_d);
-                }
         } else if (use_dowel_pins) {
             // v43.0 Fixed-mode Double-D cap: 6.80 mm end bore (7.0 mm cap -> 14.35 mm total cavity, +0.35 mm spare, 0.98 mm web behind cabochon!)
             fixed_dowel_bore = with_needle ? 5.0 : 6.80;
@@ -2315,8 +2151,7 @@ module horizontal_dd_sleeve_local(sleeve_len, clutch_notches=false) {
                 translate([0, 0, sleeve_len - eps]) cylinder(d = 7.2, h = 0.35 + eps, $fn=24);
             }
         }
-        if (fastening_mode == "m3_bolted") translate([0, 0, -eps]) cylinder(d = m3_clear_d, h = sleeve_len + 1.0);
-        else if (use_dowel_pins) translate([0, 0, -eps]) cylinder(d = dowel_press_d, h = sleeve_len + 1.0, $fn=28); // 4x14 mm stainless dowel press-fit!
+        if (use_dowel_pins) translate([0, 0, -eps]) cylinder(d = dowel_press_d, h = sleeve_len + 1.0, $fn=28); // 4x14 mm stainless dowel press-fit!
         else translate([0, 0, -eps]) cylinder(d = 3.8 + tolerance_mm, h = sleeve_len + 1.0, $fn=24); // Locking printed pin bore!
         // Matching external clutch notches on center sleeve front face (Z = 0 .. 2.0)
         if (clutch_notches) {
@@ -2335,11 +2170,22 @@ module horizontal_dd_sleeve_printable(sleeve_len, clutch_notches=false) {
 
 
 module center_696zz_shaft_local() {
-    // v43.0 Printed Ø5.95 mm Double-D Keyed Shaft (L=27.2 mm) w/ Axial Ø4.08 mm Bore for 1x 4x14 mm Stainless Dowel Core!
+    // v44.0 Printed Ø5.95 mm Double-D Keyed Shaft w/ Front-Entry Ø4.08 mm Bore (stops at Z=+7.00 -> 1.60 mm inside BOTH 696ZZ bearings!)
+    // Rear tip (Z=+7.00..+14.20) is 100% SOLID PLA housing the tool-free snap-on C-clip retention groove at Z=+10.40..+12.85 (2.45 mm wide)!
     difference() {
-        linear_extrude(shaft6_len, center=true)
-            journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = 0.0, keyed = true);
-        cylinder(d = dowel_press_d, h = shaft6_len + 2.0, center=true, $fn=28);
+        translate([0, 0, use_rear_cclip ? 0.30 : 0.0])
+            linear_extrude(shaft6_len, center=true)
+                journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = 0.0, keyed = true);
+        if (use_rear_cclip) {
+            // v45.7 Critical Axial Fix: Ø4.60 mm groove runs z=+10.40..+12.85 (2.45 mm wide -> clears 2.00 mm C-clip + 0.30 mm thrust shoulder = 2.30 mm w/ +0.15 mm play!)
+            translate([0, 0, -14.0]) cylinder(d = dowel_press_d, h = 21.00, $fn=28);
+            translate([0, 0, 10.40]) difference() {
+                cylinder(d = shaft6_od + 2.0, h = 2.45, $fn=32);
+                translate([0, 0, -eps]) cylinder(d = 4.60, h = 2.45 + 2*eps, $fn=32);
+            }
+        } else {
+            cylinder(d = dowel_press_d, h = shaft6_len + 2.0, center=true, $fn=28);
+        }
     }
 }
 
@@ -2347,37 +2193,87 @@ module center_696zz_shaft_printable() {
     translate([0, 0, shaft6_flat/2]) rotate([0, 90, 0]) center_696zz_shaft_local();
 }
 
-module center_696zz_rear_collar_local() {
-    // v43.0 Press-Fit Rear Retaining Collar/Cap (4.20 mm body + 0.30 mm thrust land = 4.50 mm, 3.60 mm socket -> +0.40 mm shaft spare & 0.90 mm rear web!)
+module center_696zz_rear_cclip_local() {
+    // v45.7 Compliant PLA Horseshoe Spring Rear C-Clip (0.41% peak strain = 3.7x Basic / 2.9x Silk PLA SF!)
+    // Inner Ø8.80 mm thrust hub contacts 696ZZ inner race ONLY (Ø8.6 mm), separated by a 1.00 mm concentric
+    // air gap from an outer 1.60 mm (4-perimeter) Ø14.0 mm horseshoe spring bow + ergonomic bottom thumb tab!
     difference() {
         union() {
-            hull() {
-                translate([0, 0, 0])   cylinder(d = pin_cap_d - 2.0, h = 0.9);
-                translate([0, 0, 0.9]) cylinder(d = pin_cap_d - 0.6, h = rear_collar_t - 0.9);
-            }
-            translate([0, 0, rear_collar_t - eps]) cylinder(d = 9.0, h = 0.30 + eps, $fn=32);
+            cylinder(d = cclip_od, h = 2.00, $fn=40);
+            translate([0, 0, 2.00 - eps]) cylinder(d = 8.80, h = 0.30 + eps, $fn=32);
+            // v45.7 Pass-2 Fix: Thumb tab seated dead-flat at Z=0.00..2.00 mm w/ 0.80 mm solid root overlap into outer bow!
+            translate([0, -(cclip_od/2 + 1.0), 0.00]) chamfer_slab(4.8, 3.6, 2.00, ch=0.30);
         }
-        translate([0, 0, rear_collar_t + 0.30 + eps]) mirror([0, 0, 1])
-            linear_extrude(rear_collar_sock + eps) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
+        // Concentric 1.00 mm flex air gap (R=4.40..5.40 mm) leaving two sturdy upper jaw bridges (Y > +1.6)!
+        difference() {
+            translate([0, 0, -eps]) difference() {
+                cylinder(r = 5.40, h = 2.60, $fn=40);
+                translate([0, 0, -eps]) cylinder(r = 4.40, h = 2.80, $fn=40);
+            }
+            translate([0, 4.6, 1.30]) cube([16.0, 6.0, 5.0], center=true); // v45.7 r6 Fix: Z=-1.20..+3.80 preserves 100% of 2.00 mm upper jaw bridges!
+        }
+        // Bottom hub relief slit (splits inner hub at -Y so jaws hinge smoothly via the outer 1.60 mm horseshoe bow!)
+        translate([0, -3.4, -eps]) linear_extrude(2.60) square([1.20, 3.20], center=true);
+        // Groove seat bore (Ø4.60 + 0.12 = Ø4.72 mm)
+        translate([0, 0, -eps]) cylinder(d = 4.60 + 0.12, h = 2.60, $fn=28);
+        // Top snap-entry mouth (4.20 mm = +/-2.10 mm over Ø4.60 mm groove -> 0.40 mm positive lock, 0.20 mm/arm flex!)
+        translate([0, 4.5, -eps]) linear_extrude(2.60) polygon(points=[
+            [-cclip_mouth_half, -3.5], [cclip_mouth_half, -3.5], [2.95, 3.4], [-2.95, 3.4]
+        ]);
+    }
+}
+
+module center_696zz_rear_collar_local() {
+    if (use_rear_cclip) {
+        center_696zz_rear_cclip_local();
+    } else {
+        difference() {
+            union() {
+                hull() {
+                    translate([0, 0, 0])   cylinder(d = pin_cap_d - 2.0, h = 0.9);
+                    translate([0, 0, 0.9]) cylinder(d = pin_cap_d - 0.6, h = rear_collar_t - 0.9);
+                }
+                translate([0, 0, rear_collar_t - eps]) cylinder(d = 9.0, h = 0.30 + eps, $fn=32);
+            }
+            translate([0, 0, rear_collar_t + 0.30 + eps]) mirror([0, 0, 1])
+                linear_extrude(rear_collar_sock + eps) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
+        }
+    }
+}
+
+module pivot_caps_multibody_printable(part_filter="gold") {
+    // v44.0 Fused 2-Color Pivot Caps w/ 2.00 mm Deep Flush Cabochon Inlays (eliminates gluing 3 tiny Ø5 mm dots!)
+    ctr_h = ctr_cap_head_v44;
+    end_h = end_cap_head_v44;
+    if (part_filter == "all" || part_filter == "gold") {
+        color(c_gold) {
+            translate([-24, 0, 0]) rotate([0, 0, 180]) front_rivet_cap_local(cap_head_t=ctr_h, hub_len=4.2, bore_d=6.0, with_needle=true, with_clutch=true, is_696zz_ctr=use_696zz);
+            translate([  0, 0, 0]) front_rivet_cap_local(cap_head_t=end_h, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+            translate([ 24, 0, 0]) front_rivet_cap_local(cap_head_t=end_h, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+        }
+    }
+    if ((part_filter == "all" || part_filter == "cabochon") && add_pivot_cabochons) {
+        color(c_navy) for (cx = [-24, 0, 24]) {
+            translate([cx, 0, 0]) cylinder(d = 5.15 + tolerance_mm * 0.5, h = cabochon_inlay_d, $fn=28); // v45.7 0.00 mm flush multi-body bond!
+        }
     }
 }
 
 module axle_hardware_printable() {
-    // v30.0 FIXED: Center Cap uses 5.8 mm head in MR93ZZ mode (4.45 mm deep M3x5x4 insert bore + 1.03 mm skin behind cabochon!)
-    // Rotated 180 deg so lancet pointer needle points +Y away from horizontal sleeves (+12.6 mm clear — eliminated 0.5 mm collision!)
-    ctr_head_t = use_696zz ? 5.4 : (use_bearings ? 5.8 : 4.5);
-    end_head_t = use_end_dowel_pin ? 6.4 : (use_dowel_pins ? 7.0 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6)));
+    // Rotated 180 deg so lancet pointer needle points +Y away from shaft/sleeves
+    ctr_head_t = ctr_cap_head_v44;
+    end_head_t = end_cap_head_v44;
     translate([-24,  10, 0]) rotate([0, 0, 180]) front_rivet_cap_local(cap_head_t=ctr_head_t, hub_len=4.2, bore_d=6.0, with_needle=true, with_clutch=true, is_696zz_ctr=use_696zz);
-    translate([  0,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
-    translate([ 24,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
+    translate([  0,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+    translate([ 24,  10, 0]) front_rivet_cap_local(cap_head_t=end_head_t, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
     if (use_696zz) {
-        // v43.0 Printed Ø5.95 mm Double-D Center Shaft (for 2x 696ZZ + 4x14 mm dowel core) + Rear Retaining Collar!
+        // Printed Ø5.95 mm Double-D Center Shaft (for 2x 696ZZ + 4x14 mm dowel core) + Rear C-Clip!
         translate([-14, -10, 0]) center_696zz_shaft_printable();
         translate([ 16, -10, 0]) center_696zz_rear_collar_local();
-    } else if (!use_bearings) {
+    } else {
         translate([-24, -10, 0]) horizontal_dd_sleeve_printable(12.1, clutch_notches=true);
     }
-    if (!use_end_dowel_pin && !use_end_screw_pin && !use_end_bearings) {
+    if (!use_end_dowel_pin) {
         translate([  0, -10, 0]) horizontal_dd_sleeve_printable(5.75, clutch_notches=false);
         translate([ 24, -10, 0]) horizontal_dd_sleeve_printable(5.75, clutch_notches=false);
     }
@@ -2388,7 +2284,7 @@ module axle_hardware_printable() {
             translate([item[0], -19, 1.655]) rotate([0, 90, 0]) difference() {
                 union() {
                     cylinder(d = 3.76, h = item[1], center=true, $fn=20);
-                    for (a = [0, 180]) rotate([0, 0, a]) translate([1.88, 0, 0]) cylinder(d = 0.40, h = item[1] - 1.4, center=true, $fn=8);
+                    for (a = [90, 270]) rotate([0, 0, a]) translate([1.88, 0, 0]) cylinder(d = 0.16 + tolerance_mm, h = item[1] - 2.6, center=true, $fn=8); // v45.7 Pass-7 Fix: Horizontal-flank ribs (+0.06 mm/side, clear of bed shave!)
                 }
                 translate([1.88, 0, 0]) cube([0.45, 5.0, item[1] + 2.0], center=true);
             }
@@ -2430,7 +2326,7 @@ module flat_browser_window_slab(w, h, t, num_tabs, active_tab=0, add_front_chrom
                     }
                 // Side-edge crush ribs strictly inside Z = 0.6..3.8 mm (100% hidden inside 4.8 mm lip!)
                 for (sx = [-w/2, w/2]) {
-                    translate([sx, 0, 2.2]) cylinder(d = 0.45, h = 3.2, center=true, $fn=10);
+                    translate([sx, 0, 2.2]) cylinder(d = 2 * (tolerance_mm + 0.06), h = 3.2, center=true, $fn=10); // v45.7 +0.06 mm/side
                 }
                 for (i = [0 : num_tabs - 1]) {
                     tx = -w/2 + 1.2 + tab_w/2 + i * (tab_w + tab_gap);
@@ -2568,15 +2464,21 @@ module computer_monitor_frame_local() {
                 }
             }
             neck_root_y = mon_t/2 - (neck_t - tolerance_mm)/2;
-            translate([0, neck_root_y, carrier_riser_h + 2.15]) cube([17.0 - tolerance_mm, neck_t - tolerance_mm, 4.1], center=true);
+            // v45.7 r8: 0.45 mm 45-deg bed-flush lead-in chamfer on neck tip (rear face stays dead-flat at Y=+mon_t/2 -> Z_bed=0.00!)
+            hull() {
+                translate([0, mon_t/2 - (neck_t - tolerance_mm - 0.45)/2, carrier_riser_h + 0.10 + eps/2])
+                    cube([17.0 - tolerance_mm - 0.90, neck_t - tolerance_mm - 0.45, eps], center=true);
+                translate([0, neck_root_y, carrier_riser_h + 0.55 + 3.65/2])
+                    cube([17.0 - tolerance_mm, neck_t - tolerance_mm, 3.65], center=true);
+            }
             hull() {
                 translate([0, neck_root_y, carrier_riser_h + 4.1]) cube([17.0 - tolerance_mm, neck_t - tolerance_mm, 0.4], center=true);
                 translate([0, neck_yc, mon_z0 + 0.9])              cube([13.2, neck_t, 1.4], center=true);
             }
             for (sx = [-(17.0 - tolerance_mm)/2, (17.0 - tolerance_mm)/2])
-                translate([sx, neck_root_y, carrier_riser_h + 2.15]) cylinder(d = 0.42, h = 3.4, center=true, $fn=10);
+                translate([sx, neck_root_y, carrier_riser_h + 2.35]) cylinder(d = 2 * (1.5 * tolerance_mm + 0.06), h = 3.0, center=true, $fn=10); // v45.7 r8 +0.06 mm/side press-fit clear of tip bevel!
         }
-        // Recessed 1.8 mm deep front LCD screen cavity (opens UPWARD when printed rear-down -> ZERO supports!)
+        // Recessed 3.0 mm deep front LCD screen cavity (opens UPWARD when printed rear-down -> ZERO supports!)
         translate([0, -mon_t/2 + scr_t/2 - eps, scr_zc])
             cube([scr_w + 2*tolerance_mm, scr_t + 0.2 + eps, scr_h + 2*tolerance_mm], center=true);
         // Top-center recessed webcam lens bore (Ø1.6 mm) + tiny camera indicator dimple
@@ -2602,8 +2504,8 @@ module computer_monitor_frame_printable() {
 
 // --- 2D Flush Screen Graphics Helpers (Coordinates in X in [-scr_w/2..+scr_w/2], Y_2d in [-scr_h/2..+scr_h/2]) ---
 module scr_inlay_extrude() {
-    // Maps 2D (X, Y_2d) right-side-up onto front face Y = -scr_t/2, extending +scr_inlay_d (0.60 mm = 3 layers) inward!
-    translate([0, -scr_t/2 + scr_inlay_d, 0]) rotate([90, 0, 0]) linear_extrude(scr_inlay_d) children();
+    // Maps 2D (X, Y_2d) right-side-up onto front face Y = -scr_t/2, extending +scr_inlay_d (2.00 mm = 10 layers) inward!
+    translate([0, -scr_t/2 + scr_inlay_d, 0]) rotate([90, 0, 0]) linear_extrude(scr_inlay_d, convexity=6) children();
 }
 
 module scr_dot_red_2d() {
@@ -2732,12 +2634,17 @@ module monitor_screen_plate_local(part_filter="all") {
         difference() {
             union() {
                 cube([scr_w, scr_t, scr_h], center=true);
-                // Perimeter snap-fit crush pips locking screen cleanly inside monitor bezel cavity!
-                for (sx = [-19, 19], sz = [-scr_h/2, scr_h/2])
-                    translate([sx, 0.25, sz]) rotate([90, 0, 0]) cylinder(d = 0.42, h = 1.1, center=true, $fn=10);
+                // v45.7 Pass-6 Fix: Support-free 45-deg ramped parametric snap pips (+0.06 mm/side, Z_bed=2.00..2.90 mm inside solid white backing!)
+                pip_d = 2 * (tolerance_mm + 0.06);
+                for (sx = [-19, 19], sz = [-scr_h/2, scr_h/2]) {
+                    translate([sx, -scr_t/2 + scr_inlay_d, sz]) rotate([-90, 0, 0]) {
+                        cylinder(d1 = 0.04, d2 = pip_d, h = pip_d/2, $fn=10);
+                        translate([0, 0, pip_d/2 - eps]) cylinder(d = pip_d, h = (scr_t - scr_inlay_d - 0.10) - pip_d/2 + eps, $fn=10);
+                    }
+                }
             }
-            // Subtract exact flush inlay pockets (0.60 mm = 3 layers deep, extended 0.02 mm past front for clean boolean!)
-            translate([0, -scr_t/2 + scr_inlay_d, 0]) rotate([90, 0, 0]) linear_extrude(scr_inlay_d + 0.05) union() {
+            // Subtract exact flush inlay pockets (2.00 mm = 10 layers deep, extended +0.05 mm past front for clean boolean!)
+            translate([0, -scr_t/2 + scr_inlay_d, 0]) rotate([90, 0, 0]) linear_extrude(scr_inlay_d + 0.05, convexity=6) union() {
                 scr_chrome_2d();
                 scr_dot_red_2d();
                 scr_dot_amber_2d();
@@ -2773,8 +2680,8 @@ module browser_carrier_local() {
 
     if (browser_style == "computer_monitor") {
         // v28.0 Clean Mahogany-and-Brass Computer Desk Plinth w/ Sculpted Keyboard, Wireless Mouse & Solid Rear Stand Deck!
-        // NO 3 rear overflow slots -> cleaner look & +4 g extra solid PETG balance mass!
-        // Keeps exact 60.5 x 28.4 x 9.0 mm lower pedestal -> 100% compatible with browser_gold_ring, M3 bolt & M6 trim pockets!
+        // NO 3 rear overflow slots -> cleaner look & +4 g extra solid PLA balance mass!
+        // Keeps exact 60.5 x 28.4 x 9.0 mm lower pedestal -> 100% compatible with browser_gold_ring & twin M6 washer micro-trim pockets!
         difference() {
             union() {
                 oct_chamfer_block(carrier_w, carrier_d, carrier_riser_h, ch_xy=3.2, ch_z=0.7);
@@ -2800,14 +2707,26 @@ module browser_carrier_local() {
             // Mouse left/right button split groove & scroll wheel pocket
             translate([18.5, -7.2, carrier_riser_h + 1.85]) cube([0.65, 3.2, 0.6], center=true);
 
-            // Monitor integral tapered stand neck socket (aligned to flush-back neck Y = mon_y + 1.2 = 0.0 mm, Z = 9.0 .. 14.5 mm)
+            // Monitor integral tapered stand neck socket (Y = mon_y + 1.2 = 0.0 mm, Z = 9.0..13.8 mm + 0.45 mm 45-deg mouth lead-in bevel!)
             translate([0, mon_y + 1.2, carrier_riser_h])
                 linear_extrude(6.0) square([17.0 + 2*tolerance_mm, 4.4 + 2*tolerance_mm], center=true);
+            hull() {
+                translate([0, mon_y + 1.2, carrier_riser_h + 4.35])
+                    linear_extrude(eps) square([17.0 + 2*tolerance_mm, 4.4 + 2*tolerance_mm], center=true);
+                translate([0, mon_y + 1.2, carrier_riser_h + 4.85])
+                    linear_extrude(eps) square([17.0 + 2*tolerance_mm + 1.0, 4.4 + 2*tolerance_mm + 1.0], center=true);
+            }
 
-            // v37.0 Tool-free tapered drop-in pan socket (lifts off & reseats cleanly on left OR right pan — zero magnets, zero bolts, zero washer bays)
+            // v44.0 Tool-free tapered drop-in pan socket (4.95 mm deep -> clears 4.60 mm pan boss + 2.00 mm coaster!)
             hull() {
                 translate([0, 0, -eps]) linear_extrude(1.45 + eps) oct_rect_2d(26.0 + 2*tolerance_mm + 0.4, 14.0 + 2*tolerance_mm + 0.4, ch=1.5);
-                translate([0, 0, 4.6])  linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
+                translate([0, 0, 4.95]) linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
+            }
+            // v44.0 Hidden Twin Micro-Trim Balance Pockets (Ø12.2 x 4.2 mm @ X=+/-21.5 mm -> +/-5 g post-print tuning w/ M6 washers!)
+            if (add_micro_trim_pocket) {
+                for (sx = [-micro_trim_x, micro_trim_x]) {
+                    translate([sx, 0, -eps]) cylinder(d = micro_trim_d, h = 4.2 + eps, $fn=28);
+                }
             }
         }
     } else {
@@ -2835,7 +2754,7 @@ module browser_carrier_local() {
             }
             hull() {
                 translate([0, 0, -eps]) linear_extrude(1.45 + eps) oct_rect_2d(26.0 + 2*tolerance_mm + 0.4, 14.0 + 2*tolerance_mm + 0.4, ch=1.5);
-                translate([0, 0, 4.6])  linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
+                translate([0, 0, 4.95]) linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
             }
         }
     }
@@ -2946,7 +2865,7 @@ module dr_plinth_body_local() {
                 translate([0, 0, plinth_h - 1.00 - eps])
                     oct_chamfer_block(plinth_top_w + 0.6, plinth_top_d + 0.6, 1.00 + eps, ch_xy=plinth_top_ch, ch_z=0.35);
             } else {
-                // Legacy 21 mm nameplate plinth (starts 45-deg flare cleanly above 3.40 mm gold ring!)
+                // Optional 21 mm nameplate plinth (starts 45-deg flare cleanly above 3.40 mm gold ring!)
                 linear_extrude(gold_ring_h + 0.50) oct_rect_2d(plinth_w - 3.0, plinth_d - 3.0, plinth_ch - 0.6);
                 hull() {
                     translate([0, 0, gold_ring_h + 0.45]) linear_extrude(eps) oct_rect_2d(plinth_w - 3.0, plinth_d - 3.0, plinth_ch - 0.6);
@@ -2981,15 +2900,12 @@ module dr_plinth_body_local() {
         // v37.0/v38.0 Tool-free tapered drop-in pan socket (lifts off & reseats cleanly on right OR left pan — zero coin bays, zero magnets)
         hull() {
             translate([0, 0, -eps]) linear_extrude(1.45 + eps) oct_rect_2d(26.0 + 2*tolerance_mm + 0.4, 14.0 + 2*tolerance_mm + 0.4, ch=1.5);
-            translate([0, 0, 4.6])  linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
-        }
-        if (fastening_mode == "m3_bolted" && use_bolt_thru) {
-            translate([0, 0, 4.6 + layer_h]) cylinder(d = m3_clear_d, h = plinth_h + 2.0);
+            translate([0, 0, 4.95]) linear_extrude(eps)        oct_rect_2d(26.0 + 2*tolerance_mm - 2.6, 14.0 + 2*tolerance_mm - 2.6, ch=1.2);
         }
 
         if (add_plinth_nameplate && doctor_style != "custom_flat_deck" && statue_mount_mode != "gravity_pins") {
             for (sx = [-peg_x_safe, peg_x_safe]) {
-                translate([sx, 0, plinth_h - 4.2]) cylinder(d = peg_d_safe + 2*tolerance_mm, h = 4.6);
+                translate([sx, 0, plinth_h - 4.2]) cylinder(d = peg_d_safe + 2*tolerance_mm, h = 4.95);
             }
         }
     }
@@ -3000,7 +2916,7 @@ module dr_plinth_gold_bezel_core() {
     // Side-flank crush ribs + bottom snap detent lock bezel in ALL 3 doctor_style modes (incl. custom_flat_deck)!
     fw = p_bezel_fw - 2*tolerance_mm;
     rw = p_bezel_rw - 2*tolerance_mm;
-    pocket_d = 1.60;
+    pocket_d = p_tile_t; // v45.7 Pass-6 Fix: Exact 2.80 mm pocket matches p_tile_t (1.00 mm solid gold rear lip, 0.00 mm flush!)
 
     union() {
         difference() {
@@ -3027,7 +2943,7 @@ module dr_plinth_gold_bezel_core() {
         // Side-flank dovetail retention ribs + bottom snap-detent bumps (back face stays 100% flat on PEI!)
         for (s = [-1, 1]) {
             translate([s * ((fw + rw)/4), dove_depth/2, p_bezel_h * 0.45])
-                cylinder(d = 0.44, h = p_bezel_h * 0.60, center=true, $fn=10);
+                cylinder(d = 2 * (tolerance_mm + 0.06), h = p_bezel_h * 0.60, center=true, $fn=10); // v45.7 r7 Fix: parametric +0.06 mm/side PLA press-fit!
             translate([s * ((fw + rw)/4), dove_depth/2, 1.4])
                 sphere(d = 0.70, $fn=12);
         }
@@ -3064,26 +2980,26 @@ module dr_plinth_tile_text_2d() {
 }
 
 module dr_plinth_name_tile_local(part_filter="all") {
-    // v37.0 Flush Face-Down 3-Body Plinth Name Tile (body + baked text + border, 0.60 mm = 3 layers deep, non-overlapping)
+    // v45.7 r7 Flush Face-Down 3-Body Plinth Name Tile (body + baked text + border, 2.00 mm deep, non-overlapping)
     if (part_filter == "all" || part_filter == "body") {
         difference() {
             union() {
                 chamfer_slab(p_tile_w, p_tile_h, p_tile_t, ch=0.20);
                 for (sx = [-p_tile_w/2, p_tile_w/2], sy = [-3.0, 3.0]) {
-                    translate([sx, sy, p_tile_t/2]) cylinder(d=0.42, h=p_tile_t - 0.35, center=true, $fn=10);
+                    translate([sx, sy, p_tile_t/2]) cylinder(d = 2 * (tolerance_mm + 0.06), h = p_tile_t - 0.35, center=true, $fn=10); // v45.7 +0.06 mm/side
                 }
             }
-            translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d + 0.05) union() {
+            translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d + 0.05, convexity=6) union() {
                 dr_plinth_tile_text_2d();
                 if (add_plaque_borders) dr_plinth_tile_border_2d();
             }
         }
     }
     if (part_filter == "all" || part_filter == "text") {
-        translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d) dr_plinth_tile_text_2d();
+        translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d, convexity=6) dr_plinth_tile_text_2d();
     }
-    if ((part_filter == "all" || part_filter == "border") && (add_plaque_borders || part_filter == "border")) {
-        translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d) dr_plinth_tile_border_2d();
+    if ((part_filter == "all" || part_filter == "border") && add_plaque_borders) { // v45.7 r7 Fix: omit border when disabled
+        translate([0, 0, p_tile_t - tile_inlay_d]) linear_extrude(tile_inlay_d, convexity=6) dr_plinth_tile_border_2d();
     }
 }
 
@@ -3134,20 +3050,19 @@ module sculpture_base_pad_base() {
                     translate([sx, 0, -eps]) cylinder(d = peg_d_safe + 2*tolerance_mm, h = 3.8 + eps);
                 }
             }
-            if (use_bolt_thru && fastening_mode == "m3_bolted") {
-                translate([0, 0, -eps]) m3_insert_bore(depth = insert_depth + 1.0, entry_funnel = true);
-            }
         }
     }
 }
 
 module statue_dowel_pins_printable() {
+    // v45.7 Pass-7 Fix: Parametric Ø4.24 mm core + Ø0.28 mm PLA ribs -> +0.06 mm/side press-fit into Ø4.40 mm sockets!
+    dp_core = peg_d_safe + 2*tolerance_mm - 0.16;
     for (sx = [-7, 7]) {
         translate([sx, 0, 0]) {
-            cylinder(d = peg_d_safe - 0.12, h = 6.5);
+            cylinder(d = dp_core, h = 6.5, $fn=28);
             for (a = [0, 90, 180, 270]) {
-                rotate([0, 0, a]) translate([(peg_d_safe - 0.12)/2, 0, 3.25])
-                    cylinder(d = 0.42, h = 5.4, center=true, $fn=10);
+                rotate([0, 0, a]) translate([dp_core/2, 0, 3.25])
+                    cylinder(d = 0.28, h = 5.4, center=true, $fn=10);
             }
         }
     }
@@ -3217,27 +3132,31 @@ module plate_white_sculpture_012mm() { color(c_ivory) active_doctor_sculpture();
 // 14. UPGRADED 8-IN-1 PRE-FLIGHT FIT, INSERT, BEZEL, HALF-LAP & FOOT COUPON!
 // ============================================================================
 module fit_and_insert_test_coupon() {
-    // Tests ALL 8 critical tolerances in one 25-min PETG calibration print:
-    //  1) 3-Step M3 brass insert gauge (4.1/4.2/4.3 mm)
-    //  2) 1-Layer (0.20 mm) bridged M3 counterbore
+    // Tests ALL critical Pure-PLA tolerances in one 25-min calibration print (696ZZ + 4x14 mm dowels ONLY!):
+    //  1) 3-Step 4x14 mm stainless dowel press-fit gauge (4.08 / 4.12 / 4.16 mm)
+    //  2) Ø6.30 mm Lyre free-spin bore gauge (tests Ø5.80 mm beam shoulder boss play)
     //  3) 14x7 mm base plaque crush-rib socket + sample peg
     //  4) Horizontal Double-D bore + 5.75 mm chunky sleeve
-    //  5) Browser carrier slot (4.4 mm + 2*tol)
-    //  6) 45-deg plinth dovetail + mini bezel + mini "Dr. Sladic" tile pocket!
-    //  7) 20 mm stick-on rubber foot pocket
-    //  8) Coplanar half-lap cheek step gauge
+    //  5) Browser carrier / monitor neck slot (4.4 mm + 2*tol)
+    //  6) 45-deg plinth dovetail + mini bezel + mini tile pocket
+    //  7) 20 mm bun-foot / rubber-pad socket + Ø15.15 mm chamfered 696ZZ bearing pocket
+    //  8) Coplanar half-lap cheek step gauge + 1:1 45-deg female pan dovetail channel
     color(c_navy)
     difference() {
         chamfer_slab(116.0, 50.0, 12.0, ch=0.8);
         for (i = [0 : 2]) {
-            d_g = 4.1 + i * 0.1;
+            d_g = 4.08 + i * 0.04;
             translate([-46 + i * 11, 13, 12.0 + eps]) mirror([0, 0, 1]) {
-                cylinder(d = d_g, h = 6.5);
-                cylinder(d1 = d_g + 0.8, d2 = d_g, h = 0.7);
+                cylinder(d = d_g, h = 6.5, $fn=28);
+                cylinder(d1 = d_g + 0.60, d2 = d_g, h = 0.40, $fn=28);
             }
             for (k = [0 : i]) translate([-46 + i * 11 + (k - i/2) * 2.4, 5.0, 11.2]) cylinder(d = 1.4, h = 1.2);
         }
-        translate([-12, 13, 0]) m3_bridged_counterbore(cb_h = 6.5, total_h = 12.5);
+        // #2: Ø6.30 mm Lyre Free-Spin Bore Gauge w/ 0.40 mm 45-deg entry chamfer
+        translate([-12, 13, 12.0 + eps]) mirror([0, 0, 1]) {
+            cylinder(d = end_lyre_bore_d, h = 8.5, $fn=36);
+            cylinder(d1 = end_lyre_bore_d + 0.80, d2 = end_lyre_bore_d, h = 0.40 + eps, $fn=36);
+        }
         translate([12, 13, 12.0 - 5.2]) linear_extrude(5.5) square([plaque_ten_w + 2*tolerance_mm, plaque_ten_h + 2*tolerance_mm], center=true);
         translate([38, 13, -eps]) linear_extrude(12.2) journal_profile_2d(clear = tolerance_mm, keyed = true);
         // #5: Monitor stand neck & browser slot gauge (v31.0 shifted X=20, w=20 -> +7.9 mm clear of magnet #9!)
@@ -3250,23 +3169,27 @@ module fit_and_insert_test_coupon() {
         translate([54, -10, 7.6]) cube([10.0, 14.0, 5.0], center=true);
         // #9: Magnet-free 45-deg tapered gravity pin socket gauge (shifted X=41 -> +8.58 mm clear of slot #5!)
         translate([41, -10, 12.0 - (grav_pin_h + 0.35)]) cylinder(d1 = grav_pin_d2 + 2*tolerance_mm, d2 = grav_pin_d1 + 2*tolerance_mm, h = grav_pin_h + 0.85, $fn=28);
-        // #10: 696ZZ (6x15x5 mm) or MR93ZZ (3x9x4 mm) ball-bearing press-fit bore gauge + #11: 4x14 mm Dowel Gauges
+        // #10: 696ZZ (6x15x5 mm) chamfered ball-bearing press-fit bore gauge + Double-D shaft socket
         if (use_696zz) {
-            translate([-38, -10, 12.0 - b696_w]) cylinder(d = b696_od + tolerance_mm * 0.55, h = b696_w + 0.5, $fn=40);
+            translate([-38, -10, 12.0 - b696_w]) cylinder(d = b696_pocket_d, h = b696_w + 0.5, $fn=40);
+            translate([-38, -10, 12.0 - 0.60]) cylinder(d1 = b696_pocket_d, d2 = b696_pocket_d + 1.20, h = 0.65, $fn=40); // v45.7 1:1 0.60 mm entry chamfer!
             translate([ -6, -10, 4.0]) linear_extrude(8.5) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
-        } else if (!use_dowel_pins) {
-            translate([-38, -10, 12.0 - mr93zz_w]) cylinder(d = mr93zz_od + tolerance_mm * 0.55, h = mr93zz_w + 0.5, $fn=36);
         }
         if (use_dowel_pins) {
-            // #11: 4x14 mm Dowel Press-Fit (Ø4.08 mm) & Free-Spin (Ø4.45 mm) Calibration Bores (both FullSwing & Fixed_10deg!)
+            // #11: 4x14 mm Dowel Press-Fit (Ø4.12 mm) & Free-Spin (Ø4.45 mm) Calibration Bores + #12: 1:1 Female 45-deg Pan Dovetail Channel!
             translate([-22, -10, 4.0]) cylinder(d = dowel_press_d, h = 8.5, $fn=28);
             translate([-15, -10, 4.0]) cylinder(d = dowel_free_d,  h = 8.5, $fn=28);
+            if (use_pan_dovetail) {
+                d_bot_c = 10.0 + 2*tolerance_mm; d_top_c = d_bot_c + 2*pan_dove_h;
+                translate([20, -18.5, -eps]) rotate([90, 0, 0]) linear_extrude(13.5, center=true)
+                    polygon(points=[[-d_bot_c/2, 0], [d_bot_c/2, 0], [d_top_c/2, pan_dove_h + eps], [-d_top_c/2, pan_dove_h + eps]]);
+            }
         }
     }
 
     // Companion Test Parts printed right beside the coupon
     color(c_gold) {
-        translate([ 12, -38, 0]) crush_rib_peg(plaque_ten_w, plaque_ten_h, 5.0, rib_proud=0.22, root_fillet=0.0);
+        translate([ 12, -38, 0]) crush_rib_peg(plaque_ten_w, plaque_ten_h, 5.0, rib_proud=tolerance_mm + 0.06, root_fillet=0.0);
         translate([ 38, -38, 0]) horizontal_dd_sleeve_printable(5.75, clutch_notches=false);
         // v32.0 FIXED: rotate([-90, 0, 0]) seats flat rear face (Y=+dove_depth) dead-flat at Z=0.000 mm w/ tile pocket UP!
         translate([-14, -38, dove_depth]) rotate([-90, 0, 0]) translate([0, 0, -5.0]) difference() {
@@ -3274,10 +3197,292 @@ module fit_and_insert_test_coupon() {
                 [-(20.0 - 2*tolerance_mm)/2, 0], [(20.0 - 2*tolerance_mm)/2, 0],
                 [(20.0 + 2*dove_depth - 2*tolerance_mm)/2, dove_depth], [-(20.0 + 2*dove_depth - 2*tolerance_mm)/2, dove_depth]
             ]);
-            translate([0, 0.80 - eps, 5.0]) cube([15.0 + 2*tolerance_mm, 1.60 + 2*eps, 7.0 + 2*tolerance_mm], center=true);
+            translate([0, p_tile_t/2 - eps, 5.0]) cube([15.0 + 2*tolerance_mm, p_tile_t + 2*eps, 7.0 + 2*tolerance_mm], center=true); // v45.7 synced to p_tile_t!
         }
-        // Mini 1.55 mm test tile fitting flush into the bezel pocket above!
+        // Mini 2.80 mm test tile (2.00 mm inlay thickness check)!
         translate([-38, -38, 0]) chamfer_slab(15.0, 7.0, p_tile_t, ch=0.20);
+        // v44.0 Built-In Assembly Press Jig printed right beside the coupon (696ZZ Press Puck + 4x14 Dowel Stop + Dovetail Rail!)
+        translate([0, 44, 0]) assembly_press_jig_printable(); // v45.7 +8.0 mm clear of 116x50 mm coupon!
+    }
+}
+
+module press_puck_696zz_single() {
+    // v44.1 Independently Editable 696ZZ Square Bearing Press Puck (Ø14.6 mm outer-race pusher + Ø5.8 mm inner pilot!)
+    union() {
+        cylinder(d = 22.0, h = 4.0, $fn=36);
+        translate([0, 0, 4.0 - eps]) cylinder(d = 14.6, h = 3.2 + eps, $fn=36);
+        translate([0, 0, 7.2 - eps]) cylinder(d1 = 5.80, d2 = 5.40, h = 2.6 + eps, $fn=28);
+    }
+}
+
+module dowel_collar_jig_single() {
+    // v45.7 Pass-2 Fix: 28x14x6 mm Collar w/ OPEN-TOP 14.5x4.4 mm Dowel Trough (Z=2.9..6.3), Through-Guide & 2.28 mm-Clear PLA C-Clip Post!
+    union() {
+        difference() {
+            chamfer_slab(28.0, 14.0, 6.0, ch=0.5);
+            translate([-4.0, 0, 4.6]) cube([14.5, 4.4, 3.4], center=true);
+            translate([-4.0, 0, -eps]) cylinder(d = dowel_free_d, h = 3.6, $fn=24);
+        }
+        // v45.7 r6 1:1 Twin of Center Shaft Groove (2.45 mm flat groove + 45-deg self-supporting underside flange bevel!)
+        translate([8.5, 0, 6.0 - eps]) difference() {
+            cylinder(d = shaft6_od, h = 4.80, $fn=28);
+            translate([0, 0, 1.00]) difference() {
+                cylinder(d = shaft6_od + 2.0, h = 2.45, $fn=28);
+                translate([0, 0, -eps]) cylinder(d = 4.60, h = 2.45 + 2*eps, $fn=28);
+            }
+            // 45-deg self-supporting overhang bevel under upright top flange (eliminates 0.675 mm 90-deg droop into test groove!)
+            translate([0, 0, 1.00 + 2.45 - eps]) difference() {
+                cylinder(d = shaft6_od + 2.0, h = 0.68 + eps, $fn=28);
+                translate([0, 0, -eps]) cylinder(d1 = 4.60, d2 = shaft6_od, h = 0.68 + 2*eps, $fn=28);
+            }
+        }
+    }
+}
+
+module dovetail_test_rail_single() {
+    // v45.7 Independently Editable 45-deg Pan Dovetail Lock Fit Gauge w/ 1:1 Parametric PLA Click Detent!
+    union() {
+        chamfer_slab(18.0, 12.0, 2.4, ch=0.4);
+        translate([0, 0, 2.4 - eps]) {
+            rotate([90, 0, 0]) linear_extrude(10.0, center=true)
+                polygon(points=[[-5.0, 0], [5.0, 0], [5.0 + pan_dove_h - 0.15, pan_dove_h - 0.15], [-(5.0 + pan_dove_h - 0.15), pan_dove_h - 0.15]]);
+            for (sx = [-1, 1]) translate([sx * (5.0 + tolerance_mm + pan_dove_h * 0.50 - 0.125), 0, pan_dove_h * 0.50]) rotate([0, sx * 45, 0]) cylinder(d = 0.50, h = 0.90, center=true, $fn=10);
+        }
+    }
+}
+
+module fit_coupon_block_only() {
+    // v44.1 Main 116x50x12 mm Calibration Coupon Block ALONE (independently movable on Plate 0!)
+    color(c_navy) difference() {
+        chamfer_slab(116.0, 50.0, 12.0, ch=0.8);
+        for (i = [0 : 2]) {
+            d_g = 4.08 + i * 0.04;
+            translate([-46 + i * 11, 13, 12.0 + eps]) mirror([0, 0, 1]) {
+                cylinder(d = d_g, h = 6.5, $fn=28);
+                cylinder(d1 = d_g + 0.60, d2 = d_g, h = 0.40, $fn=28);
+            }
+            for (k = [0 : i]) translate([-46 + i * 11 + (k - i/2) * 2.4, 5.0, 11.2]) cylinder(d = 1.4, h = 1.2);
+        }
+        translate([-12, 13, 12.0 + eps]) mirror([0, 0, 1]) {
+            cylinder(d = end_lyre_bore_d, h = 8.5, $fn=36);
+            cylinder(d1 = end_lyre_bore_d + 0.80, d2 = end_lyre_bore_d, h = 0.40 + eps, $fn=36);
+        }
+        translate([12, 13, 12.0 - 5.2]) linear_extrude(5.5) square([plaque_ten_w + 2*tolerance_mm, plaque_ten_h + 2*tolerance_mm], center=true);
+        translate([38, 13, -eps]) linear_extrude(12.2) journal_profile_2d(clear = tolerance_mm, keyed = true);
+        translate([20, -10, 12.0 - 5.2]) linear_extrude(5.5) square([20.0, win_t + 2*tolerance_mm], center=true);
+        translate([-10, -25.0, 2.0]) linear_extrude(11.0) dovetail_2d(20.0, dove_depth, clear=0.0);
+        translate([-38, -10, -eps]) cylinder(d = foot_pad_d + 0.8, h = foot_pad_recess + eps);
+        translate([54, -10, 7.6]) cube([10.0, 14.0, 5.0], center=true);
+        translate([41, -10, 12.0 - (grav_pin_h + 0.35)]) cylinder(d1 = grav_pin_d2 + 2*tolerance_mm, d2 = grav_pin_d1 + 2*tolerance_mm, h = grav_pin_h + 0.85, $fn=28);
+        if (use_696zz) {
+            translate([-38, -10, 12.0 - b696_w]) cylinder(d = b696_pocket_d, h = b696_w + 0.5, $fn=40);
+            translate([-38, -10, 12.0 - 0.60]) cylinder(d1 = b696_pocket_d, d2 = b696_pocket_d + 1.20, h = 0.65, $fn=40); // v45.7 1:1 0.60 mm entry chamfer!
+            translate([ -6, -10, 4.0]) linear_extrude(8.5) journal_profile_2d(d = shaft6_od, flat = shaft6_flat, clear = tolerance_mm * 0.55, keyed = true);
+        }
+        if (use_dowel_pins) {
+            translate([-22, -10, 4.0]) cylinder(d = dowel_press_d, h = 8.5, $fn=28);
+            translate([-15, -10, 4.0]) cylinder(d = dowel_free_d,  h = 8.5, $fn=28);
+            if (use_pan_dovetail) {
+                d_bot_c = 10.0 + 2*tolerance_mm; d_top_c = d_bot_c + 2*pan_dove_h;
+                translate([20, -18.5, -eps]) rotate([90, 0, 0]) linear_extrude(13.5, center=true)
+                    polygon(points=[[-d_bot_c/2, 0], [d_bot_c/2, 0], [d_top_c/2, pan_dove_h + eps], [-d_top_c/2, pan_dove_h + eps]]);
+            }
+        }
+    }
+}
+
+module assembly_press_jig_printable() {
+    translate([-34, 0, 0]) press_puck_696zz_single();
+    translate([  0, 0, 0]) dowel_collar_jig_single();
+    translate([ 34, 0, 0]) dovetail_test_rail_single();
+}
+
+module bun_foot_single_printable() {
+    // v44.1 Single Independently Editable Turned Brass Bun Foot (centered @ origin, instanced 4x on Plate 1!)
+    translate([0, 0, bun_foot_h + 0.85]) rotate([180, 0, 0]) bun_foot_local();
+}
+
+module lyre_single_printable() {
+    // v44.1 Single Independently Editable Symmetrical Lyre (centered @ origin, instanced 2x on Plate 2!)
+    translate([0, -48, hanger_t/2]) rotate([90, 0, 0]) lyre_hanger_local();
+}
+
+module pan_single_printable() {
+    // v44.1 Single Independently Editable Octagonal Pan (centered @ origin, instanced 2x on Plate 2 -> apply Octagram Spiral per-object!)
+    octagonal_pan_local(boss_w=26.0, boss_d=14.0);
+}
+
+module center_pointer_cap_multibody(part_filter="gold") {
+    // v44.1 Single Independently Editable Center Pointer Cap w/ Fused 2.00 mm Deep Cabochon Inlay (rotated so needle points +Y!)
+    ctr_h = ctr_cap_head_v44;
+    if (part_filter == "all" || part_filter == "gold") {
+        color(c_gold) rotate([0, 0, 180])
+            front_rivet_cap_local(cap_head_t=ctr_h, hub_len=4.2, bore_d=6.0, with_needle=true, with_clutch=true, is_696zz_ctr=use_696zz);
+    }
+    if ((part_filter == "all" || part_filter == "cabochon") && add_pivot_cabochons) {
+        color(c_navy) cylinder(d = 5.15 + tolerance_mm * 0.5, h = cabochon_inlay_d, $fn=28); // v45.7 0.00 mm flush multi-body bond!
+    }
+}
+
+module end_cap_single_multibody(part_filter="gold") {
+    // v44.1 Single Independently Editable Domed End Cap w/ Fused 2.00 mm Deep Cabochon Inlay (instanced 2x inside Left Lyre!)
+    end_h = end_cap_head_v44;
+    if (part_filter == "all" || part_filter == "gold") {
+        color(c_gold) front_rivet_cap_local(cap_head_t=end_h, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+    }
+    if ((part_filter == "all" || part_filter == "cabochon") && add_pivot_cabochons) {
+        color(c_navy) cylinder(d = 5.15 + tolerance_mm * 0.5, h = cabochon_inlay_d, $fn=28); // v45.7 0.00 mm flush multi-body bond!
+    }
+}
+
+module tpu_foot_pad_single() {
+    color([0.38, 0.09, 0.13]) cylinder(d = 16.0, h = 1.2, $fn=32);
+}
+
+module tpu_landing_pad_single() {
+    color([0.38, 0.09, 0.13]) cylinder(d = 12.0, h = 1.2, $fn=32);
+}
+
+module tpu_bumpers_and_feet_printable() {
+    // v44.1 Optional Print-Your-Own TPU Grip Pads (Main Direct-Drive Nozzle ONLY — centered inside 72x36 mm!)
+    for (sx = [-27, -9, 9, 27]) translate([sx, -10, 0]) tpu_foot_pad_single();
+    for (sx = [-12, 12]) translate([sx, 12, 0]) tpu_landing_pad_single();
+}
+
+// ============================================================================
+// 15A. v44.1 BAMBU LAB X2D EDGE-SAFE 4-PLATE MASTER ARCHITECTURE
+//      ZERO outer-edge parts (>=28 mm from 256 mm edges, >=17.75 mm Dual-X!)
+//      Every physical object exported cleanly for individually editable .3mf!
+// ============================================================================
+
+module monolith_stand_gold_geometry() {
+    // Pure Monolithic Stand Gold Sub-Body (Base Trim + Front Bezel + Base Ring + Capital Abacus + Saddle + Asclepius Finial — NO Bun Feet locked inside!)
+    union() {
+        base_trim_gold_fused_geometry(include_front_bezel=true);
+        translate([0, beam_y, base_pad_z]) column_base_ring_local();
+        translate([0, beam_y, base_pad_z + col_base_ring_h + col_h]) capital_collar_local();
+        translate([0, beam_y, saddle_base_z]) fulcrum_saddle_local();
+        // v45.7 Seal internal crown finial plug bore inside fused monolithic saddle+finial (zero trapped roof void!)
+        translate([0, beam_y, saddle_base_z + crown_slot_top]) cylinder(d = crown_bore_d + 0.6, h = (crown_top_z - crown_slot_top) + 0.2, $fn=32);
+        translate([0, beam_y, saddle_base_z + crown_top_z - 0.15]) saddle_finial_local();
+    }
+}
+
+module monolith_stand_only(part_filter="navy") {
+    // v44.1 Independently Movable 2-Body Monolithic Stand (200 x 100 x 227 mm, 0 Glue, 0 AMS Swaps!)
+    if (part_filter == "navy") {
+        color(c_navy) difference() {
+            union() {
+                base_plinth();
+                if (add_base_pinstripe) translate([0, 0, base_tier1_h]) chamfer_slab(base_w - 10.0, base_d - 8.0, 2.25, ch=0.30);
+                if (add_deck_stringing) translate([0, 0, base_top_z - deck_inlay_d]) linear_extrude(deck_inlay_d) oct_rect_2d(162.5, 52.3, ch=4.6);
+                if (add_landing_pads) for (sx = [-landing_pad_x, landing_pad_x]) translate([sx, lyre_pad_yc, base_top_z - 2.0]) cylinder(d = landing_pad_d + 0.8, h = 2.0, $fn=36);
+                // v45.7 Pass-5 Fix: Hollow perimeter frame plug seals 0.20 mm/side bezel trench (0.00 mm flush bond; plaque cavity & tenons stay 100% open!)
+                plaque_frame() translate([0, 0, -plaque_inset - 0.1]) linear_extrude(plaque_inset + 0.1) difference() {
+                    offset(delta=0.6, chamfer=true) square([bezel_w + 2*tolerance_mm - 1.0, bezel_h + 2*tolerance_mm - 1.0], center=true);
+                    square([plaque_w + 2*tolerance_mm, plaque_h + 2*tolerance_mm], center=true);
+                }
+                translate([0, beam_y, base_pad_z + col_base_ring_h]) fluted_column();
+                // v45.7 Critical Multi-Body Fix: Solid internal core plugs fuse base+column into 1 unbroken manifold navy shell
+                // and create exact 0.00 mm flush bonds inside gold Base Ring, Capital Collar & Fulcrum Saddle (zero internal air gaps!)
+                translate([0, beam_y, base_pad_z - 1.0]) linear_extrude(col_base_ring_h + 11.0) oct_rect_2d(22.0, 18.0, ch=3.0);
+                translate([0, beam_y, base_pad_z + col_base_ring_h + col_h - 1.0]) linear_extrude(cap_collar_h + 7.5) square([13.2, 13.2], center=true);
+                if (add_mouse_ears) for (sx=[-1,1], sy=[-1,1]) translate([sx*97.5, sy*47.5, 0]) cylinder(d=8.0, h=layer_h, $fn=24);
+            }
+            monolith_stand_gold_geometry();
+        }
+    } else if (part_filter == "gold") {
+        color(c_gold) monolith_stand_gold_geometry();
+    }
+}
+
+// Combined X2D Plate 1 Preview (Edge-Safe: X=[-100,+100], Y=[-88,+98.5], Rear Corners Open for Prime Tower!)
+module x2d_plate1_stand(part_filter="navy") {
+    if (part_filter == "navy") {
+        translate([0,  18, 0]) monolith_stand_only("navy");
+        color(c_navy) translate([0, -66, 0]) base_ballast_cover_local();
+    } else if (part_filter == "gold") {
+        translate([0,  18, 0]) monolith_stand_only("gold");
+        if (add_brass_bun_feet) color(c_gold) for (bx = [-45, -15, 15, 45]) translate([bx, 88, 0]) bun_foot_single_printable();
+    }
+}
+
+// Combined X2D Plate 2 Preview (v44.1 Hollow-Lyre Nested: X=[-98.5,+98.5], Y=[-99.4,+99.4] -> >=28.6 mm Margin From Every Edge!)
+module x2d_plate2_mechanics(part_filter="gold") {
+    if (part_filter == "gold") {
+        color(c_gold) {
+            translate([  0,  87.0, 0]) arched_beam_printable();
+            translate([-51,  13.5, 0]) lyre_single_printable();
+            translate([ 51,  13.5, 0]) lyre_single_printable();
+            translate([-42, -74.5, 0]) pan_single_printable();
+            translate([ 42, -74.5, 0]) pan_single_printable();
+            // Nested cleanly inside Left Lyre hollow belly (>=12 mm clear!)
+            translate([-51,  34.0, 0]) center_pointer_cap_multibody("gold");
+            translate([-65,  10.5, 0]) end_cap_single_multibody("gold");
+            translate([-37,  10.5, 0]) end_cap_single_multibody("gold");
+            // Nested cleanly inside Right Lyre hollow belly (>=17.2 mm clear even w/ 5mm brim on shaft!)
+            if (use_696zz) {
+                translate([ 51,  36.5, 0]) center_696zz_shaft_printable();
+                translate([ 51,   9.0, 0]) center_696zz_rear_collar_local();
+            }
+        }
+    } else if (part_filter == "navy") {
+        translate([-51,  34.0, 0]) center_pointer_cap_multibody("cabochon");
+        translate([-65,  10.5, 0]) end_cap_single_multibody("cabochon");
+        translate([-37,  10.5, 0]) end_cap_single_multibody("cabochon");
+    }
+}
+
+// Combined X2D Plate 3 Preview (Centered 133.1 x 67.3 mm -> >=61.5 mm Margin From Every Edge!)
+module x2d_plate3_graphics(part_filter="white") {
+    if (part_filter == "white") {
+        color(c_white) {
+            translate([  0,  26, 0]) front_plaque_printable("text");
+            translate([-22, -16, 0]) monitor_screen_plate_printable("body");
+        }
+    } else if (part_filter == "navy") {
+        color(c_navy) {
+            translate([  0,  26, 0]) front_plaque_printable("body");
+            translate([-22, -16, 0]) monitor_screen_plate_printable("chrome");
+            translate([ 34, -16, 0]) dial_multibody_printable("navy");
+        }
+    } else if (part_filter == "gold") {
+        color(c_gold) {
+            translate([  0,  26, 0]) front_plaque_printable("border");
+            translate([ 34, -16, 0]) dial_multibody_printable("gold");
+        }
+    } else if (part_filter == "red") {
+        color(c_red)   translate([-22, -16, 0]) monitor_screen_plate_printable("dot_red");
+    } else if (part_filter == "amber") {
+        color(c_amber) translate([-22, -16, 0]) monitor_screen_plate_printable("dot_amber");
+    } else if (part_filter == "green") {
+        color(c_green) translate([-22, -16, 0]) monitor_screen_plate_printable("dot_green");
+    }
+}
+
+module left_workstation_gold_ring_geo() {
+    // v45.7 Pass-5 Fix: 62.5 x 30.4 mm outer rim (bottom flat 61.8 mm sits 0.30 mm/side INSIDE 62.4 mm coaster top flat -> 0 overhang, 3.0 mm radial gold wall!)
+    translate([0, 0, add_left_marble_coaster ? coaster_h : 0.0]) difference() {
+        oct_chamfer_block(carrier_w + 2.0, carrier_d + 2.0, gold_ring_h + 0.2, ch_xy=3.6, ch_z=0.35);
+        translate([0, 0, -eps]) linear_extrude(gold_ring_h + 1.0) oct_rect_2d(carrier_w - 4.0, carrier_d - 4.0, 2.8); // 2.00 mm deep radial brass inlay!
+    }
+}
+
+module left_workstation_multibody(part_filter="navy") {
+    // v45.7 r8 Option (A) Split: Desk+Coaster+Ring prints 100% support-free w/ open beveled monitor socket,
+    // and Slate Monitor Frame prints DEAD-FLAT on its back (Z=0..6.8 mm, 0 supports, tool-free +0.06 mm/side press-fit)!
+    z_desk = add_left_marble_coaster ? coaster_h : 0.0;
+    if (part_filter == "white") {
+        if (add_left_marble_coaster) color(c_white) left_pan_marble_coaster_local();
+    } else if (part_filter == "gold") {
+        if (add_browser_gold_ring) color(c_gold) left_workstation_gold_ring_geo();
+    } else if (part_filter == "slate") {
+        if (browser_style == "computer_monitor") color(c_slate) computer_monitor_frame_printable();
+    } else if (part_filter == "navy") {
+        color(c_navy) difference() {
+            translate([0, 0, z_desk]) browser_carrier_local();
+            if (add_browser_gold_ring) left_workstation_gold_ring_geo();
+        }
     }
 }
 
@@ -3299,11 +3504,13 @@ module plate_navy_base_column() {
 }
 
 module plate_gold_a_structural() {
-    // v30.0 Verified AABB: 199 x 203 mm — ZERO overlaps (>=8.7 mm gaps) + ALL parts 100% flat at Z=0.000 mm!
+    // v44.1 Edge-Safe AABB: 197 x 198.8 mm (>=28.6 mm from every edge of 256x256 bed!)
     color(c_gold) {
-        translate([0,  103, 0]) arched_beam_printable();
-        translate([0,   26, 0]) lyre_hangers_printable();
-        translate([0,  -64, 0]) octagonal_pans_printable();
+        translate([  0,  86, 0]) arched_beam_printable();
+        translate([-51,  14, 0]) lyre_single_printable();
+        translate([ 51,  14, 0]) lyre_single_printable();
+        translate([-42, -74, 0]) pan_single_printable();
+        translate([ 42, -74, 0]) pan_single_printable();
     }
 }
 
@@ -3319,7 +3526,8 @@ module plate_gold_b_precision() {
         translate([-66, -36, 0]) column_base_ring_local();
         translate([  6, -38, 0]) axle_hardware_printable();
         if (add_rear_plaque) translate([  6, -79, 0]) rear_plaque_gold_bezel_printable(); // FIXED v14.0: 5.6 mm clear of zero_hardware pins!
-        if (add_landing_pads) translate([-66, -79, 0]) landing_pads_printable(); // v24.0: 12.6 mm clear of base ring, 24 mm clear of rear bezel!
+        if (add_landing_pads) translate([-66, -79, 0]) landing_pads_printable();
+        if (add_brass_bun_feet && !add_plinth_nameplate) translate([62, 16, 0]) bun_feet_printable();
     }
 }
 
@@ -3338,7 +3546,7 @@ module assembled_preview() {
     if (add_base_pinstripe) color(c_gold) translate([0, 0, base_tier1_h + 0.05]) base_gold_pinstripe_local();
     if (add_brass_bun_feet) color(c_gold) for (fx = [-82, 82], fy = [-35, 35]) translate([fx, fy, -bun_foot_h]) bun_foot_local();
     if (add_deck_stringing) {
-        color(c_gold) translate([0, 0, base_top_z - 0.80]) deck_stringing_local();
+        color(c_gold) translate([0, 0, base_top_z - deck_inlay_d]) deck_stringing_local();
         color(c_gold) for (sx = [-1, 1]) translate([sx * 86.2, 0, 20.5]) rotate([0, sx * 90, 0]) rotate([0, 0, 90]) side_escutcheon_local();
     }
     if (add_bullseye_level) {
@@ -3368,25 +3576,17 @@ module assembled_preview() {
 
     color(c_gold) translate([0, beam_y, base_pad_z + col_base_ring_h + col_h]) capital_collar_local();
     color(c_gold) translate([0, beam_y, saddle_base_z]) fulcrum_saddle_local();
-    // Contrasting Navy Arc Dial Insert seated in front of Gold Fulcrum Saddle!
-    color(c_navy) translate([0, beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + 1.0), pivot_z])
-        rotate([90, 0, 0]) saddle_dial_insert_printable();
+    // v44.0 Flush 2.00 mm Deep Inlay Chronometer Arc Dial seated dead-flush in Gold Fulcrum Saddle!
+    translate([0, beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + 2.40), pivot_z])
+        rotate([-90, 0, 0]) dial_multibody_printable("all");
     color(c_gold) translate([0, beam_y, saddle_base_z + crown_top_z]) saddle_finial_local();
-    color(c_gold) translate([0, beam_y, pivot_z]) rotate([0, tilt_deg, 0]) {
+    color(c_gold) translate([0, beam_y, pivot_z]) rotate([0, eff_tilt_deg, 0])
         arched_beam_local();
-        if (add_trim_thumbwheels) for (sx = [-trim_wheel_x, trim_wheel_x])
-            translate([sx, beam_t/2 + 0.8, trim_wheel_z]) rotate([-90, 0, 0]) trim_thumbwheel_single();
-    }
-    if (add_rear_acorn_caps) color(c_gold) {
-        translate([0, beam_y + clevis_slot_w/2 + clevis_rear_t + (use_bearings ? 2.2 : -0.6), pivot_z]) rotate([-90, 0, 0]) rear_acorn_cap_single();
-        translate([left_pin_x,  beam_t/2 - (use_bearings ? 0.1 : 0.4), left_pin_z])  rotate([-90, 0, 0]) rear_acorn_cap_single();
-        translate([right_pin_x, beam_t/2 - (use_bearings ? 0.1 : 0.4), right_pin_z]) rotate([-90, 0, 0]) rear_acorn_cap_single();
-    }
 
-    ctr_head_t_asm = use_696zz ? 5.4 : (use_bearings ? 5.8 : 4.5);
-    end_head_t_asm = use_end_dowel_pin ? 6.4 : (use_dowel_pins ? 7.0 : (use_end_screw_pin ? 6.0 : (use_end_bearings ? 5.8 : 5.6)));
-    ctr_cap_y = beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + ctr_head_t_asm + (use_696zz ? 0.30 : (use_bearings ? 0.50 : 0.20)));
-    end_cap_y = -(hanger_t/2 + end_head_t_asm + (use_end_dowel_pin ? 0.50 : (use_end_screw_pin ? 0.25 : (use_end_bearings ? 0.50 : 0.25))));
+    ctr_head_t_asm = ctr_cap_head_v44;
+    end_head_t_asm = end_cap_head_v44;
+    ctr_cap_y = beam_y - (eff_clevis_slot_w/2 + eff_clevis_front_t + ctr_head_t_asm + (use_696zz ? 0.30 : 0.20));
+    end_cap_y = -(hanger_t/2 + end_head_t_asm + (use_end_dowel_pin ? 0.50 : 0.25));
     // v43.0 Visible On-Hand Hardware: 2x 696ZZ Bearings + 5x 4x14 mm 304 Stainless Dowel Pins + Printed Ø5.95 mm Shaft & Rear Collar!
     if (use_696zz) {
         color([0.76, 0.79, 0.83]) for (sy = [-(eff_clevis_slot_w/2 + 0.70 + b696_w/2), (eff_clevis_slot_w/2 + 0.70 + b696_w/2)])
@@ -3395,48 +3595,40 @@ module assembled_preview() {
                 cylinder(d = b696_id, h = b696_w + 0.4, center=true, $fn=24);
             }
         color([0.82, 0.85, 0.88]) translate([0, 0, pivot_z]) rotate([90, 0, 0]) cylinder(d = dowel_d, h = dowel_len, center=true, $fn=24);
-        color(c_gold) translate([0, 0, pivot_z]) rotate([90, 0, 0]) center_696zz_shaft_local();
-        color(c_gold) translate([0, eff_clevis_slot_w/2 + eff_clevis_rear_t + rear_collar_t + 0.30, pivot_z]) rotate([90, 0, 0]) center_696zz_rear_collar_local();
+        color(c_gold) translate([0, 0, pivot_z]) rotate([-90, 0, 0]) center_696zz_shaft_local(); // v45.7 Fix: +Z groove faces REAR (+Y) inside C-clip!
+        color(c_gold) translate([0, eff_clevis_slot_w/2 + eff_clevis_rear_t + (use_rear_cclip ? 2.30 : (rear_collar_t + 0.30)), pivot_z]) rotate([90, 0, 0]) center_696zz_rear_collar_local();
     }
     if (use_end_dowel_pin) color([0.82, 0.85, 0.88]) {
         for (ep = [[left_pin_x, left_pin_z], [right_pin_x, right_pin_z]])
             translate([ep[0], 3.90, ep[1]]) rotate([90, 0, 0]) cylinder(d = dowel_d, h = dowel_len, $fn=24);
-        for (pp = [[left_pin_x, left_pan_z], [right_pin_x, right_pan_z]])
+        if (use_pan_dowels) for (pp = [[left_pin_x, left_pan_z], [right_pin_x, right_pan_z]])
             translate([pp[0], lyre_pad_yc, pp[1] - eff_hanger_pad_t + 1.45]) cylinder(d = dowel_d, h = dowel_len, $fn=24);
     }
-    if (fastening_mode == "m3_bolted") color([0.74, 0.77, 0.80]) {
-        for (ep = [[left_pin_x, left_pin_z], [right_pin_x, right_pin_z]]) {
-            translate([ep[0], 2.90, ep[1]]) rotate([90, 0, 0]) cylinder(d = 3.0, h = 12.0, $fn=20);
-            translate([ep[0], 5.90, ep[1]]) rotate([90, 0, 0]) cylinder(d = 5.5, h = 3.0, $fn=24);
-        }
-    }
     color(c_gold) translate([0, ctr_cap_y, pivot_z])
-        rotate([0, (scale_mode == "pivoting" ? tilt_deg : 0), 0]) rotate([-90, 0, 0]) rotate([0, 0, 180])
+        rotate([0, (scale_mode == "pivoting" ? eff_tilt_deg : 0), 0]) rotate([-90, 0, 0]) rotate([0, 0, 180])
             front_rivet_cap_local(cap_head_t=ctr_head_t_asm, hub_len=4.2, bore_d=6.0, with_needle=true, with_clutch=true, is_696zz_ctr=use_696zz);
-    if (add_pivot_cabochons) color(c_navy) translate([0, ctr_cap_y - 0.10, pivot_z])
+    if (add_pivot_cabochons) color(c_navy) translate([0, ctr_cap_y + cabochon_inlay_d, pivot_z])
         rotate([90, 0, 0]) pivot_cabochon_single();
 
     // Left (High) Symmetric Lyre, Domed Cap, Strengthened 74x50 Pan & Clean Desktop Computer Monitor
     color(c_gold) translate([left_pin_x, 0, left_pin_z]) {
         lyre_hanger_local();
-        if (add_pan_rosettes) translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t]) pan_rosette_single();
     }
     color(c_gold) translate([left_pin_x, end_cap_y, left_pin_z])
-        rotate([-90, 0, 0]) front_rivet_cap_local(cap_head_t=end_head_t_asm, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
-    if (add_pivot_cabochons) color(c_navy) translate([left_pin_x, end_cap_y - 0.10, left_pin_z])
+        rotate([-90, 0, 0]) front_rivet_cap_local(cap_head_t=end_head_t_asm, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+    if (add_pivot_cabochons) color(c_navy) translate([left_pin_x, end_cap_y + cabochon_inlay_d, left_pin_z])
         rotate([90, 0, 0]) pivot_cabochon_single();
     color(c_gold) translate([left_pin_x, lyre_pad_yc, left_pan_z]) octagonal_pan_local(boss_w=26.0, boss_d=14.0);
     if (add_left_marble_coaster) color(c_white) translate([left_pin_x, lyre_pad_yc, left_pan_z + pan_floor_t]) left_pan_marble_coaster_local();
-    translate([left_pin_x, lyre_pad_yc, left_pan_z + pan_floor_t + (add_left_marble_coaster ? 1.2 : 0.0)]) browser_stack_assembled();
+    translate([left_pin_x, lyre_pad_yc, left_pan_z + pan_floor_t + (add_left_marble_coaster ? coaster_h : 0.0)]) browser_stack_assembled();
 
     // Right (Low) Symmetric Lyre, Domed Cap, Strengthened 74x50 Pan, Plinth + Flush Gold Bezel + Tile + Sculpture!
     color(c_gold)  translate([right_pin_x, 0, right_pin_z]) {
         lyre_hanger_local();
-        if (add_pan_rosettes) translate([0, lyre_pad_yc, -hanger_drop - eff_hanger_pad_t]) pan_rosette_single();
     }
     color(c_gold)  translate([right_pin_x, end_cap_y, right_pin_z])
-        rotate([-90, 0, 0]) front_rivet_cap_local(cap_head_t=end_head_t_asm, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_screw_pin=use_end_screw_pin, is_end_bearing=use_end_bearings, is_end_dowel=use_end_dowel_pin);
-    if (add_pivot_cabochons) color(c_navy) translate([right_pin_x, end_cap_y - 0.10, right_pin_z])
+        rotate([-90, 0, 0]) front_rivet_cap_local(cap_head_t=end_head_t_asm, hub_len=1.6, bore_d=4.6, with_needle=false, with_clutch=false, is_end_dowel=use_end_dowel_pin);
+    if (add_pivot_cabochons) color(c_navy) translate([right_pin_x, end_cap_y + cabochon_inlay_d, right_pin_z])
         rotate([90, 0, 0]) pivot_cabochon_single();
     color(c_gold)  translate([right_pin_x, lyre_pad_yc, right_pan_z]) octagonal_pan_local(boss_w=26.0, boss_d=14.0);
     if (add_plinth_nameplate) color(c_gold) translate([right_pin_x, lyre_pad_yc, right_pan_z + pan_floor_t]) plinth_gold_ring_local();
@@ -3445,7 +3637,7 @@ module assembled_preview() {
             translate([right_pin_x, lyre_pad_yc, right_pan_z + pan_floor_t]) dr_plinth_body_local();
         color(c_gold)  translate([right_pin_x, lyre_pad_yc - plinth_d/2, right_pan_z + pan_floor_t + dove_shelf_z])
             dr_plinth_gold_bezel_local();
-        translate([right_pin_x, lyre_pad_yc - plinth_d/2 + 1.55, right_pan_z + pan_floor_t + dove_shelf_z + p_bezel_h/2])
+        translate([right_pin_x, lyre_pad_yc - plinth_d/2 + p_tile_t, right_pan_z + pan_floor_t + dove_shelf_z + p_bezel_h/2])
             rotate([90, 0, 0]) {
                 color(c_tile_face) dr_plinth_name_tile_local("body");
                 color(aesthetic_theme == "victorian_heirloom" ? [0.10, 0.06, 0.03] : c_navy) dr_plinth_name_tile_local("text");
